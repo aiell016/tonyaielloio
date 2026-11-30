@@ -9,7 +9,7 @@
           <p> Thank you for visiting!</p>
           <p> <em>∃ P=(p1​,p2​,…,pn​) </em> <br />
 
-           <br />There exists a collection Projects here<br />
+           <br />There exists a collection of Projects here<br />
           <br />
           <br />If you want to find out how to get started in the exciting field of Computer Science, go here: <br />
           <br />
