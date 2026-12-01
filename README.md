@@ -26,7 +26,7 @@ The **Portfolio CI and deployment** workflow runs `npm ci`, `npm run lint`, and 
 
 3. Merge the portfolio change into `master`, or open [the workflow](https://github.com/aiell016/tonyaielloio/actions/workflows/portfolio.yml), select **Run workflow**, and choose **master**. You can use the same button after saving or updating credentials.
 
-The upload verifies the IONOS host key and confirms the SFTP directory serves the portfolio by fetching a temporary file from the public domain. It uploads assets before HTML, keeps existing files outside the build, and checks the published home, skills, about, contact, project archive and Project Volga pages, sitemap and robots.txt against the build. To roll back a content change, revert its commit on `master` and let that build deploy.
+The upload verifies the IONOS host key and confirms the SFTP directory serves the portfolio by fetching a temporary file from the public domain. It uploads assets before HTML, keeps existing files outside the build, and checks the published home, skills, about, project archive and Project Volga pages, sitemap and robots.txt against the build. It also verifies that the old contact URL redirects to the Aiello.io homepage. To roll back a content change, revert its commit on `master` and let that build deploy.
 
 ## Manual publishing on Apache
 

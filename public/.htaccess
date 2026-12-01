@@ -4,6 +4,9 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteBase /
 
+# Send bookmarked portfolio contact URLs directly to the main site.
+RewriteRule ^contact(?:/index\.html|\.html|/)?$ https://aiello.io/ [R=301,L,NC,QSD]
+
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://tony.aiello.io%{REQUEST_URI} [R=301,L]
 
