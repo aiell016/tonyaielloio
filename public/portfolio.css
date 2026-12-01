@@ -108,18 +108,10 @@ figcaption { color: var(--muted); padding-top: .5rem; }
   .hero-credential { max-width: 29rem; }
 }
 
-.research-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(1.5rem, 5vw, 4.5rem); }
-.research-projects h3 { margin: 1.5rem 0 .45rem; }
-.publications { padding: clamp(1.2rem, 3vw, 2rem); border-top: 3px solid var(--accent); background: var(--panel); }
-.publications ol { margin: 1.3rem 0 0; padding: 0; list-style: none; }
-.publications li + li { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.publications ol { margin: .75rem 0 0; padding: 0; list-style: none; }
+.publications li + li { margin-top: .75rem; }
 .publication-venue { font-size: .875rem; color: var(--muted); font-weight: 700; }
-.publications cite { display: block; margin: .35rem 0; font-size: 1.075rem; line-height: 1.4; font-weight: 700; font-style: normal; }
-.publications > p { margin-top: .65rem; }
-.learning-assistants { padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
-@media (max-width: 46rem) {
-  .research-grid { grid-template-columns: minmax(0, 1fr); }
-}
+.publications cite { display: block; line-height: 1.4; font-style: normal; }
 
 .biography-page { position: relative; isolation: isolate; background: var(--bg); }
 .biography-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
