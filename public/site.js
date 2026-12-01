@@ -25,3 +25,46 @@ function refreshCopyrightYear() {
   window.setTimeout(refreshCopyrightYear, midnight - now)
 }
 refreshCopyrightYear()
+
+const biographyVideo = document.getElementById('biography-video')
+if (biographyVideo) {
+  const toggle = document.querySelector('.playback-toggle')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let wantsPlayback = !reducedMotion.matches
+
+  function updateControl() {
+    toggle.textContent = biographyVideo.paused ? 'Play background video' : 'Pause background video'
+  }
+
+  function setPlayback(play) {
+    wantsPlayback = play
+    biographyVideo.autoplay = play
+    if (play) {
+      if (!biographyVideo.hasAttribute('src')) {
+        biographyVideo.src = biographyVideo.canPlayType('video/webm; codecs="vp9"')
+          ? biographyVideo.dataset.webm : biographyVideo.dataset.mp4
+      }
+      biographyVideo.play().catch(updateControl)
+    } else {
+      biographyVideo.pause()
+    }
+    updateControl()
+  }
+
+  biographyVideo.addEventListener('play', updateControl)
+  biographyVideo.addEventListener('pause', updateControl)
+  biographyVideo.addEventListener('error', () => {
+    if (biographyVideo.getAttribute('src') === biographyVideo.dataset.webm) {
+      biographyVideo.src = biographyVideo.dataset.mp4
+      setPlayback(wantsPlayback)
+    } else {
+      biographyVideo.hidden = true
+      toggle.hidden = true
+    }
+  })
+  toggle.addEventListener('click', () => setPlayback(biographyVideo.paused))
+  reducedMotion.addEventListener('change', event => setPlayback(!event.matches))
+  biographyVideo.muted = true
+  toggle.hidden = false
+  setPlayback(wantsPlayback)
+}
