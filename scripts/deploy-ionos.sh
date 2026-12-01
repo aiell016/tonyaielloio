@@ -68,7 +68,7 @@ mirror --reverse --transfer-all --no-perms --no-symlinks $work/pages .
 put dist/.htaccess -o .htaccess
 put dist/index.html -o index.html"
 
-for route in '' 'projects/' 'skills/' 'about/' 'biography/' 'contact/' 'projects/project-volga/' 'robots.txt' 'sitemap.xml'; do
+for route in '' 'projects/' 'skills/' 'about/' 'biography/' 'projects/project-volga/' 'robots.txt' 'sitemap.xml'; do
   file="dist/$route"
   if [[ -d "$file" ]]; then file+="index.html"; fi
   if ! fetch_page "$site/${route}?verify=$proof" || ! cmp -s "$file" "$work/response"; then
@@ -76,4 +76,10 @@ for route in '' 'projects/' 'skills/' 'about/' 'biography/' 'contact/' 'projects
     exit 1
   fi
 done
-echo "Verified the portfolio pages, project archive, robots.txt and sitemap on $site."
+contact_redirect=$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' \
+  --max-time 25 --retry 2 "$site/contact/?verify=$proof")
+if [[ "$contact_redirect" != '301 https://aiello.io/' ]]; then
+  echo "The portfolio contact URL did not redirect to the Aiello.io homepage." >&2
+  exit 1
+fi
+echo "Verified the portfolio pages, contact redirect, project archive, robots.txt and sitemap on $site."

@@ -1,4 +1,4 @@
 module.exports = {
   name: 'Anthony Aiello',
-  contactUrl: 'https://aiello.io/contact/'
+  contactUrl: 'https://aiello.io/'
 }
