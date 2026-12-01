@@ -142,7 +142,7 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 .biography .page-intro { margin-bottom: 3rem; }
 .biography .playback-toggle { margin-top: 1rem; cursor: pointer; }
 .biography a { color: #b2ffe5; }
-@media (max-width: 48rem) {
+@media (max-width: 56rem) {
   .biography-screen::after { background: rgb(4 11 21 / 77%); }
 }
 @media print {
