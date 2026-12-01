@@ -76,9 +76,6 @@ main { min-height: 65vh; }
 .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
 .skills-grid, .about-grid, .detail-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .about-grid { align-items: start; }
-.skills-grid .learning-assistants { grid-column: 1 / -1; }
-.learning-assistants p, .learning-assistants ul { max-width: 75ch; }
-.learning-assistants li + li { margin-top: .5rem; }
 .bio p, .credential p, .skills-grid p, .detail-notes p, .project-context p { margin-top: .75rem; }
 .work-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
 .card-visual { display: block; background: #23364d; }
@@ -111,9 +108,6 @@ figcaption { color: var(--muted); padding-top: .5rem; }
   .hero-credential { max-width: 29rem; }
 }
 
-.research-intro { max-width: 54rem; }
-.research-intro .eyebrow { margin: 0 0 .85rem; font-size: .875rem; }
-.research-intro h1 { max-width: 16ch; font-size: clamp(2.65rem, 6vw, 4.75rem); }
 .research-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(1.5rem, 5vw, 4.5rem); }
 .research-projects h3 { margin: 1.5rem 0 .45rem; }
 .publications { padding: clamp(1.2rem, 3vw, 2rem); border-top: 3px solid var(--accent); background: var(--panel); }
@@ -121,7 +115,8 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 .publications li + li { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .publication-venue { font-size: .875rem; color: var(--muted); font-weight: 700; }
 .publications cite { display: block; margin: .35rem 0; font-size: 1.075rem; line-height: 1.4; font-weight: 700; font-style: normal; }
-.about-page .about-grid { padding-top: 2rem; margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.publications > p { margin-top: .65rem; }
+.learning-assistants { padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
 @media (max-width: 46rem) {
   .research-grid { grid-template-columns: minmax(0, 1fr); }
 }
