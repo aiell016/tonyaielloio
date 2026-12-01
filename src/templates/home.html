@@ -19,7 +19,7 @@
 <section class="wrap home-work" aria-labelledby="featured">
   <div class="section-head"><h2 id="featured">Selected work</h2><a href="/projects/">All projects</a></div>
   <div class="cards">
-    <% for (const slug of ['on-the-radar', 'project-volga', 'mission-got-your-six']) { %>
+    <% for (const slug of ['mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']) { %>
       <%- include('card.html', { project: projects.find(item => item.slug === slug) }) %>
     <% } %>
   </div>
