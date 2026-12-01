@@ -1,6 +1,10 @@
 const projects = require('./projects.json')
 const profile = require('./profile')
 
+const lastInProjectIndex = ['on-the-radar', 'project-volga']
+const projectIndex = [...projects].sort((a, b) =>
+  lastInProjectIndex.indexOf(a.slug) - lastInProjectIndex.indexOf(b.slug))
+
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
   ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
@@ -18,7 +22,7 @@ const categories = [
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
     description: 'Anthony “Tony” Aiello’s portfolio covers secure software development, AI in computer science education, and community projects like Mission Got Your Six.' },
-  { path: '/projects/', template: 'projects', title: 'Software & Web Design Case Studies | Anthony Aiello', heading: 'Software & web design projects', projects,
+  { path: '/projects/', template: 'projects', title: 'Software & Web Design Case Studies | Anthony Aiello', heading: 'Software & web design projects', projects: projectIndex,
     description: 'See how Anthony Aiello built software and websites, from a Vue course planner to a veterans’ nonprofit site. Each case study includes original project screens.' },
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
     description: 'Anthony Aiello’s path from audio engineering to enterprise IT and software consulting includes a master’s in Computer and Information Systems at UW–Parkside.' },
