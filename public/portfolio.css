@@ -85,6 +85,11 @@ main { min-height: 65vh; }
 .card-visual:focus-visible { outline-offset: -4px; }
 .card-visual img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .card-copy { padding: 1.15rem; }
+.home-confidential { margin-top: 1.25rem; }
+.research-story { max-width: 72ch; }
+.research-story h2 { margin-top: 2rem; }
+.research-story p { margin-top: .75rem; }
+.research-story .sources { font-size: .95rem; }
 .card-title, .card-description, .card-visit { margin-top: .55rem; }
 .card-title a { color: var(--ink); }
 .card-title { font-size: 1.3rem; letter-spacing: normal; }

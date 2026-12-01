@@ -1,5 +1,27 @@
 [
   {
+    "slug": "aiela",
+    "title": "AIELA",
+    "group": "Applications",
+    "intro": "I led the team that built the Artificial Intelligence Enhanced Learning Assistant. We tested a Raspberry Pi prototype and a web app with computer science students.",
+    "links": [
+      {
+        "label": "Read the 2025 IEEE comparison",
+        "url": "https://doi.org/10.1109/SoutheastCon56624.2025.10971472"
+      },
+      {
+        "label": "Read the 2024 IEEE pilot study",
+        "url": "https://doi.org/10.1109/FIE61694.2024.10893294"
+      }
+    ],
+    "images": [],
+    "detail": {
+      "related": "on-the-radar"
+    },
+    "searchTitle": "AIELA | AI Learning Assistant Research",
+    "searchDescription": "Anthony Aiello led the team that built and evaluated Raspberry Pi and web prototypes of AIELA after an NSF-funded Learning Assistant pilot at UW–Parkside."
+  },
+  {
     "slug": "dj-tonya",
     "title": "DJ Tonya",
     "group": "Web design",
@@ -62,8 +84,8 @@
     "slug": "on-the-radar",
     "title": "On the Radar",
     "group": "Applications",
-    "intro": "A course-planning prototype that uses a radar chart to show which requirements a student’s course choices cover.",
-    "story": "I worked on the team that built the Vue version for students, advisors, and department administrators. We used MongoDB, Express, Vue, and Node.js. A later team continued the project in Angular. The screenshot shows the version our team worked on.",
+    "intro": "I built the Vue site for a course planner that shows how a student’s course choices fit their general education requirements.",
+    "story": "I built the entire Vue site for On the Radar. Our team used MongoDB, Express, Vue, and Node.js to develop the course planner for students, advisors, and department administrators. A later team continued the project in Angular. The screenshot below shows my Vue implementation.",
     "links": [
       {
         "label": "Open the course planner",
@@ -80,12 +102,12 @@
       }
     ],
     "detail": {
-      "title": "One plan, several viewpoints",
-      "body": "A list can tell a student which courses they picked. The radar chart was our way of showing which general education requirements those choices covered.",
+      "title": "Why we used a radar chart",
+      "body": "A course list answers “What have I picked?” The next question for a student and advisor is “Which requirements do those choices cover?” We placed a radar chart beside the course controls so they could see the pattern across requirements while discussing the same plan.",
       "related": "project-volga"
     },
     "searchTitle": "On the Radar: Vue Course Planner",
-    "searchDescription": "On the Radar maps course choices to degree requirements with a radar chart. Tony Aiello’s team built the planner with MongoDB, Express, Vue, and Node.js."
+    "searchDescription": "On the Radar maps course choices to degree requirements with a radar chart. Tony Aiello built the Vue site for his team’s course-planning prototype."
   },
   {
     "slug": "mission-got-your-six",

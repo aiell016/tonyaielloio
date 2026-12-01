@@ -8,12 +8,12 @@ const projectIndex = [...projects].sort((a, b) =>
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
   ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
-  ['/about/', 'About'], ['/biography/', 'What Have I gotten Myself Into'], [profile.contactUrl, profile.contactLabel]
+  ['/about/', 'About'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
-  { path: '/projects/category/applications/', label: 'Applications', heading: 'Full-stack applications',
-    description: 'Project Volga connects a bookstore catalog to a shopping cart. On the Radar uses a Vue dashboard to show students which degree requirements their courses cover.' },
+  { path: '/projects/category/applications/', label: 'Applications', heading: 'Software applications',
+    description: 'AIELA helps students work through programming questions. On the Radar maps course choices to degree requirements, and Project Volga connects a book catalog to a cart.' },
   { path: '/projects/category/community/', label: 'Client & community', heading: 'Client and community websites',
     description: 'Client and community projects include Mission Got Your Six, CCSC Midwest conferences, a harpist’s music store, and a local shea butter storefront.' },
   { path: '/projects/category/web-design/', label: 'Web design', heading: 'Web design projects',
@@ -21,9 +21,9 @@ const categories = [
 ]
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
-    description: 'Anthony “Tony” Aiello’s portfolio covers secure software development, AI in computer science education, and community projects like Mission Got Your Six.' },
-  { path: '/projects/', template: 'projects', title: 'Software & Web Design Case Studies | Anthony Aiello', heading: 'Software & web design projects', projects: projectIndex,
-    description: 'See how Anthony Aiello built software and websites, from a Vue course planner to a veterans’ nonprofit site. Each case study includes original project screens.' },
+    description: 'Explore Tony Aiello’s work in applied AI and software development, including the AIELA research prototypes, the On the Radar planner, and Mission Got Your Six.' },
+  { path: '/projects/', template: 'projects', title: 'Software, AI Research & Web Projects | Anthony Aiello', heading: 'Software, research & web projects', projects: projectIndex,
+    description: 'Explore AIELA, a learning assistant tested in computer science discussions, the Vue course planner I built, and websites for clients and community organizations.' },
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
     description: 'Anthony Aiello’s path from audio engineering to enterprise IT and software consulting includes a master’s in Computer and Information Systems at UW–Parkside.' },
   { path: '/biography/', template: 'biography', title: 'DJ Tonya at La Cage and Beyond | Anthony Aiello’s Biography',

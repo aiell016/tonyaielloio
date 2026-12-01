@@ -167,13 +167,12 @@ const filmSources = film.childNodes.filter(node => node.tagName === 'source')
 assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
 
 const home = documents.get('/')
-const featuredSlugs = ['dj-tonya', 'mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']
+const featuredSlugs = ['aiela', 'on-the-radar', 'mission-got-your-six']
 const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {
   const project = projects.find(item => item.slug === slug)
-  const image = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0]
-  checkScreenshot(home, project, image)
+  if (project.images.length) checkScreenshot(home, project, project.images[0])
 }
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)

@@ -4,6 +4,9 @@
   <header class="page-intro detail-intro">
     <h1><%= project.title %></h1><p><%= project.intro %></p>
   </header>
+  <% if (project.slug === 'aiela') { %>
+    <%- include('aiela.html', { project }) %>
+  <% } else { %>
   <div class="detail-notes">
     <div><h2>About the project</h2><p><%= project.story %></p></div>
     <div class="project-links">
@@ -15,6 +18,7 @@
   <section class="project-context" aria-labelledby="project-focus">
     <h2 id="project-focus"><%= project.detail.title %></h2><p><%= project.detail.body %></p>
   </section>
+  <% } %>
   <% if (project.images.length) { %>
   <section class="gallery" aria-labelledby="screenshots">
     <div class="section-head"><h2 id="screenshots"><%= project.galleryTitle || 'Original screenshots' %></h2></div>

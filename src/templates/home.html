@@ -2,12 +2,12 @@
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Anthony “Tony” Aiello</p>
-      <h1>Secure software.<br> Practical systems.</h1>
-      <p class="hero-summary">I’m a computer science educator with a concentration in cybersecurity and secure software development doing cool R&D projects with agentic AI. </p>
+      <h1>Applied AI and<br> software development</h1>
+      <p class="hero-summary">I led the team that built AIELA to help computer science students work through programming questions. We tested two prototypes in the classroom and published what students told us.</p>
       <div class="actions">
-        <a class="button primary" href="/projects/">Explore my projects</a>
+        <a class="button primary" href="/projects/aiela/">Explore the AIELA case study</a>
         <a class="button secondary" href="<%= profile.contactUrl %>"><%= profile.contactLabel %></a>
-        <a href="/skills/#ai-learning-assistants">AI research &amp; IEEE papers</a>
+        <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
       </div>
     </div>
     <div class="hero-credential">
@@ -20,16 +20,15 @@
 <section class="wrap home-work" aria-labelledby="featured">
   <div class="section-head"><h2 id="featured">Selected work</h2><a href="/projects/">All projects</a></div>
   <div class="cards">
-    <% for (const slug of ['dj-tonya', 'mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']) { %>
+    <% for (const slug of ['aiela', 'on-the-radar', 'mission-got-your-six']) { %>
       <% const project = projects.find(item => item.slug === slug) %>
-      <% const cardImage = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0] %>
-      <%- include('card.html', { project, cardImage }) %>
+      <%- include('card.html', { project }) %>
     <% } %>
-    <article class="work-card text-card">
-      <div class="card-copy">
-        <h3>Confidential projects</h3>
-        <p class="card-description">Some projects involve sensitive work or nondisclosure agreements. We share client projects publicly only with the client’s permission.</p>
-      </div>
-    </article>
   </div>
+  <article class="work-card home-confidential">
+    <div class="card-copy">
+      <h3>Confidential projects</h3>
+      <p class="card-description">Some projects involve sensitive work or nondisclosure agreements. We share client projects publicly only with the client’s permission.</p>
+    </div>
+  </article>
 </section>
