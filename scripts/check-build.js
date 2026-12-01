@@ -167,7 +167,7 @@ const filmSources = film.childNodes.filter(node => node.tagName === 'source')
 assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
 
 const home = documents.get('/')
-const featuredSlugs = ['mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']
+const featuredSlugs = ['dj-tonya', 'mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']
 const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {

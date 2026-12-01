@@ -1,5 +1,35 @@
 [
   {
+    "slug": "dj-tonya",
+    "title": "DJ Tonya",
+    "group": "Web design",
+    "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
+    "story": "I built DJTonya.net to share my mixes and give listeners a place to revisit the music. The archive brings together music video mixes, numbered mixtapes, and playlists.",
+    "links": [
+      {
+        "label": "Explore the music archive",
+        "url": "https://djtonya.net/"
+      }
+    ],
+    "images": [
+      {
+        "file": "dj-tonya.webp",
+        "caption": "DJTonya.net featured image",
+        "alt": "Featured photograph from the DJ Tonya music archive.",
+        "width": 840,
+        "height": 560
+      }
+    ],
+    "galleryTitle": "Featured image",
+    "detail": {
+      "title": "Finding music in the archive",
+      "body": "Listeners can browse individual mixes and mixtapes or explore playlists organized around favorites and Hall of Fame selections.",
+      "related": "gear-blabs"
+    },
+    "searchTitle": "DJ Tonya Music Archive",
+    "searchDescription": "Explore Tony Aiello’s DJ Tonya website, a music archive for video mixes, mixtapes, and curated playlists."
+  },
+  {
     "slug": "project-volga",
     "title": "Project Volga",
     "group": "Applications",
