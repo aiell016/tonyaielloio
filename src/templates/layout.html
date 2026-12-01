@@ -21,6 +21,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/hotglobe2.ico">
   <link rel="stylesheet" href="/portfolio.css">
+  <% if (page.template === 'biography') { %>
+  <link rel="stylesheet" href="/biography-film.css">
+  <script src="/biography-film.js" defer></script>
+  <% } %>
   <% if (structuredData) { %><script type="application/ld+json"><%- structuredData %></script><% } %>
   <script src="/site.js" defer></script>
 </head>

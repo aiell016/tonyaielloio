@@ -1,0 +1,40 @@
+.biography-page {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+.biography-screen, .biography { grid-area: 1 / 1; }
+.biography-screen {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+.biography-screen video, .biography-screen::after { position: absolute; inset: 0; }
+.biography-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.biography-screen::after {
+  content: '';
+  background: linear-gradient(90deg, rgb(4 11 21 / 83%), rgb(4 11 21 / 76%) 58%, rgb(4 11 21 / 42%) 100%);
+}
+.biography { position: relative; z-index: 1; }
+.biography .playback-toggle, .biography .film-link { margin-top: 1rem; }
+.biography .playback-toggle { cursor: pointer; }
+.biography .film-link:not([hidden]) { display: inline-block; }
+
+@media (max-width: 68rem) {
+  .biography-screen::after { background: rgb(4 11 21 / 72%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .biography-screen:not(.motion-enabled) { background: var(--bg) url('/media/la-cage-pride.webp') center / cover; }
+  .biography-screen:not(.motion-enabled) video { visibility: hidden; }
+}
+@media print {
+  .biography-page { display: block; background: white; }
+  .biography-screen, .biography .playback-toggle, .biography .film-link { display: none; }
+  .biography, .biography p, .biography a { color: black; }
+}

@@ -127,6 +127,12 @@ for (const project of projects) {
     assert(!documents.get(other.path).hrefs.includes(url), 'Incorrect category for ' + project.slug)
   }
 }
+const film = documents.get('/biography/').nodes.find(node => node.tagName === 'video')
+assert(film, 'The biography must render its background video in HTML')
+for (const name of ['autoplay', 'muted', 'loop', 'playsinline']) assert.equal(attr(film, name), '')
+const filmSources = film.childNodes.filter(node => node.tagName === 'source')
+assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
+
 const home = documents.get('/')
 const featuredSlugs = ['mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']
 const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
