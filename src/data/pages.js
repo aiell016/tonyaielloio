@@ -8,7 +8,7 @@ const projectIndex = [...projects].sort((a, b) =>
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
   ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
-  ['/about/', 'About'], ['/biography/', 'What Have I gotten Myself Into'], [profile.contactUrl, 'Contact']
+  ['/about/', 'About'], ['/biography/', 'What Have I gotten Myself Into'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
