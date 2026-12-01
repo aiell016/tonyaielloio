@@ -24,8 +24,8 @@ const pages = [
     description: 'Learn about Anthony Aiello’s background in audio engineering, enterprise IT, software development, computer science education, and consulting.' },
   { path: '/biography/', template: 'biography', title: 'Anthony “Tony” Aiello | Biography',
     description: 'A sourced biography of Anthony Aiello, from DJ Tonya and Milwaukee’s La Cage to audio engineering, software development, and research.' },
-  { path: '/skills/', template: 'skills', title: 'Technical Skills | Anthony Aiello',
-    description: 'Explore Anthony Aiello’s AIELA and AURRA research projects, IEEE publications on AI learning assistants, and skills in software development, systems, and databases.' }
+  { path: '/skills/', template: 'skills', title: 'Technical Skills & Tools | Anthony Aiello',
+    description: 'Explore Anthony Aiello’s AI research, IEEE papers, and technical skills, plus the tools he uses for software development, design, music, and 3D modeling.' }
 ]
 for (const category of categories.slice(1)) {
   pages.push({ ...category, template: 'projects', title: category.heading + ' | Tony Aiello',

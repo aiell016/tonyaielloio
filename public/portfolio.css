@@ -76,6 +76,9 @@ main { min-height: 65vh; }
 .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
 .skills-grid, .about-grid, .detail-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .about-grid { align-items: start; }
+.tools-link { display: inline-block; margin-top: .85rem; }
+.tools-section { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.tools-section > h2 { margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
 .bio p, .credential p, .skills-grid p, .detail-notes p, .project-context p { margin-top: .75rem; }
 .work-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
 .card-visual { display: block; background: #23364d; }
