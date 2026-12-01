@@ -21,7 +21,9 @@
   <div class="section-head"><h2 id="featured">Selected work</h2><a href="/projects/">All projects</a></div>
   <div class="cards">
     <% for (const slug of ['mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']) { %>
-      <%- include('card.html', { project: projects.find(item => item.slug === slug) }) %>
+      <% const project = projects.find(item => item.slug === slug) %>
+      <% const cardImage = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0] %>
+      <%- include('card.html', { project, cardImage }) %>
     <% } %>
   </div>
 </section>

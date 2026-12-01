@@ -172,7 +172,8 @@ const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') =
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {
   const project = projects.find(item => item.slug === slug)
-  checkScreenshot(home, project, project.images[0])
+  const image = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0]
+  checkScreenshot(home, project, image)
 }
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
