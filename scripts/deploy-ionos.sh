@@ -78,8 +78,8 @@ for route in '' 'projects/' 'skills/' 'about/' 'biography/' 'projects/project-vo
 done
 contact_redirect=$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' \
   --max-time 25 --retry 2 "$site/contact/?verify=$proof")
-if [[ "$contact_redirect" != '301 https://aiello.io/' ]]; then
-  echo "The portfolio contact URL did not redirect to the Aiello.io homepage." >&2
+if [[ "$contact_redirect" != '301 https://aiello.io/contact/#wpcf7-f358-p10-o1' ]]; then
+  echo "The portfolio contact URL did not redirect to the Aiello.io contact form." >&2
   exit 1
 fi
 echo "Verified the portfolio pages, contact redirect, project archive, robots.txt and sitemap on $site."
