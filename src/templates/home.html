@@ -25,5 +25,11 @@
       <% const cardImage = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0] %>
       <%- include('card.html', { project, cardImage }) %>
     <% } %>
+    <article class="work-card text-card">
+      <div class="card-copy">
+        <h3>Confidential projects</h3>
+        <p class="card-description">Some projects involve sensitive work or nondisclosure agreements. We share client projects publicly only with the client’s permission.</p>
+      </div>
+    </article>
   </div>
 </section>

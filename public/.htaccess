@@ -20,8 +20,7 @@ RewriteRule ^projects/(?:rainbow-of-dreams|chi-steppin)(?:/index\.html|/)?$ - [G
 RewriteRule ^media/(?:rainbow-gifts|chi-steppin)\.webp$ - [G,L,NC]
 RewriteRule ^media/racine-lakefront\.webp$ /media/lakefront-sunrise.webp [R=301,L,NC]
 RewriteRule ^(?:teaching|research)(?:/.*)?$ - [G,L,NC]
-RewriteRule ^projects/(?:app-factory|student-software-portfolio|dj-tonya)(?:/index\.html|/)?$ - [G,L,NC]
-RewriteRule ^media/dj-tonya\.webp$ - [G,L,NC]
+RewriteRule ^projects/(?:app-factory|student-software-portfolio)(?:/index\.html|/)?$ - [G,L,NC]
 
 # Preserve bookmarks to the original project filters.
 RewriteCond %{QUERY_STRING} (?:^|&)group=(applications|community|web-design)(?:&|$)
