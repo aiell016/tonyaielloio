@@ -124,9 +124,13 @@ for (const project of projects) {
     assert(!documents.get(other.path).hrefs.includes(url), 'Incorrect category for ' + project.slug)
   }
 }
-for (const slug of ['project-volga', 'mission-got-your-six']) {
+const home = documents.get('/')
+const featuredSlugs = ['mission-got-your-six', 'ccsc-midwest', 'save-the-tigers']
+const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
+assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
+for (const slug of featuredSlugs) {
   const project = projects.find(item => item.slug === slug)
-  checkScreenshot(documents.get('/'), project, project.images[0])
+  checkScreenshot(home, project, project.images[0])
 }
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
