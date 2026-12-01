@@ -1,9 +1,10 @@
 const projects = require('./projects.json')
+const profile = require('./profile')
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
   ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
-  ['/about/', 'About'], ['/biography/', 'What Have I gotten Myself Into'], ['/contact/', 'Contact']
+  ['/about/', 'About'], ['/biography/', 'What Have I gotten Myself Into'], [profile.contactUrl, 'Contact']
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
@@ -16,17 +17,17 @@ const categories = [
 ]
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Secure Software Development & Cybersecurity',
-    description: 'Anthony Aiello is an MS CIS graduate focused on cybersecurity and secure software development. Explore his software, web, and systems portfolio.' },
+    description: 'Explore Anthony Aiello’s software and web projects, consulting work, and research on AI learning assistants for computer science education.' },
   { path: '/projects/', template: 'projects', title: 'Software & Web Projects | Anthony Aiello', heading: 'Projects', projects,
     description: 'Explore Anthony Aiello’s full-stack applications, client websites, and web design projects through case studies and original screenshots.' },
-  { path: '/about/', template: 'about', title: 'About Anthony Aiello | MS CIS Graduate',
-    description: 'Learn about Anthony Aiello’s MS CIS concentration in cybersecurity and secure software development and his path from technical operations to software.' },
+  { path: '/about/', template: 'about', title: 'About Anthony Aiello | Computing and Consulting',
+    description: 'Learn how Anthony Aiello moved from audio engineering into software development, enterprise IT, and computer science education, and read about his consulting work.' },
   { path: '/biography/', template: 'biography', title: 'Anthony “Tony” Aiello | Biography',
     description: 'A sourced biography of Anthony Aiello, from DJ Tonya and Milwaukee’s La Cage to audio engineering, software development, and research.' },
   { path: '/skills/', template: 'skills', title: 'Technical Skills | Anthony Aiello',
     description: 'Explore Anthony Aiello’s skills in secure software development, systems, databases, and AI learning assistants, including his research on LLMs in computer science education.' },
-  { path: '/contact/', template: 'contact', title: 'Contact Anthony Aiello | Career Opportunities',
-    description: 'Contact Anthony Aiello about software development, cybersecurity, and systems roles.' }
+  { path: '/contact/', template: 'contact', title: 'Contact Anthony Aiello',
+    description: 'Get in touch with Anthony Aiello about his projects, research, or consulting work through the contact form on Aiello.io.' }
 ]
 for (const category of categories.slice(1)) {
   pages.push({ ...category, template: 'projects', title: category.heading + ' | Tony Aiello',
