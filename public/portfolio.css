@@ -87,6 +87,7 @@ main { min-height: 65vh; }
 .card-copy { padding: 1.15rem; }
 .card-title, .card-description, .card-visit { margin-top: .55rem; }
 .card-title a { color: var(--ink); }
+.card-title { font-size: 1.3rem; letter-spacing: normal; }
 .card-visit { display: inline-block; }
 .result-count, .breadcrumbs { margin: 1rem 0; color: var(--muted); }
 .breadcrumbs { overflow-wrap: anywhere; }

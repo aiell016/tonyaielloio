@@ -1,0 +1,10 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <% for (const [index, entry] of breadcrumbs.entries()) { %>
+    <% if (index > 0) { %><span aria-hidden="true">/</span><% } %>
+    <% if (entry.path === page.path) { %>
+      <span aria-current="page"><%= entry.name %></span>
+    <% } else { %>
+      <a href="<%= entry.path %>"><%= entry.name %></a>
+    <% } %>
+  <% } %>
+</nav>

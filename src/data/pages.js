@@ -8,28 +8,36 @@ const navigation = [
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
-  { path: '/projects/category/applications/', label: 'Applications', heading: 'Software applications',
-    description: 'Explore Anthony Aiello’s Project Volga bookstore and On the Radar course planner, with original screenshots and links to both applications.' },
+  { path: '/projects/category/applications/', label: 'Applications', heading: 'Full-stack applications',
+    description: 'Project Volga connects a bookstore catalog to a shopping cart. On the Radar uses a Vue dashboard to show students which degree requirements their courses cover.' },
   { path: '/projects/category/community/', label: 'Client & community', heading: 'Client and community websites',
-    description: 'Explore websites for a veterans’ nonprofit, computing conferences, a musician and a local entrepreneur, with project histories and website links.' },
+    description: 'Client and community projects include Mission Got Your Six, CCSC Midwest conferences, a harpist’s music store, and a local shea butter storefront.' },
   { path: '/projects/category/web-design/', label: 'Web design', heading: 'Web design projects',
-    description: 'Visit Anthony Aiello’s web design projects, including an early DJ equipment store and hand-coded websites.' }
+    description: 'An early Milwaukee DJ store, a WordPress audio blog, and hand-coded sites for Barnacle Bud’s and Save the Tigers trace Tony Aiello’s work in web design.' }
 ]
 const pages = [
-  { path: '/', template: 'home', title: 'Anthony Aiello | Secure Software Development & Cybersecurity',
-    description: 'Explore Anthony Aiello’s software and web projects, consulting work, and research on AI learning assistants for computer science education.' },
-  { path: '/projects/', template: 'projects', title: 'Software & Web Projects | Anthony Aiello', heading: 'Projects', projects,
-    description: 'Explore Anthony Aiello’s full-stack applications, client websites, and web design projects through case studies and original screenshots.' },
-  { path: '/about/', template: 'about', title: 'About Anthony Aiello | Computing and Consulting',
-    description: 'Learn about Anthony Aiello’s background in audio engineering, enterprise IT, software development, computer science education, and consulting.' },
-  { path: '/biography/', template: 'biography', title: 'Anthony “Tony” Aiello | Biography',
-    description: 'A sourced biography of Anthony Aiello, from DJ Tonya and Milwaukee’s La Cage to audio engineering, software development, and research.' },
-  { path: '/skills/', template: 'skills', title: 'Technical Skills & Tools | Anthony Aiello',
-    description: 'Explore Anthony Aiello’s AI research, IEEE papers, and technical skills, plus the tools he uses for software development, design, music, and 3D modeling.' }
+  { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
+    description: 'Anthony “Tony” Aiello’s portfolio covers secure software development, AI in computer science education, and community projects like Mission Got Your Six.' },
+  { path: '/projects/', template: 'projects', title: 'Software & Web Design Case Studies | Anthony Aiello', heading: 'Software & web design projects', projects,
+    description: 'See how Anthony Aiello built software and websites, from a Vue course planner to a veterans’ nonprofit site. Each case study includes original project screens.' },
+  { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
+    description: 'Anthony Aiello’s path from audio engineering to enterprise IT and software consulting includes a master’s in Computer and Information Systems at UW–Parkside.' },
+  { path: '/biography/', template: 'biography', title: 'DJ Tonya at La Cage and Beyond | Anthony Aiello’s Biography',
+    description: 'Trace Anthony Aiello’s years as DJ Tonya at La Cage in Milwaukee, his Billboard dance charts and PrideFest work, and his return to computer science.',
+    image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
+  { path: '/skills/', template: 'skills', title: 'AI Research, Technical Skills & Tools | Anthony Aiello',
+    description: 'Read Anthony Aiello’s IEEE papers on the AIELA learning assistant and explore his work with full-stack software, Linux systems, and local AI tools.',
+    papers: [
+      { year: '2025', venue: 'IEEE SoutheastCon', url: 'https://doi.org/10.1109/SoutheastCon56624.2025.10971472',
+        title: 'Student Preferences in Interacting with AI-Enhanced Learning Assistants (AIELA): A Comparative Study' },
+      { year: '2024', venue: 'IEEE Frontiers in Education', url: 'https://doi.org/10.1109/FIE61694.2024.10893294',
+        title: 'Enhancing CS Education with LAs Using AI-Empowered AIELA Program' }
+    ] }
 ]
 for (const category of categories.slice(1)) {
+  const collection = projects.filter(project => project.group === category.label)
   pages.push({ ...category, template: 'projects', title: category.heading + ' | Tony Aiello',
-    projects: projects.filter(project => project.group === category.label) })
+    projects: collection, image: collection[0]?.images[0] })
 }
 for (const project of projects) {
   pages.push({ path: '/projects/' + project.slug + '/', template: 'project', project,

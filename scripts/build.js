@@ -10,7 +10,7 @@ const dist = path.join(root, 'dist')
 const layoutFile = path.join(root, 'src/templates/layout.html')
 const render = ejs.compile(fs.readFileSync(layoutFile, 'utf8'), { filename: layoutFile })
 const defaultImage = { file: 'lakefront-sunrise.webp', alt: 'Sunrise reflecting off Lake Michigan below a bank of clouds.' }
-const person = { '@type': 'Person', '@id': siteUrl + '/about/#anthony-aiello', name: profile.name, alternateName: 'Tony Aiello', url: siteUrl + '/about/' }
+const person = { '@type': 'Person', '@id': siteUrl + '/about/#anthony-aiello', name: profile.name, alternateName: ['Tony Aiello', 'DJ Tonya'], url: siteUrl + '/about/' }
 const website = { '@type': 'WebSite', '@id': siteUrl + '/#website', url: siteUrl + '/', name: 'Tony Aiello’s Portfolio', author: { '@id': person['@id'] } }
 
 function websiteFor(project, image) {
@@ -23,16 +23,45 @@ function websiteFor(project, image) {
   return site
 }
 
+function projectBreadcrumbs(page) {
+  if (page.template !== 'projects' && !page.project) return []
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]
+  if (page.path === '/projects/') return trail
+  const category = page.project ? categories.find(category => category.label === page.project.group) : page
+  trail.push({ name: category.label, path: category.path })
+  if (page.project) trail.push({ name: page.project.title, path: page.path })
+  return trail
+}
+
 function metadata(page, canonical, breadcrumbs) {
   if (!canonical) return null
   const item = { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical,
     name: page.title, description: page.description, isPartOf: { '@id': website['@id'] } }
-  const graph = [item]
-  if (page.path === '/') graph.push(website, person)
+  const graph = [item, website, person]
+  if (page.image) item.image = siteUrl + '/media/' + page.image.file
   if (page.template === 'about') {
     item['@type'] = 'ProfilePage'
     item.mainEntity = { '@id': person['@id'] }
-    graph.push(person)
+  }
+  if (page.template === 'biography') {
+    item['@type'] = 'AboutPage'
+    item.about = { '@id': person['@id'] }
+  }
+  if (page.papers) {
+    item.citation = page.papers.map(paper => ({ '@type': 'ScholarlyArticle', name: paper.title, url: paper.url }))
+  }
+  if (page.template === 'projects') {
+    item['@type'] = 'CollectionPage'
+    item.mainEntity = { '@type': 'ItemList', numberOfItems: page.projects.length,
+      itemListElement: page.projects.map((project, index) => ({
+        '@type': 'ListItem', position: index + 1, name: project.title, url: siteUrl + '/projects/' + project.slug + '/'
+      })) }
+  }
+  if (page.project) {
+    const project = page.project
+    item.mainEntity = { '@type': 'Article', '@id': canonical + '#case-study', headline: project.title,
+      description: project.intro, author: { '@id': person['@id'] }, mainEntityOfPage: { '@id': item['@id'] },
+      image: project.images.map(image => siteUrl + '/media/' + image.file) }
   }
   if (breadcrumbs.length) {
     item.breadcrumb = { '@id': canonical + '#breadcrumb' }
@@ -57,9 +86,7 @@ for (const [packageName, files] of Object.entries(fonts)) {
 }
 for (const page of [...pages, notFound]) {
   const canonical = page === notFound ? null : siteUrl + page.path
-  const breadcrumbs = page.project ? [
-    { name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: page.project.title, path: page.path }
-  ] : []
+  const breadcrumbs = projectBreadcrumbs(page)
   const html = render({ page, canonical, breadcrumbs, categories, navigation, siteUrl, projects, profile,
     websiteFor, shareImage: page.image || defaultImage,
     structuredData: metadata(page, canonical, breadcrumbs) })
@@ -67,7 +94,11 @@ for (const page of [...pages, notFound]) {
   fs.mkdirSync(path.dirname(output), { recursive: true })
   fs.writeFileSync(output, html)
 }
-const urls = pages.map(page => '  <url><loc>' + siteUrl + page.path + '</loc></url>').join('\n')
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n')
+const urls = pages.map(page => {
+  const images = (page.project?.images || []).map(image =>
+    '    <image:image><image:loc>' + siteUrl + '/media/' + encodeURIComponent(image.file) + '</image:loc></image:image>')
+  return ['  <url>', '    <loc>' + siteUrl + page.path + '</loc>', ...images, '  </url>'].join('\n')
+}).join('\n')
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls + '\n</urlset>\n')
 fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + siteUrl + '/sitemap.xml\n')
 process.stdout.write('Built ' + pages.length + ' static pages, the error page and the sitemap.\n')

@@ -71,7 +71,28 @@ for (const page of [...pages, notFound]) {
     assert.equal(attr(canonical, 'href'), siteUrl + page.path)
     assert(!all('meta').some(tag => attr(tag, 'name') === 'robots' && /noindex/i.test(attr(tag, 'content'))))
     const schema = JSON.parse(content(all('script').find(tag => attr(tag, 'type') === 'application/ld+json')))
-    assert(schema['@graph'].some(item => item.url === siteUrl + page.path))
+    const pageNode = schema['@graph'].find(item => item['@id'] === siteUrl + page.path + '#webpage')
+    assert.equal(pageNode.url, siteUrl + page.path)
+    assert.equal(pageNode.description, page.description)
+    if (page.project || page.template === 'projects') {
+      const trail = schema['@graph'].find(item => item['@id'] === pageNode.breadcrumb['@id']).itemListElement
+      const nav = all('nav').find(node => attr(node, 'aria-label') === 'Breadcrumb')
+      const visibleTrail = elements(nav).filter(node => node.tagName === 'a' || attr(node, 'aria-current') === 'page')
+      assert.deepEqual(trail.map(entry => entry.name), visibleTrail.map(content))
+      assert.deepEqual(trail.map(entry => entry.item), visibleTrail.map(node => siteUrl + (attr(node, 'href') || page.path)))
+    }
+    if (page.project) {
+      assert.equal(pageNode.mainEntity.headline, content(all('h1')[0]))
+      assert.deepEqual(pageNode.mainEntity.image, all('img').map(node => siteUrl + attr(node, 'src')))
+    }
+    if (page.template === 'projects') {
+      const caseStudies = links.filter(link => attr(link.parentNode, 'class') === 'card-title')
+      assert.deepEqual(pageNode.mainEntity.itemListElement.map(entry => entry.url), caseStudies.map(link => siteUrl + attr(link, 'href')))
+    }
+    if (page.papers) {
+      const citedLinks = links.filter(link => link.parentNode.tagName === 'cite')
+      assert.deepEqual(pageNode.citation.map(paper => [paper.name, paper.url]), citedLinks.map(link => [content(link), attr(link, 'href')]))
+    }
   }
   for (const img of all('img')) {
     assert(attr(img, 'alt') && +attr(img, 'width') > 0 && +attr(img, 'height') > 0, 'Missing image metadata on ' + page.path)
@@ -97,6 +118,11 @@ for (const [route, doc] of documents) {
 const sitemap = fs.readFileSync(fileFor('/sitemap.xml'), 'utf8')
 const listed = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => match[1])
 assert.deepEqual(listed.sort(), pages.map(page => siteUrl + page.path).sort())
+for (const project of projects) {
+  const entry = sitemap.split('</url>').find(xml => xml.includes('<loc>' + siteUrl + '/projects/' + project.slug + '/</loc>'))
+  const images = Array.from(entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g), match => match[1])
+  assert.deepEqual(images, project.images.map(image => siteUrl + '/media/' + encodeURIComponent(image.file)))
+}
 assert(fs.readFileSync(fileFor('/robots.txt'), 'utf8').includes('Sitemap: ' + siteUrl + '/sitemap.xml'))
 
 function checkScreenshot(doc, project, image) {

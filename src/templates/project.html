@@ -1,10 +1,8 @@
 <% const project = page.project; const related = projects.find(item => item.slug === project.detail.related) %>
-<div class="wrap inner-page project-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <% breadcrumbs.forEach((entry, index) => { %><% if (index) { %><span aria-hidden="true"> / </span><% } %><% if (index === breadcrumbs.length - 1) { %><span aria-current="page"><%= entry.name %></span><% } else { %><a href="<%= entry.path %>"><%= entry.name %></a><% } %><% }) %>
-  </nav>
+<article id="case-study" class="wrap inner-page project-page">
+  <%- include('breadcrumbs.html') %>
   <header class="page-intro detail-intro">
-    <p class="eyebrow"><%= project.group %></p><h1><%= project.title %></h1><p><%= project.intro %></p>
+    <h1><%= project.title %></h1><p><%= project.intro %></p>
   </header>
   <div class="detail-notes">
     <div><h2>About the project</h2><p><%= project.story %></p></div>
@@ -33,4 +31,4 @@
   </section>
   <% } %>
   <nav class="related-project" aria-label="Related work"><p class="eyebrow">Related project</p><a href="/projects/<%= related.slug %>/"><%= related.title %></a></nav>
-</div>
+</article>

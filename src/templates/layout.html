@@ -14,13 +14,14 @@
   <title><%= page.title %></title>
   <meta name="description" content="<%= page.description %>">
   <% if (canonical) { %>
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="<%= canonical %>">
   <meta property="og:url" content="<%= canonical %>">
   <% } else { %>
   <meta name="robots" content="noindex">
   <% } %>
   <meta property="og:site_name" content="Tony Aiello’s Portfolio">
-  <meta property="og:type" content="<%= page.template === 'about' ? 'profile' : 'website' %>">
+  <meta property="og:type" content="<%= page.project ? 'article' : page.template === 'about' ? 'profile' : 'website' %>">
   <meta property="og:title" content="<%= page.title %>">
   <meta property="og:description" content="<%= page.description %>">
   <meta property="og:image" content="<%= siteUrl %>/media/<%= shareImage.file %>">

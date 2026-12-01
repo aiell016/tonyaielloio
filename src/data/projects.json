@@ -25,8 +25,8 @@
       "body": "I first built the storefront around book covers, categories, and a cart. I then connected the catalog to the backend so the book selected by a shopper was the one added to the cart.",
       "related": "natures-best"
     },
-    "searchTitle": "Project Volga Online Bookstore",
-    "searchDescription": "Explore Project Volga, an online bookstore built by Tony Aiello, with a product catalog, shopping cart, and original storefront screenshot."
+    "searchTitle": "Project Volga: Full-Stack Online Bookstore",
+    "searchDescription": "Project Volga began as a bookstore storefront. Across two web development courses, Tony Aiello connected its book catalog to a working shopping cart."
   },
   {
     "slug": "on-the-radar",
@@ -54,8 +54,8 @@
       "body": "A list can tell a student which courses they picked. The radar chart was our way of showing which general education requirements those choices covered.",
       "related": "project-volga"
     },
-    "searchTitle": "On the Radar Academic Course Planner",
-    "searchDescription": "Explore On the Radar, a Vue and MongoDB course-planning prototype. See how the team used a radar chart to show which requirements a student’s choices would cover."
+    "searchTitle": "On the Radar: Vue Course Planner",
+    "searchDescription": "On the Radar maps course choices to degree requirements with a radar chart. Tony Aiello’s team built the planner with MongoDB, Express, Vue, and Node.js."
   },
   {
     "slug": "mission-got-your-six",
@@ -90,8 +90,8 @@
       "body": "I met Nick while I was a student intern. His fundraising and events brought veterans and first responders together, and the site gave people a way to find that work. Former classmates built the first version, and more people joined in 2021. Maintaining the domain and hosting has let the project outlast any one student team.",
       "related": "ccsc-midwest"
     },
-    "searchTitle": "Mission Got Your Six Veterans Website",
-    "searchDescription": "Visit Mission Got Your Six, a veteran-led nonprofit website supporting veterans and first responders. See Tony Aiello’s account of the project and its original design."
+    "searchTitle": "Mission Got Your Six: Veterans’ Nonprofit Website",
+    "searchDescription": "Mission Got Your Six launched in 2019 to support veterans and first responders. Tony Aiello documents the volunteer team, site launch, and donated hosting."
   },
   {
     "slug": "ccsc-midwest",
@@ -148,7 +148,7 @@
       "related": "project-volga"
     },
     "searchTitle": "CCSC Midwest Conference Websites, 2018–2020",
-    "searchDescription": "Explore three CCSC Midwest computing conference websites from 2018 to 2020, with screenshots and links to the appropriate conference archive for each year."
+    "searchDescription": "Compare the 2018, 2019, and 2020 CCSC Midwest conference sites through original screens, calls for papers, registration details, and campus archives."
   },
   {
     "slug": "natures-best",
@@ -176,7 +176,8 @@
       "body": "The homepage paired the founder’s introduction with a photograph of her shea butter. The catalog gave returning visitors a direct path to the products.",
       "related": "project-volga"
     },
-    "searchDescription": "Visit the Nature’s Best Shea Butter storefront and see how an MIS student team organized a real client’s catalog in Weebly."
+    "searchDescription": "A student team built Nature’s Best Shea Butter in Weebly for a local entrepreneur, pairing the founder’s introduction with her product catalog.",
+    "searchTitle": "Nature’s Best Shea Butter: Weebly Storefront"
   },
   {
     "slug": "anne-morse-hambrock",
@@ -211,8 +212,8 @@
       "body": "Someone who wanted to hear Anne play the harp could browse albums and individual tracks. A couple planning a wedding or an organizer booking a speaker needed a booking path, including payments and deposits. The homepage and catalog show how those different reasons for visiting fit under one artist’s name.",
       "related": "project-volga"
     },
-    "searchTitle": "Anne Morse-Hambrock’s Music Website",
-    "searchDescription": "Explore the website and music storefront for harpist and performer Anne Morse-Hambrock, from the original homepage screenshots to her current website."
+    "searchTitle": "Anne Morse-Hambrock: Harpist’s Website & Music Store",
+    "searchDescription": "Original screens from Anne Morse-Hambrock’s website show how listeners could buy harp recordings and event organizers could inquire about performances."
   },
   {
     "slug": "professional-dj-store",
@@ -247,8 +248,8 @@
       "body": "Custom Designed Lighting, Sound & Video was a Milwaukee business that designed and installed equipment for clubs and sports bars. The online shop grew out of its Bay View storefront. I knew what the gear did in a room; the design challenge was explaining the same equipment to someone who could only see a photograph and a price.",
       "related": "gear-blabs"
     },
-    "searchTitle": "Professional DJ Store Web Design Archive",
-    "searchDescription": "Browse an archived Milwaukee DJ equipment store and see the original homepage and catalog that Tony Aiello designed for Custom Designed Lighting, Sound & Video."
+    "searchTitle": "Professional DJ Store: Milwaukee E-Commerce Archive",
+    "searchDescription": "See the original DJ equipment homepage and catalog Tony Aiello designed for Custom Designed Lighting, Sound & Video, a Milwaukee sound and lighting business."
   },
   {
     "slug": "barnacle-buds",
@@ -276,8 +277,8 @@
       "body": "The waterfront setting gave me a starting point, but a visitor also needed to find the menu. The archived homepage shows how I used the waterside photograph, food images, and hand-drawn navigation to put those two tasks together. Writing the HTML and CSS myself let me place each piece of artwork where it belonged.",
       "related": "save-the-tigers"
     },
-    "searchTitle": "Barnacle Bud’s Restaurant Web Design",
-    "searchDescription": "Visit Tony Aiello’s hand-coded Barnacle Bud’s restaurant class project and see how original artwork, navigation and waterfront imagery shaped the site."
+    "searchTitle": "Barnacle Bud’s: Restaurant Website Redesign",
+    "searchDescription": "Tony Aiello hand-coded a class redesign for Barnacle Bud’s in Milwaukee’s Bay View, using original artwork and illustrated navigation to help visitors find the menu."
   },
   {
     "slug": "gear-blabs",
@@ -305,8 +306,8 @@
       "body": "I could draw on the lighting rigs, audio equipment, and performances I already knew from live production. The brief was a mock blog for class, so the point was to learn how a publishing system handles successive articles and images. A photograph of a show could lead into a post about the equipment that made it possible.",
       "related": "professional-dj-store"
     },
-    "searchTitle": "Gear Blabs Audio & Lighting Blog",
-    "searchDescription": "Explore Gear Blabs, Tony Aiello’s early WordPress blog about professional audio and lighting equipment, and visit the original blog archive."
+    "searchTitle": "Gear Blabs: WordPress Audio & Lighting Blog",
+    "searchDescription": "Gear Blabs was Tony Aiello’s first WordPress blog. The class project used stage photography and articles about professional audio and lighting equipment."
   },
   {
     "slug": "save-the-tigers",
@@ -334,7 +335,7 @@
       "body": "The brief called for four or five pages about an endangered species. After researching Bengal tigers, I used Illustrator and Photoshop to make a consistent set of visual elements and built the pages in HTML and CSS. The illustrated navigation helped carry a reader from the opening photograph into the subject.",
       "related": "barnacle-buds"
     },
-    "searchTitle": "Save the Tigers Conservation Website",
-    "searchDescription": "Visit Save the Tigers, Tony Aiello’s hand-coded conservation website. See how research and original visual assets became an HTML and CSS class project."
+    "searchTitle": "Save the Tigers! Bengal Tiger Web Design Project",
+    "searchDescription": "Bengal tiger research became a hand-coded HTML and CSS site with illustrated navigation. See the graphics Tony Aiello made in Illustrator and Photoshop."
   }
 ]

@@ -1,7 +1,8 @@
 <div class="wrap inner-page">
+    <%- include('breadcrumbs.html') %>
     <header class="page-intro">
       <h1><%= page.heading %></h1>
-      <p>Browse full-stack applications, client sites, and web design projects. Select a project title for the case study or a screenshot to open the project website.</p>
+      <p><%= page.description %></p>
     </header>
     <nav aria-label="Filter projects" class="filters">
       <% for (const category of categories) { %>
