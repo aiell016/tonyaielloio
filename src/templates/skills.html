@@ -13,10 +13,10 @@
     <section class="publications">
       <h2>Coauthored IEEE papers</h2>
       <ol>
-        <li><span class="publication-venue">2025 · IEEE SoutheastCon</span>
-          <cite><a href="https://doi.org/10.1109/SoutheastCon56624.2025.10971472">Student Preferences in Interacting with AI-Enhanced Learning Assistants (AIELA): A Comparative Study</a></cite></li>
-        <li><span class="publication-venue">2024 · IEEE Frontiers in Education</span>
-          <cite><a href="https://doi.org/10.1109/FIE61694.2024.10893294">Enhancing CS Education with LAs Using AI-Empowered AIELA Program</a></cite></li>
+        <% for (const paper of page.papers) { %>
+        <li><span class="publication-venue"><%= paper.year %> · <%= paper.venue %></span>
+          <cite><a href="<%= paper.url %>"><%= paper.title %></a></cite></li>
+        <% } %>
       </ol>
     </section>
     <section>
