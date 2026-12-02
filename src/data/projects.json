@@ -142,6 +142,13 @@
   },
   {
     "slug": "amediaplayer",
+    "mobileDownloads": [
+      {
+        "label": "Join the iPhone beta on TestFlight",
+        "url": null,
+        "pending": "Public TestFlight invitations are not open yet."
+      }
+    ],
     "title": "AMediaPlayer",
     "group": "Applications",
     "intro": "I built a native iPhone player that streams music videos and roller-coaster footage from my DJ Tonya archive. Four bundled travel videos also play offline.",

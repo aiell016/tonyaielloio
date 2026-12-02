@@ -9,6 +9,7 @@
     <p class="eyebrow"><%= project.group %></p>
     <<%= heading %> class="card-title"><a href="/projects/<%= project.slug %>/" aria-label="<%= project.title %> case study"><%= project.title %></a></<%= heading %>>
     <p class="card-description"><%= project.intro %></p>
+    <%- include('mobile-downloads.html', { project }) %>
     <a class="text-link card-visit" href="<%= site.url %>" target="_blank" rel="noopener noreferrer"><%= site.label %><span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </article>

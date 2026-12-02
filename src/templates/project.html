@@ -10,6 +10,7 @@
   <div class="detail-notes">
     <div><h2>About The Project</h2><p><%= project.story %></p></div>
     <div class="project-links">
+      <%- include('mobile-downloads.html', { project }) %>
       <% for (const site of project.links) { %>
       <a href="<%= site.url %>" class="text-link" target="_blank" rel="noopener noreferrer"><%= site.label %><span class="sr-only"> (opens in a new tab)</span></a>
       <% } %>
