@@ -85,6 +85,22 @@
     "searchDescription": "Explore the WordPress and WooCommerce storefront Tony Aiello runs for Still Matter, an independent small-batch 3D printing shop."
   },
   {
+    "slug": "uwp-clubs-shop",
+    "title": "UWP Clubs Shop",
+    "group": "Websites",
+    "intro": "A storefront used as a template for an e-commerce training platform.",
+    "technology": "PrestaShop powers the product catalog, shopping cart, and checkout.",
+    "links": [
+      {
+        "label": "Visit UWP Clubs Shop",
+        "url": "https://shop.uwpclubs.com/"
+      }
+    ],
+    "images": [],
+    "searchTitle": "UWP Clubs Shop | PrestaShop Training Storefront",
+    "searchDescription": "Explore the UWP Clubs Shop, a PrestaShop storefront used as a template for an e-commerce training platform."
+  },
+  {
     "slug": "sturtevant-transmission",
     "title": "Sturtevant Transmission",
     "group": "Websites",
