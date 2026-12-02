@@ -144,6 +144,12 @@
     "slug": "amediaplayer",
     "mobileDownloads": [
       {
+        "label": "Download Android APK",
+        "url": "/downloads/AMediaPlayer-1.0.apk",
+        "file": true,
+        "details": "Version 1.0 · Android 8.0 or later · 7.7 MB"
+      },
+      {
         "label": "Join the iPhone beta on TestFlight",
         "url": null,
         "pending": "The iPhone build is private."
@@ -151,9 +157,14 @@
     ],
     "title": "AMediaPlayer",
     "group": "Applications",
-    "intro": "I built a native iPhone player that streams music videos and roller-coaster footage from my DJ Tonya archive. Four bundled travel videos also play offline.",
+    "intro": "AMediaPlayer streams 12 music and roller-coaster videos from my DJ Tonya archive. The native Android and iPhone editions also include four travel videos you can watch offline.",
     "story": "I started AMediaPlayer in 2019 as an idea for a streaming radio app. I chose video so I could work with buffering, thumbnails, and a preview that keeps playing while someone browses the feed.",
     "links": [
+      {
+        "id": "android-screenshot",
+        "label": "View the Android screenshot",
+        "url": "https://tony.aiello.io/media/amediaplayer-android.webp"
+      },
       {
         "id": "screenshot",
         "label": "View the iPhone screenshot",
@@ -167,6 +178,14 @@
     ],
     "images": [
       {
+        "file": "amediaplayer-android.webp",
+        "caption": "Android video catalog on a Pixel 6 emulator",
+        "alt": "The Android catalog lists 12 streaming and four offline videos. The first rows show TomorrowLand, Above & Beyond and ATB Feat Haliene with their artwork.",
+        "width": 432,
+        "height": 960,
+        "site": "android-screenshot"
+      },
+      {
         "file": "amediaplayer-iphone.webp",
         "caption": "AMediaPlayer running on an iPhone 17 Pro simulator",
         "alt": "The iPhone feed shows TomorrowLand and Above & Beyond, with a small looping video preview in the lower-right corner.",
@@ -175,14 +194,14 @@
         "site": "screenshot"
       }
     ],
-    "galleryTitle": "Inside The iPhone App",
+    "galleryTitle": "Inside AMediaPlayer",
     "detail": {
       "title": "One Feed For Streamed And Offline Videos",
-      "body": "Tap any title and the same iOS playback controls open, whether AVPlayer is loading an HTTPS stream or a file on the phone. The Swift 6 update keeps that interaction intact. Simulator tests open one video of each kind and check that playback advances.",
+      "body": "Tap a video to open the playback controls. On Android, entries marked “Available offline” play directly from the installed app. The iPhone edition uses the same catalog with Apple’s native playback controls.",
       "related": "dj-tonya"
     },
-    "searchTitle": "AMediaPlayer For iOS",
-    "searchDescription": "Tony Aiello built AMediaPlayer in Swift to stream videos from DJTonya.net and play bundled clips offline. See the native iPhone player in action."
+    "searchTitle": "AMediaPlayer For Android And iPhone",
+    "searchDescription": "Download AMediaPlayer for Android to stream music and roller-coaster videos from Tony Aiello’s DJ Tonya archive. Four travel videos play offline."
   },
   {
     "slug": "open-arms",

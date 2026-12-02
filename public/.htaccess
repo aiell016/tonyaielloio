@@ -1,5 +1,6 @@
 Options -MultiViews -Indexes
 DirectoryIndex index.html
+AddType application/vnd.android.package-archive .apk
 ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteBase /

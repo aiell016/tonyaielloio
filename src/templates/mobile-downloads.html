@@ -1,6 +1,7 @@
 <% for (const download of project.mobileDownloads || []) { %>
   <% if (download.url) { %>
-  <a class="button primary mobile-download" href="<%= download.url %>" aria-label="<%= download.label %> — <%= project.title %>"><%= download.label %></a>
+  <a class="button primary mobile-download" href="<%= download.url %>"<% if (download.file) { %> download<% } %> aria-label="<%= download.label %> — <%= project.title %>"><%= download.label %></a>
+  <% if (download.details) { %><small><%= download.details %></small><% } %>
   <% } else { %>
   <p class="mobile-download"><%= download.pending %></p>
   <% } %>

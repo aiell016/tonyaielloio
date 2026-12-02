@@ -104,6 +104,7 @@ main { min-height: 65vh; }
 .project-context, .gallery, .related-project { margin-top: 2rem; }
 .project-context p { max-width: 70ch; }
 .gallery-grid { display: grid; gap: 1.5rem; margin-top: 1rem; }
+.gallery-grid:has(> .portrait-shot + .portrait-shot) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 27rem)); }
 .gallery img { border-radius: .55rem; background: var(--panel); }
 figcaption { color: var(--muted); padding-top: .5rem; }
 .site-footer { border-top: 1px solid var(--line); }
