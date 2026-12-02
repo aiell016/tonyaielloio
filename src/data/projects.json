@@ -97,6 +97,12 @@
       }
     ],
     "images": [],
+    "story": "The UWP Clubs Shop uses PrestaShop as the basis for an e-commerce training platform.",
+    "detail": {
+      "title": "Storefront Features",
+      "body": "The template gives learners a storefront where they can see how a product catalog, shopping cart, and checkout fit together.",
+      "related": "still-matter"
+    },
     "searchTitle": "UWP Clubs Shop | PrestaShop Training Storefront",
     "searchDescription": "Explore the UWP Clubs Shop, a PrestaShop storefront used as a template for an e-commerce training platform."
   },
