@@ -393,6 +393,44 @@
     "searchDescription": "Mission Got Your Six launched in 2019 to support veterans and first responders. Tony Aiello documents the volunteer team, site launch, and donated hosting."
   },
   {
+    "slug": "uw-parkside-app-factory",
+    "title": "UW–Parkside App Factory",
+    "group": "Websites",
+    "intro": "I built the App Factory website as a UW–Parkside student and organized the team photo shoot with A. Nepper Photography.",
+    "technology": "WordPress with the Colibri theme.",
+    "story": "I designed the site so community organizations could explore apps our student teams had built and submit an idea of their own. The original homepage dates to December 2017, while I was studying for my bachelor’s degree in computer science. I continued developing and maintaining the site as a graduate student.",
+    "links": [
+      {
+        "id": "website",
+        "label": "Visit the App Factory website",
+        "url": "https://afw.aiello.io/"
+      },
+      {
+        "id": "team",
+        "label": "Meet the 2019 App Factory team",
+        "url": "https://afw.aiello.io/team/"
+      }
+    ],
+    "images": [
+      {
+        "file": "app-factory-team.webp",
+        "caption": "App Factory team at UW–Parkside, October 25, 2017. Photo by A. Nepper Photography.",
+        "alt": "App Factory team members gather around two laptops in the UW–Parkside lab.",
+        "width": 1280,
+        "height": 556,
+        "site": "website"
+      }
+    ],
+    "galleryTitle": "Team photography",
+    "detail": {
+      "title": "Bringing the team together",
+      "body": "I arranged the session with the campus photographer and coordinated the students’ schedules so the team could be photographed together in the lab. A. Nepper Photography took the photographs.",
+      "related": "on-the-radar"
+    },
+    "searchTitle": "UW–Parkside App Factory Website",
+    "searchDescription": "Tony Aiello built the UW–Parkside App Factory website as a student and organized the team photo shoot with A. Nepper Photography in 2017."
+  },
+  {
     "slug": "ccsc-midwest",
     "title": "CCSC Midwest Conferences",
     "group": "Websites",
