@@ -44,6 +44,15 @@ for (const page of [...pages, notFound]) {
   assert.equal(new Set(ids).size, ids.length, 'Duplicate IDs on ' + page.path)
   const links = all('a')
   const hrefs = links.map(link => attr(link, 'href'))
+  for (const card of all('article').filter(node => attr(node, 'class')?.split(' ').includes('work-card'))) {
+    const contents = elements(card)
+    const titleLink = contents.find(node => node.tagName === 'a' && attr(node.parentNode, 'class') === 'card-title')
+    if (!titleLink) continue // The confidential-work notice has no named project.
+    const project = projects.find(item => attr(titleLink, 'href') === '/projects/' + item.slug + '/')
+    assert(project?.technology?.trim(), 'Missing project technologies for ' + attr(titleLink, 'href'))
+    const technology = contents.find(node => attr(node, 'class') === 'card-technology')
+    assert(technology && content(technology).endsWith(project.technology), 'Missing technologies on the card for ' + project.title)
+  }
   const main = all('main')[0]
   assert(main && content(main).length > 40, 'Missing static content on ' + page.path)
   assert.equal(all('h1').length, 1, 'Expected one primary heading on ' + page.path)

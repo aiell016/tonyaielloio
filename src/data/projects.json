@@ -4,6 +4,7 @@
     "title": "AIELA",
     "group": "Websites",
     "intro": "I led the team that built the Artificial Intelligence Enhanced Learning Assistant. We tested a Raspberry Pi prototype and a web app with computer science students.",
+    "technology": "The tabletop prototype paired a Raspberry Pi with OpenAI’s GPT-4 Turbo chatbot.",
     "links": [
       {
         "label": "Read the 2025 IEEE comparison",
@@ -26,6 +27,7 @@
     "title": "DJ Tonya",
     "group": "Websites",
     "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
+    "technology": "WordPress with a Poseidon child theme and MetaSlider for slideshows.",
     "story": "I built DJTonya.net to share my mixes and give listeners a place to revisit the music. The archive brings together music video mixes, numbered mixtapes, and playlists.",
     "links": [
       {
@@ -56,6 +58,7 @@
     "title": "Sturtevant Transmission",
     "group": "Websites",
     "intro": "A website for a family-owned transmission and auto repair shop in Sturtevant, Wisconsin.",
+    "technology": "WordPress with a Poseidon child theme for the shop’s layout and styling.",
     "story": "I refreshed the shop’s WordPress website. The homepage shows what the shop repairs, when it’s open, and how to call or find it.",
     "links": [
       {
@@ -86,6 +89,7 @@
     "title": "Final Fantasy XI Clock",
     "group": "Websites",
     "intro": "A browser companion for Final Fantasy XI that tracks Vana’diel time, moon phases, and in-game schedules.",
+    "technology": "JavaScript calculates game time and schedules. HTML and CSS display the clock and calendars.",
     "story": "I adapted and hosted Pyogenes’ original FFXI clock for the Katalyst linkshell. Players can check in-game time and upcoming events from one page.",
     "links": [
       {
@@ -116,6 +120,7 @@
     "title": "Project Volga",
     "group": "Websites",
     "intro": "A full-stack online bookstore with a browsable catalog and shopping cart.",
+    "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
     "story": "In Web Concepts I, I built the storefront visitors would see. In Web Concepts II, I connected it to the back end. I named it after a river in the tradition of another online bookstore. Watching the two halves finally work together is one of my favorite memories from those courses.",
     "links": [
       {
@@ -158,6 +163,7 @@
     "title": "AMediaPlayer",
     "group": "Applications",
     "intro": "AMediaPlayer streams 12 music and roller-coaster videos from my DJ Tonya archive. The native Android and iPhone editions also include four travel videos you can watch offline.",
+    "technology": "Swift, UIKit, and AVKit on iOS. Java and Android’s VideoView handle playback on Android.",
     "story": "I started AMediaPlayer in 2019 as an idea for a streaming radio app. I chose video so I could work with buffering, thumbnails, and a preview that keeps playing while someone browses the feed.",
     "links": [
       {
@@ -216,6 +222,7 @@
       }
     ],
     "intro": "Three flashcards on arithmetic, geography, and trivia. Tap to reveal each answer and work through the deck offline.",
+    "technology": "Swift and UIKit on iOS. The Android edition uses Java and Gradle to package the same question deck.",
     "story": "I wrote Quiz in Swift in 2019 as a programming assignment. The native Android edition reads the original questions and answers when it builds, so both editions use the same deck.",
     "links": [
       {
@@ -248,6 +255,7 @@
     "title": "CareFinder",
     "group": "Applications",
     "intro": "Search 5,435 U.S. hospitals by name, location, or services. Each listing includes contact details and the hospital’s overall Medicare rating when available.",
+    "technology": "MEVN stack (MongoDB, Express, Vue.js, and Node.js). MongoDB Atlas hosts the database, and Render runs the app.",
     "story": "CareFinder began as a Vue hospital directory. When its original backend went offline, I rebuilt the API with Express and connected it to MongoDB Atlas. The directory now uses hospital listings published by the Centers for Medicare & Medicaid Services.",
     "links": [
       {
@@ -284,6 +292,7 @@
     "title": "Open Arms",
     "group": "Applications",
     "intro": "I built Open Arms in Vue to help staff track daily resident checklists. The dashboard groups residents by location and turns a resident’s row green when every checklist is signed.",
+    "technology": "Vue.js and Bootstrap for the dashboard, with a PHP REST API and MySQL for checklist records.",
     "story": "Staff use Home and Fire, Home Repairs Needed, and Body Check for their daily rounds. Every resident receives each checklist, and each review is signed separately. Staff can flag an issue for follow-up even after all of a resident’s checks are complete.",
     "links": [
       {
@@ -321,6 +330,7 @@
     "title": "On The Radar",
     "group": "Applications",
     "intro": "I built the Vue site for a course planner that shows how a student’s course choices fit their general education requirements.",
+    "technology": "The original planner used the MEVN stack (MongoDB, Express, Vue.js, and Node.js). The current Vue demo draws its radar charts with Chart.js.",
     "story": "I built the entire Vue site for On the Radar. Our team used MongoDB, Express, Vue, and Node.js to develop the course planner for students, advisors, and department administrators. A later team continued the project in Angular. The screenshot below shows my Vue implementation.",
     "links": [
       {
@@ -350,6 +360,7 @@
     "title": "Mission Got Your Six",
     "group": "Websites",
     "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
+    "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
     "story": "Nick needed a domain, hosting, and a website to tell people about the mission. I volunteered in 2018, and former classmates helped build the site. It launched in June 2019. I have continued to donate the hosting, domain, and time to maintain it.",
     "links": [
       {
@@ -386,6 +397,7 @@
     "title": "CCSC Midwest Conferences",
     "group": "Websites",
     "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
+    "technology": "WordPress powered the conference sites. The 2019 edition used the Hestia theme and Bootstrap, and the 2020 edition used Fluida.",
     "story": "In spring 2018 I took on the first site for the Consortium for Computing Sciences in Colleges Midwest conference. Our work continued across three events. Each edition brought together the program, calls for papers, registration, and directions for a different host campus.",
     "links": [
       {
@@ -443,6 +455,7 @@
     "title": "Nature’s Best Shea Butter",
     "group": "Websites",
     "intro": "An early MIS team project building a storefront for a local entrepreneur.",
+    "technology": "Weebly for the storefront and product catalog, with jQuery on the published pages.",
     "story": "My team worked with a local entrepreneur to present her shea butter products online. We used Weebly to organize the catalog around the way she introduced and sold her products.",
     "links": [
       {
@@ -472,6 +485,7 @@
     "title": "Anne Morse-Hambrock",
     "group": "Websites",
     "intro": "A portfolio and music storefront for a harpist, writer, humorist, and performer.",
+    "technology": "The current site uses WordPress, WooCommerce, and Easy Digital Downloads for its music storefront.",
     "story": "The project brought several parts of Anne’s work into one site. Visitors could explore her music, buy recordings, and inquire about performances. The screenshots show the design I worked on, and the link leads to her current website.",
     "links": [
       {
@@ -508,6 +522,7 @@
     "title": "Professional DJ Store",
     "group": "Websites",
     "intro": "One of the first online stores I designed for a Milwaukee sound and lighting business.",
+    "technology": "Zen Cart powered the PHP storefront, with CSS for the catalog layout.",
     "story": "Custom Designed Lighting, Sound & Video supplied the clubs and venues where this gear went to work. This storefront predates my formal UX training. The script logo, drop shadows, and dense product listings are part of why I kept it. They make a good starting point for a conversation about how web design has changed.",
     "links": [
       {
@@ -544,6 +559,7 @@
     "title": "Barnacle Bud’s",
     "group": "Websites",
     "intro": "A hand-coded restaurant website with original artwork and icons for a web design course.",
+    "technology": "Hand-coded HTML and CSS, with jQuery and jqFancyTransitions for the slideshow.",
     "story": "Our web design assignment asked us to redesign an independent restaurant’s website. I chose a friend’s restaurant in Bay View. I made the artwork and icons by hand and wrote the HTML and CSS for the site.",
     "links": [
       {
@@ -573,6 +589,7 @@
     "title": "Gear Blabs",
     "group": "Websites",
     "intro": "My first WordPress blog, built around the sound and lighting equipment I knew from live shows.",
+    "technology": "WordPress with the Padhang blog theme.",
     "story": "For a web design course, I had to design a blog to a set of specifications. I used sound systems, stage lighting, and shows as the subject. That gave me a familiar collection of material to organize while learning a new publishing tool.",
     "links": [
       {
@@ -602,6 +619,7 @@
     "title": "Save The Tigers!",
     "group": "Websites",
     "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
+    "technology": "Hand-coded HTML and CSS, with original graphics made in Adobe Illustrator and Photoshop.",
     "story": "For this web design project, I researched the Bengal tiger and turned the findings into a short educational website. I made the graphics in Illustrator and Photoshop, then implemented the design by hand.",
     "links": [
       {

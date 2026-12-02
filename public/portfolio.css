@@ -94,6 +94,8 @@ main { min-height: 65vh; }
 .card-title, .card-description, .card-visit { margin-top: .55rem; }
 .card-title a { color: var(--ink); }
 .card-title { font-size: 1.3rem; letter-spacing: normal; }
+.card-technology { margin-top: .8rem; }
+.card-technology strong { display: block; color: var(--ink); }
 .card-visit { display: inline-block; }
 .mobile-download { width: fit-content; }
 .card-copy .mobile-download { display: block; margin-top: .75rem; }
