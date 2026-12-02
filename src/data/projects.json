@@ -211,6 +211,11 @@
     "story": "Staff use Home and Fire, Home Repairs Needed, and Body Check for their daily rounds. Every resident receives each checklist, and each review is signed separately. Staff can flag an issue for follow-up even after all of a resident’s checks are complete.",
     "links": [
       {
+        "id": "dashboard",
+        "label": "Open the dashboard",
+        "url": "https://oadev.aiello.io/dashboard"
+      },
+      {
         "id": "login",
         "label": "Staff login",
         "url": "https://oadev.aiello.io/login"
@@ -223,7 +228,7 @@
         "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
         "width": 1440,
         "height": 900,
-        "site": "login"
+        "site": "dashboard"
       }
     ],
     "galleryTitle": "Inside Open Arms",
