@@ -20,9 +20,14 @@
 <section class="wrap home-work" aria-labelledby="featured">
   <div class="section-head"><h2 id="featured">Selected work</h2><a href="/projects/">All projects</a></div>
   <div class="cards">
-    <% for (const slug of ['aiela', 'on-the-radar', 'mission-got-your-six']) { %>
+    <% for (const slug of [
+      'aiela', 'on-the-radar', 'mission-got-your-six',
+      'dj-tonya', 'ccsc-midwest', 'save-the-tigers',
+      'sturtevant-transmission', 'ffxi-clock', 'anne-morse-hambrock'
+    ]) { %>
       <% const project = projects.find(item => item.slug === slug) %>
-      <%- include('card.html', { project }) %>
+      <% const cardImage = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0] %>
+      <%- include('card.html', { project, cardImage }) %>
     <% } %>
   </div>
   <article class="work-card home-confidential">

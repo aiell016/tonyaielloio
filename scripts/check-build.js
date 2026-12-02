@@ -52,6 +52,8 @@ for (const page of [...pages, notFound]) {
   titles.add(page.title)
   descriptions.add(page.description)
   assert(all('meta').some(tag => attr(tag, 'name') === 'description' && attr(tag, 'content') === page.description))
+  const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
+  assert(elements(mainNav).some(node => node.tagName === 'a' && attr(node, 'href') === '/biography/' && content(node) === 'Biography'), 'Missing Biography menu link on ' + page.path)
   const footer = all('footer')[0]
   const year = new Date().getUTCFullYear()
   assert(footer && content(footer).includes('© ' + year + ' Aiello.io'), 'Missing copyright credit on ' + page.path)
@@ -167,12 +169,17 @@ const filmSources = film.childNodes.filter(node => node.tagName === 'source')
 assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
 
 const home = documents.get('/')
-const featuredSlugs = ['aiela', 'on-the-radar', 'mission-got-your-six']
+const featuredSlugs = [
+  'aiela', 'on-the-radar', 'mission-got-your-six',
+  'dj-tonya', 'ccsc-midwest', 'save-the-tigers',
+  'sturtevant-transmission', 'ffxi-clock', 'anne-morse-hambrock'
+]
 const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {
   const project = projects.find(item => item.slug === slug)
-  if (project.images.length) checkScreenshot(home, project, project.images[0])
+  const image = slug === 'ccsc-midwest' ? project.images.find(item => item.site === '2020') : project.images[0]
+  if (project.images.length) checkScreenshot(home, project, image)
 }
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
