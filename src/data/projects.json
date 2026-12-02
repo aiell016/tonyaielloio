@@ -54,6 +54,37 @@
     "searchDescription": "Explore Tony Aiello’s DJ Tonya website, a music archive for video mixes, mixtapes, and curated playlists."
   },
   {
+    "slug": "still-matter",
+    "title": "Still Matter",
+    "group": "Websites",
+    "intro": "My online shop for small-batch 3D prints, from tabletop dice towers and articulated dragons to birdhouses and desk accessories.",
+    "technology": "WordPress with the Astra theme and WooCommerce for the product catalog, cart, and checkout.",
+    "story": "Still Matter began as a local Computer Club fundraiser and grew into an independent business. I run the shop and maintain the storefront, from photographing prints and writing product descriptions to organizing the catalog.",
+    "links": [
+      {
+        "label": "Visit Still Matter",
+        "url": "https://stillmatter.shop/"
+      }
+    ],
+    "images": [
+      {
+        "file": "still-matter-storefront.webp",
+        "width": 1440,
+        "height": 810,
+        "alt": "Still Matter’s storefront featuring a black and green articulated dragon beside the shop link.",
+        "caption": "The Still Matter storefront features a rotating selection of prints."
+      }
+    ],
+    "galleryTitle": "Storefront",
+    "detail": {
+      "title": "Selling one print at a time",
+      "body": "Two dragons printed from the same multicolor filament can look quite different. The dragon listings show the individual print and its color mix so shoppers can choose the one they want. Categories let visitors browse by interests such as puzzles, home accessories, and outdoor items.",
+      "related": "professional-dj-store"
+    },
+    "searchTitle": "Still Matter 3D Printing Store",
+    "searchDescription": "Explore the WordPress and WooCommerce storefront Tony Aiello runs for Still Matter, an independent small-batch 3D printing shop."
+  },
+  {
     "slug": "sturtevant-transmission",
     "title": "Sturtevant Transmission",
     "group": "Websites",

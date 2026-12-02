@@ -25,7 +25,7 @@ const pages = [
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
     description: 'Anthony Aiello’s path from audio engineering to enterprise IT and software consulting includes a master’s in Computer and Information Systems at UW–Parkside.' },
   { path: '/biography/', template: 'biography', title: 'DJ Tonya At La Cage And Beyond | Anthony Aiello’s Biography',
-    description: 'Trace Anthony Aiello’s years as DJ Tonya at La Cage in Milwaukee, his Billboard dance charts and PrideFest work, and his return to computer science.',
+    description: 'Follow Tony Aiello from early computing in Racine and Milwaukee’s DJ booths to audiovisual engineering, the UW–Parkside App Factory, and AI research.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
   { path: '/skills/', template: 'skills', title: 'AI Research, Technical Skills & Tools | Anthony Aiello',
     description: 'Read Anthony Aiello’s IEEE papers on the AIELA learning assistant and explore his work with full-stack software, Linux systems, and local AI tools.',
