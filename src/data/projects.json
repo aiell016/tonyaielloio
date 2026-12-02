@@ -204,6 +204,42 @@
     "searchDescription": "Download AMediaPlayer for Android to stream music and roller-coaster videos from Tony Aiello’s DJ Tonya archive. Four travel videos play offline."
   },
   {
+    "slug": "carefinder",
+    "title": "CareFinder",
+    "group": "Applications",
+    "intro": "Search 5,435 U.S. hospitals by name, location, or services. Each listing includes contact details and the hospital’s overall Medicare rating when available.",
+    "story": "CareFinder began as a Vue hospital directory. When its original backend went offline, I rebuilt the API with Express and connected it to MongoDB Atlas. The directory now uses hospital listings published by the Centers for Medicare & Medicaid Services.",
+    "links": [
+      {
+        "id": "directory",
+        "label": "Open CareFinder",
+        "url": "https://carefinder-vwsy.onrender.com/"
+      },
+      {
+        "label": "View the source on GitHub",
+        "url": "https://github.com/aiell016/carefinder"
+      }
+    ],
+    "images": [
+      {
+        "file": "carefinder-home.webp",
+        "caption": "CareFinder’s hospital directory",
+        "alt": "The CareFinder home page offers a hospital search and shortcuts to listings in Wisconsin and Illinois.",
+        "width": 1363,
+        "height": 936,
+        "site": "directory"
+      }
+    ],
+    "galleryTitle": "Inside CareFinder",
+    "detail": {
+      "title": "Finding A Hospital",
+      "body": "Create an account or sign in, then enter Kenosha in the City field. Open either Wisconsin listing to see its address, call the hospital, or check whether it reports offering emergency services.",
+      "related": "open-arms"
+    },
+    "searchTitle": "CareFinder Hospital Directory",
+    "searchDescription": "Explore Tony Aiello’s CareFinder hospital directory, built with Vue, Express, and MongoDB Atlas using public Medicare data for 5,435 U.S. hospitals."
+  },
+  {
     "slug": "open-arms",
     "title": "Open Arms",
     "group": "Applications",

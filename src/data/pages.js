@@ -15,7 +15,7 @@ const categories = [
   { path: '/projects/category/websites/', label: 'Websites', heading: 'Websites',
     description: 'Browse the websites in Tony Aiello’s portfolio, including research prototypes, community projects, and music archives.' },
   { path: '/projects/category/applications/', label: 'Applications', heading: 'Applications',
-    description: 'I built AMediaPlayer for watching videos on Android and iPhone, Open Arms for tracking daily resident checklists, and On the Radar for planning courses.' }
+    description: 'Find hospitals with CareFinder, watch videos with AMediaPlayer, track resident checklists with Open Arms, or plan courses with On the Radar.' }
 ]
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
