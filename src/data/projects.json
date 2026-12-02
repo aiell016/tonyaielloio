@@ -42,9 +42,9 @@
         "height": 560
       }
     ],
-    "galleryTitle": "Featured image",
+    "galleryTitle": "Featured Image",
     "detail": {
-      "title": "Finding music in the archive",
+      "title": "Finding Music In The Archive",
       "body": "Listeners can browse individual mixes and mixtapes or explore playlists organized around favorites and Hall of Fame selections.",
       "related": "gear-blabs"
     },
@@ -72,9 +72,9 @@
         "height": 309
       }
     ],
-    "galleryTitle": "Website imagery",
+    "galleryTitle": "Website Imagery",
     "detail": {
-      "title": "Finding the shop",
+      "title": "Finding The Shop",
       "body": "The homepage puts the phone number, weekday hours, and Durand Avenue address together so customers can call or plan a visit.",
       "related": "mission-got-your-six"
     },
@@ -102,9 +102,9 @@
         "height": 540
       }
     ],
-    "galleryTitle": "Website imagery",
+    "galleryTitle": "Website Imagery",
     "detail": {
-      "title": "Planning around in-game schedules",
+      "title": "Planning Around In-Game Schedules",
       "body": "The clock pairs Vana’diel and Earth time with crafting guild information, a Conquest tally countdown, and calendars for moon phases and race-specific equipment events.",
       "related": "on-the-radar"
     },
@@ -133,7 +133,7 @@
       }
     ],
     "detail": {
-      "title": "Following a book through the store",
+      "title": "Following A Book Through The Store",
       "body": "I first built the storefront around book covers, categories, and a cart. I then connected the catalog to the backend so the book selected by a shopper was the one added to the cart.",
       "related": "natures-best"
     },
@@ -168,13 +168,13 @@
         "site": "screenshot"
       }
     ],
-    "galleryTitle": "Inside the iPhone app",
+    "galleryTitle": "Inside The iPhone App",
     "detail": {
-      "title": "One feed for streamed and offline videos",
+      "title": "One Feed For Streamed And Offline Videos",
       "body": "Tap any title and the same iOS playback controls open, whether AVPlayer is loading an HTTPS stream or a file on the phone. The Swift 6 update keeps that interaction intact. Simulator tests open one video of each kind and check that playback advances.",
       "related": "dj-tonya"
     },
-    "searchTitle": "AMediaPlayer for iOS",
+    "searchTitle": "AMediaPlayer For iOS",
     "searchDescription": "Tony Aiello built AMediaPlayer in Swift to stream videos from DJTonya.net and play bundled clips offline. See the native iPhone player in action."
   },
   {
@@ -202,7 +202,7 @@
     ],
     "galleryTitle": "Inside Open Arms",
     "detail": {
-      "title": "A record of each day’s checks",
+      "title": "A Record Of Each Day’s Checks",
       "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
       "related": "on-the-radar"
     },
@@ -211,7 +211,7 @@
   },
   {
     "slug": "on-the-radar",
-    "title": "On the Radar",
+    "title": "On The Radar",
     "group": "Applications",
     "intro": "I built the Vue site for a course planner that shows how a student’s course choices fit their general education requirements.",
     "story": "I built the entire Vue site for On the Radar. Our team used MongoDB, Express, Vue, and Node.js to develop the course planner for students, advisors, and department administrators. A later team continued the project in Angular. The screenshot below shows my Vue implementation.",
@@ -231,11 +231,11 @@
       }
     ],
     "detail": {
-      "title": "Why we used a radar chart",
+      "title": "Why We Used A Radar Chart",
       "body": "A course list answers “What have I picked?” The next question for a student and advisor is “Which requirements do those choices cover?” We placed a radar chart beside the course controls so they could see the pattern across requirements while discussing the same plan.",
       "related": "project-volga"
     },
-    "searchTitle": "On the Radar: Vue Course Planner",
+    "searchTitle": "On The Radar: Vue Course Planner",
     "searchDescription": "On the Radar maps course choices to degree requirements with a radar chart. Tony Aiello built the Vue site for his team’s course-planning prototype."
   },
   {
@@ -267,7 +267,7 @@
       }
     ],
     "detail": {
-      "title": "Keeping a community project online",
+      "title": "Keeping A Community Project Online",
       "body": "I met Nick while I was a student intern. His fundraising and events brought veterans and first responders together, and the site gave people a way to find that work. Former classmates built the first version, and more people joined in 2021. Maintaining the domain and hosting has let the project outlast any one student team.",
       "related": "ccsc-midwest"
     },
@@ -276,7 +276,7 @@
   },
   {
     "slug": "ccsc-midwest",
-    "title": "CCSC Midwest conferences",
+    "title": "CCSC Midwest Conferences",
     "group": "Websites",
     "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
     "story": "In spring 2018 I took on the first site for the Consortium for Computing Sciences in Colleges Midwest conference. Our work continued across three events. Each edition brought together the program, calls for papers, registration, and directions for a different host campus.",
@@ -324,7 +324,7 @@
       }
     ],
     "detail": {
-      "title": "A website that changes with its host",
+      "title": "A Website That Changes With Its Host",
       "body": "The host campus and dates changed each year. Someone submitting a paper needed a different set of details from someone looking for a workshop or directions on arrival. The three screenshots show how the conference website handled those recurring jobs across successive editions.",
       "related": "project-volga"
     },
@@ -353,7 +353,7 @@
       }
     ],
     "detail": {
-      "title": "Making a catalog work for its owner",
+      "title": "Making A Catalog Work For Its Owner",
       "body": "The homepage paired the founder’s introduction with a photograph of her shea butter. The catalog gave returning visitors a direct path to the products.",
       "related": "project-volga"
     },
@@ -389,7 +389,7 @@
       }
     ],
     "detail": {
-      "title": "Buying an album or booking a performance",
+      "title": "Buying An Album Or Booking A Performance",
       "body": "Someone who wanted to hear Anne play the harp could browse albums and individual tracks. A couple planning a wedding or an organizer booking a speaker needed a booking path, including payments and deposits. The homepage and catalog show how those different reasons for visiting fit under one artist’s name.",
       "related": "project-volga"
     },
@@ -425,7 +425,7 @@
       }
     ],
     "detail": {
-      "title": "From a Bay View counter to an online catalog",
+      "title": "From A Bay View Counter To An Online Catalog",
       "body": "Custom Designed Lighting, Sound & Video was a Milwaukee business that designed and installed equipment for clubs and sports bars. The online shop grew out of its Bay View storefront. I knew what the gear did in a room; the design challenge was explaining the same equipment to someone who could only see a photograph and a price.",
       "related": "gear-blabs"
     },
@@ -454,7 +454,7 @@
       }
     ],
     "detail": {
-      "title": "Designing for someone choosing a restaurant",
+      "title": "Designing For Someone Choosing A Restaurant",
       "body": "The waterfront setting gave me a starting point, but a visitor also needed to find the menu. The archived homepage shows how I used the waterside photograph, food images, and hand-drawn navigation to put those two tasks together. Writing the HTML and CSS myself let me place each piece of artwork where it belonged.",
       "related": "save-the-tigers"
     },
@@ -483,7 +483,7 @@
       }
     ],
     "detail": {
-      "title": "Giving a blog a subject I knew",
+      "title": "Giving A Blog A Subject I Knew",
       "body": "I could draw on the lighting rigs, audio equipment, and performances I already knew from live production. The brief was a mock blog for class, so the point was to learn how a publishing system handles successive articles and images. A photograph of a show could lead into a post about the equipment that made it possible.",
       "related": "professional-dj-store"
     },
@@ -492,7 +492,7 @@
   },
   {
     "slug": "save-the-tigers",
-    "title": "Save the Tigers!",
+    "title": "Save The Tigers!",
     "group": "Websites",
     "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
     "story": "For this web design project, I researched the Bengal tiger and turned the findings into a short educational website. I made the graphics in Illustrator and Photoshop, then implemented the design by hand.",
@@ -512,11 +512,11 @@
       }
     ],
     "detail": {
-      "title": "Turning research into a small public site",
+      "title": "Turning Research Into A Small Public Site",
       "body": "The brief called for four or five pages about an endangered species. After researching Bengal tigers, I used Illustrator and Photoshop to make a consistent set of visual elements and built the pages in HTML and CSS. The illustrated navigation helped carry a reader from the opening photograph into the subject.",
       "related": "barnacle-buds"
     },
-    "searchTitle": "Save the Tigers! Bengal Tiger Web Design Project",
+    "searchTitle": "Save The Tigers! Bengal Tiger Web Design Project",
     "searchDescription": "Bengal tiger research became a hand-coded HTML and CSS site with illustrated navigation. See the graphics Tony Aiello made in Illustrator and Photoshop."
   }
 ]

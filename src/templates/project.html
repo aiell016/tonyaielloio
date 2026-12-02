@@ -8,7 +8,7 @@
     <%- include('aiela.html', { project }) %>
   <% } else { %>
   <div class="detail-notes">
-    <div><h2>About the project</h2><p><%= project.story %></p></div>
+    <div><h2>About The Project</h2><p><%= project.story %></p></div>
     <div class="project-links">
       <% for (const site of project.links) { %>
       <a href="<%= site.url %>" class="text-link" target="_blank" rel="noopener noreferrer"><%= site.label %><span class="sr-only"> (opens in a new tab)</span></a>
@@ -21,7 +21,7 @@
   <% } %>
   <% if (project.images.length) { %>
   <section class="gallery" aria-labelledby="screenshots">
-    <div class="section-head"><h2 id="screenshots"><%= project.galleryTitle || 'Original screenshots' %></h2></div>
+    <div class="section-head"><h2 id="screenshots"><%= project.galleryTitle || 'Original Screenshots' %></h2></div>
     <div class="gallery-grid">
       <% project.images.forEach((image, index) => { const site = websiteFor(project, image) %>
       <figure class="<%= index === 0 ? 'lead-shot' : '' %> <%= image.height > image.width ? 'portrait-shot' : '' %>">

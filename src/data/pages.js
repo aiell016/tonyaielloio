@@ -20,11 +20,11 @@ const categories = [
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
     description: 'Explore Tony Aiello’s work in applied AI and software development, including the AIELA research prototypes, the On the Radar planner, and Mission Got Your Six.' },
-  { path: '/projects/', template: 'projects', title: 'Software, AI Research & Web Projects | Anthony Aiello', heading: 'Software, research & web projects', projects: projectIndex,
+  { path: '/projects/', template: 'projects', title: 'Software, AI Research & Web Projects | Anthony Aiello', heading: 'Software, Research & Web Projects', projects: projectIndex,
     description: 'Explore AIELA, a learning assistant tested in computer science discussions, the Vue course planner I built, and websites for clients and community organizations.' },
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
     description: 'Anthony Aiello’s path from audio engineering to enterprise IT and software consulting includes a master’s in Computer and Information Systems at UW–Parkside.' },
-  { path: '/biography/', template: 'biography', title: 'DJ Tonya at La Cage and Beyond | Anthony Aiello’s Biography',
+  { path: '/biography/', template: 'biography', title: 'DJ Tonya At La Cage And Beyond | Anthony Aiello’s Biography',
     description: 'Trace Anthony Aiello’s years as DJ Tonya at La Cage in Milwaukee, his Billboard dance charts and PrideFest work, and his return to computer science.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
   { path: '/skills/', template: 'skills', title: 'AI Research, Technical Skills & Tools | Anthony Aiello',
@@ -47,7 +47,7 @@ for (const project of projects) {
     description: project.searchDescription, image: project.images[0] })
 }
 const notFound = {
-  path: '/404.html', template: 'not-found', title: 'Page not found | Tony Aiello',
+  path: '/404.html', template: 'not-found', title: 'Page Not Found | Tony Aiello',
   description: 'Find a project or return to Anthony Aiello’s portfolio.'
 }
 module.exports = { siteUrl, pages, notFound, categories, navigation }
