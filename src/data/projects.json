@@ -193,10 +193,10 @@
     "images": [
       {
         "file": "open-arms-dashboard.webp",
-        "caption": "Daily checklist progress by location, shown with fictional residents",
-        "alt": "Open Arms shows two residents with all three checklists signed in green and the remaining residents with zero, one, or two reviews complete.",
-        "width": 1320,
-        "height": 800,
+        "caption": "Signed and unsigned daily checklists and manager contacts, shown with fictional records",
+        "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
+        "width": 1440,
+        "height": 900,
         "site": "login"
       }
     ],
