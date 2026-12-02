@@ -15,7 +15,7 @@ const categories = [
   { path: '/projects/category/websites/', label: 'Websites', heading: 'Websites',
     description: 'Browse the websites in Tony Aiello’s portfolio, including research prototypes, community projects, and music archives.' },
   { path: '/projects/category/applications/', label: 'Applications', heading: 'Applications',
-    description: 'On the Radar is a Vue course planner that maps course choices to degree requirements.' }
+    description: 'Explore AMediaPlayer, my native iPhone video player, and On the Radar, the Vue course planner I built for students and advisors.' }
 ]
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',

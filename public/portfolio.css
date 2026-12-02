@@ -84,6 +84,7 @@ main { min-height: 65vh; }
 .card-visual { display: block; background: #23364d; }
 .card-visual:focus-visible { outline-offset: -4px; }
 .card-visual img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.art-amediaplayer img { object-position: center 16%; }
 .card-copy { padding: 1.15rem; }
 .home-confidential { margin-top: 1.25rem; }
 .research-story { max-width: 72ch; }

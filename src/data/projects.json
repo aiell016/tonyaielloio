@@ -141,6 +141,43 @@
     "searchDescription": "Project Volga began as a bookstore storefront. Across two web development courses, Tony Aiello connected its book catalog to a working shopping cart."
   },
   {
+    "slug": "amediaplayer",
+    "title": "AMediaPlayer",
+    "group": "Applications",
+    "intro": "I built a native iPhone player that streams music videos and roller-coaster footage from my DJ Tonya archive. Four bundled travel videos also play offline.",
+    "story": "I started AMediaPlayer in 2019 as an idea for a streaming radio app. I chose video so I could work with buffering, thumbnails, and a preview that keeps playing while someone browses the feed.",
+    "links": [
+      {
+        "id": "screenshot",
+        "label": "View the iPhone screenshot",
+        "url": "https://tony.aiello.io/media/amediaplayer-iphone.webp"
+      },
+      {
+        "id": "sample",
+        "label": "Watch Blue Sky Action (MP4)",
+        "url": "https://djtonya.net/v/mv/blue.mp4"
+      }
+    ],
+    "images": [
+      {
+        "file": "amediaplayer-iphone.webp",
+        "caption": "AMediaPlayer running on an iPhone 17 Pro simulator",
+        "alt": "The iPhone feed shows TomorrowLand and Above & Beyond, with a small looping video preview in the lower-right corner.",
+        "width": 402,
+        "height": 874,
+        "site": "screenshot"
+      }
+    ],
+    "galleryTitle": "Inside the iPhone app",
+    "detail": {
+      "title": "One feed for streamed and offline videos",
+      "body": "Tap any title and the same iOS playback controls open, whether AVPlayer is loading an HTTPS stream or a file on the phone. The Swift 6 update keeps that interaction intact. Simulator tests open one video of each kind and check that playback advances.",
+      "related": "dj-tonya"
+    },
+    "searchTitle": "AMediaPlayer for iOS",
+    "searchDescription": "Tony Aiello built AMediaPlayer in Swift to stream videos from DJTonya.net and play bundled clips offline. See the native iPhone player in action."
+  },
+  {
     "slug": "on-the-radar",
     "title": "On the Radar",
     "group": "Applications",
