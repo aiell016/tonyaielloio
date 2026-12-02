@@ -146,7 +146,7 @@
       {
         "label": "Join the iPhone beta on TestFlight",
         "url": null,
-        "pending": "Public TestFlight invitations are not open yet."
+        "pending": "The iPhone build is private."
       }
     ],
     "title": "AMediaPlayer",
