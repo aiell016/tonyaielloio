@@ -204,6 +204,46 @@
     "searchDescription": "Download AMediaPlayer for Android to stream music and roller-coaster videos from Tony Aiello’s DJ Tonya archive. Four travel videos play offline."
   },
   {
+    "slug": "quiz",
+    "title": "Quiz",
+    "group": "Applications",
+    "mobileDownloads": [
+      {
+        "label": "Download Android APK",
+        "url": "/downloads/Quiz-1.0.apk",
+        "file": true,
+        "details": "Version 1.0 · Android 8.0 or later · 17 KB"
+      }
+    ],
+    "intro": "Three flashcards on arithmetic, geography, and trivia. Tap to reveal each answer and work through the deck offline.",
+    "story": "I wrote Quiz in Swift in 2019 as a programming assignment. The native Android edition reads the original questions and answers when it builds, so both editions use the same deck.",
+    "links": [
+      {
+        "id": "android",
+        "label": "View the Android screenshot",
+        "url": "https://tony.aiello.io/media/quiz-android.webp"
+      }
+    ],
+    "images": [
+      {
+        "file": "quiz-android.webp",
+        "caption": "The second question in Quiz on an Android phone emulator",
+        "alt": "Quiz asks for the capital of Vermont. The answer is hidden, with Show Answer and Next Question controls below the card.",
+        "width": 432,
+        "height": 960,
+        "site": "android"
+      }
+    ],
+    "galleryTitle": "Inside Quiz",
+    "detail": {
+      "title": "How The Cards Work",
+      "body": "Show Answer reveals the answer on the current card. Next Question hides the answer and advances, even if you skipped the reveal. After the third card, the deck returns to the first question.",
+      "related": "amediaplayer"
+    },
+    "searchTitle": "Quiz Flashcards For Android",
+    "searchDescription": "Download Tony Aiello’s Quiz Android app. Play the original three-question flashcard deck offline, reveal the answers, and cycle through all three cards."
+  },
+  {
     "slug": "carefinder",
     "title": "CareFinder",
     "group": "Applications",
