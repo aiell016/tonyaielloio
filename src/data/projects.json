@@ -292,7 +292,7 @@
     "title": "Open Arms",
     "group": "Applications",
     "intro": "I built Open Arms in Vue to help staff track daily resident checklists. The dashboard groups residents by location and turns a resident’s row green when every checklist is signed.",
-    "technology": "Vue.js and Bootstrap for the dashboard, with a PHP REST API and MySQL for checklist records.",
+    "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
     "story": "Staff use Home and Fire, Home Repairs Needed, and Body Check for their daily rounds. Every resident receives each checklist, and each review is signed separately. Staff can flag an issue for follow-up even after all of a resident’s checks are complete.",
     "links": [
       {
