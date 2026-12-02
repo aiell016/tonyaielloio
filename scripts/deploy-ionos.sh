@@ -83,3 +83,41 @@ if [[ "$contact_redirect" != '301 https://aiello.io/contact/#wpcf7-f358-p10-o1' 
   exit 1
 fi
 echo "Verified the portfolio pages, contact redirect, project archive, robots.txt and sitemap on $site."
+
+# Single-use inventory requested by the owner. It prints only standard
+# software names and counts. Full directory listings stay on the runner.
+if [[ "$(git log -1 --format=%s)" == 'Inventory the portfolio hosting directory over verified SFTP' ]]; then
+  transfer 'cls -1a' > "$work/portfolio-root-list"
+  transfer 'pwd
+cd ..
+pwd' > "$work/portfolio-sftp-roots"
+  python3 - "$work/portfolio-root-list" "$work/portfolio-sftp-roots" <<'PY'
+import collections
+import pathlib
+import sys
+
+build = {p.name for p in pathlib.Path("dist").iterdir()}
+known = set("""
+wp-admin wp-includes wp-content wp-config.php wp-config-sample.php wp-login.php
+wp-settings.php wp-load.php wp-blog-header.php wp-links-opml.php wp-mail.php wp-trackback.php
+wp-cron.php wp-signup.php wp-activate.php wp-comments-post.php xmlrpc.php
+index.php readme.html license.txt wp-commentsrss2.php wp-pass.php
+wp-register.php wp-app.php wp-rdf.php wp-rss.php wp-rss2.php wp-feed.php wp-atom.php
+wordpress WordPress .well-known .htpasswd .htpasswds .user.ini php.ini .ftpquota .ftpaccess .ssh
+logs log tmp cgi-bin error_log .htaccess.bak robots.txt.bak
+css js img images assets static dist fonts downloads media projects
+favicon.ico manifest.json index.html.bak service-worker.js sw.js
+""".split())
+root = {s.rstrip('/') for s in pathlib.Path(sys.argv[1]).read_text().splitlines() if s and s not in {".", ".."} and not s.startswith("portfolio-deploy-")}
+extra = root - build
+unknown = extra - known
+print("PORTFOLIO INVENTORY build-root matches:", len(root & build), "of", len(build))
+print("PORTFOLIO INVENTORY recognized extra root entries:", ", ".join(sorted(extra & known)) or "(none)")
+print("PORTFOLIO INVENTORY other extra entries:", len(unknown), "including hidden:", sum(n.startswith(".") for n in unknown))
+print("PORTFOLIO INVENTORY other entry types:", dict(collections.Counter(
+  "hidden" if n.startswith(".") else pathlib.PurePosixPath(n).suffix.lower() if pathlib.PurePosixPath(n).suffix.lower() in {".html",".php",".zip",".gz",".jpg",".js",".css",".txt",".png",".webp",".xml",".ico",".json"} else "other"
+  for n in unknown)))
+roots = [line.strip() for line in pathlib.Path(sys.argv[2]).read_text().splitlines() if line.strip()]
+print("PORTFOLIO INVENTORY distinct parent visible:", len(roots)==2 and roots[0] != roots[1])
+PY
+fi
