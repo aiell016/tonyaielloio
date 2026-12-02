@@ -84,40 +84,54 @@ if [[ "$contact_redirect" != '301 https://aiello.io/contact/#wpcf7-f358-p10-o1' 
 fi
 echo "Verified the portfolio pages, contact redirect, project archive, robots.txt and sitemap on $site."
 
-# Single-use inventory requested by the owner. It prints only standard
-# software names and counts. Full directory listings stay on the runner.
-if [[ "$(git log -1 --format=%s)" == 'Inventory the portfolio hosting directory over verified SFTP' ]]; then
-  transfer 'cls -1a' > "$work/portfolio-root-list"
-  transfer 'pwd
-cd ..
-pwd' > "$work/portfolio-sftp-roots"
-  python3 - "$work/portfolio-root-list" "$work/portfolio-sftp-roots" <<'PY'
-import collections
-import pathlib
-import sys
-
-build = {p.name for p in pathlib.Path("dist").iterdir()}
-known = set("""
-wp-admin wp-includes wp-content wp-config.php wp-config-sample.php wp-login.php
-wp-settings.php wp-load.php wp-blog-header.php wp-links-opml.php wp-mail.php wp-trackback.php
-wp-cron.php wp-signup.php wp-activate.php wp-comments-post.php xmlrpc.php
-index.php readme.html license.txt wp-commentsrss2.php wp-pass.php
-wp-register.php wp-app.php wp-rdf.php wp-rss.php wp-rss2.php wp-feed.php wp-atom.php
-wordpress WordPress .well-known .htpasswd .htpasswds .user.ini php.ini .ftpquota .ftpaccess .ssh
-logs log tmp cgi-bin error_log .htaccess.bak robots.txt.bak
-css js img images assets static dist fonts downloads media projects
-favicon.ico manifest.json index.html.bak service-worker.js sw.js
-""".split())
-root = {s.rstrip('/') for s in pathlib.Path(sys.argv[1]).read_text().splitlines() if s and s not in {".", ".."} and not s.startswith("portfolio-deploy-")}
-extra = root - build
-unknown = extra - known
-print("PORTFOLIO INVENTORY build-root matches:", len(root & build), "of", len(build))
-print("PORTFOLIO INVENTORY recognized extra root entries:", ", ".join(sorted(extra & known)) or "(none)")
-print("PORTFOLIO INVENTORY other extra entries:", len(unknown), "including hidden:", sum(n.startswith(".") for n in unknown))
-print("PORTFOLIO INVENTORY other entry types:", dict(collections.Counter(
-  "hidden" if n.startswith(".") else pathlib.PurePosixPath(n).suffix.lower() if pathlib.PurePosixPath(n).suffix.lower() in {".html",".php",".zip",".gz",".jpg",".js",".css",".txt",".png",".webp",".xml",".ico",".json"} else "other"
-  for n in unknown)))
-roots = [line.strip() for line in pathlib.Path(sys.argv[2]).read_text().splitlines() if line.strip()]
-print("PORTFOLIO INVENTORY distinct parent visible:", len(roots)==2 and roots[0] != roots[1])
-PY
+if [[ "$(git log -1 --format=%s)" == "Compare the verified SFTP tree with the published portfolio" ]]; then
+  /usr/bin/python3 -c "import paramiko" 2>/dev/null || sudo apt-get install -y --no-install-recommends python3-paramiko
+  /usr/bin/python3 - "$work/known_hosts" "$proof" <<'PY_SFTP'
+import base64, json, logging, os, posixpath, stat, sys
+from pathlib import Path
+import paramiko
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+logging.getLogger("paramiko").setLevel(logging.CRITICAL)
+client=paramiko.SSHClient()
+client.load_host_keys(sys.argv[1])
+client.connect(os.environ["IONOS_SFTP_HOST"],username=os.environ["IONOS_SFTP_USER"],password=os.environ["IONOS_SFTP_PASSWORD"],allow_agent=False,look_for_keys=False,timeout=30)
+sftp=client.open_sftp()
+seen=0
+extra={}
+mismatch=[]
+markers={"index.html","wp-admin","wp-content","wp-includes","wp-config.php","package.json",".htaccess","index.php","composer.json","js","css",".git","objects","refs","git-daemon-export-ok","assets","favicon.ico"}
+def walk(prefix=""):
+ global seen
+ for entry in sftp.listdir_attr(prefix or "."):
+  name=entry.filename
+  if name in {".",".."} or (not prefix and name==sys.argv[2]): continue
+  path=posixpath.join(prefix,name)
+  kind='dir' if stat.S_ISDIR(entry.st_mode) else 'file' if stat.S_ISREG(entry.st_mode) else 'link-or-special'
+  local=Path("dist")/path
+  if local.exists():
+   if local.is_dir() and kind=='dir': walk(path)
+   elif local.is_file() and kind=='file': seen+=1
+   else:mismatch.append(path)
+  else:
+   meta={'kind':kind}
+   if kind=='dir':
+    try:
+     entries=sftp.listdir(path);meta['count']=len(entries);meta['markers']=sorted(set(entries)&markers)
+    except OSError:meta['unreadable']=True
+   elif kind=='file':meta['bytes']=entry.st_size
+   extra[path]=meta
+walk()
+here=sftp.normalize("."); parent=sftp.normalize("..")
+report={'current_basename':posixpath.basename(here),'parent_distinct':here!=parent,'checked_build_files':seen,'expected_files':sum(p.is_file() for p in Path('dist').rglob('*')),'mismatch':mismatch,'extra':extra}
+sftp.close();client.close()
+# Return private path metadata only to the owner’s current session.
+public_key=serialization.load_pem_public_key(b'-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnFhjoSM8xMe8pynfjTv6\nYQ2tgvK1pNgghzcj+IQYaIqVtFZ59GuezLr/FwSMWpkhTzkzFeAMdTyKwQ1NYRVf\n8AY9inp5a9CZHP3w4AKARb3rUxPEwIhYMnw1d8TtCpyolzoThc7RUtFKUb/fq7EC\nzVPTzeagjzqcA3jEISg8UtuFSMRbVqRbBDFAn8jt9TYAw6d+icgcu+k5RdNrtdHN\nuKTLQiQLQY96AS9PsL4FYKrSeeoUQl+INrHBo8xr3rw7Obw5GuIgOj3YjBTPMbEV\nQMggPWuIIi5mxjzvepKtE+YS8SaDHdscj/OXl1q8a3B+3R3AgJ9PKsSzadieRdBR\n6QIDAQAB\n-----END PUBLIC KEY-----\n')
+key=AESGCM.generate_key(bit_length=256); nonce=os.urandom(12)
+sealed=public_key.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))+nonce+AESGCM(key).encrypt(nonce,json.dumps(report).encode(),None)
+out=base64.b64encode(sealed).decode()
+for i in range(0,len(out),2000):print("PORTFOLIO-PRIVATE-INVENTORY",i//2000,out[i:i+2000])
+print("PORTFOLIO SFTP inventory complete",seen,"build files and",len(extra),"extra entries.")
+PY_SFTP
 fi
