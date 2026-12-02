@@ -10,7 +10,15 @@ const dist = path.join(root, 'dist')
 const layoutFile = path.join(root, 'src/templates/layout.html')
 const render = ejs.compile(fs.readFileSync(layoutFile, 'utf8'), { filename: layoutFile })
 const defaultImage = { file: 'lakefront-sunrise.webp', alt: 'Sunrise reflecting off Lake Michigan below a bank of clouds.' }
-const person = { '@type': 'Person', '@id': siteUrl + '/about/#anthony-aiello', name: profile.name, alternateName: ['Tony Aiello', 'DJ Tonya'], url: siteUrl + '/about/' }
+const person = {
+  '@type': 'Person', '@id': siteUrl + '/about/#anthony-aiello', name: 'Anthony M. Aiello',
+  alternateName: [profile.name, 'Tony Aiello', 'DJ Tonya'], url: siteUrl + '/about/', sameAs: [profile.linkedInUrl],
+  alumniOf: [
+    { '@type': 'HighSchool', name: 'William Horlick High School', url: 'https://www.rusd.org/o/hhs',
+      address: { '@type': 'PostalAddress', addressLocality: 'Racine', addressRegion: 'WI' } },
+    { '@type': 'CollegeOrUniversity', name: 'University of Wisconsin–Parkside' }
+  ]
+}
 const website = { '@type': 'WebSite', '@id': siteUrl + '/#website', url: siteUrl + '/', name: 'Tony Aiello’s Portfolio', author: { '@id': person['@id'] } }
 
 function websiteFor(project, image) {

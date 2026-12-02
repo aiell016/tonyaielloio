@@ -23,7 +23,7 @@ const pages = [
   { path: '/projects/', template: 'projects', title: 'Software, AI Research & Web Projects | Anthony Aiello', heading: 'Software, Research & Web Projects', projects: projectIndex,
     description: 'Explore AIELA, a learning assistant tested in computer science discussions, the Vue course planner I built, and websites for clients and community organizations.' },
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
-    description: 'Anthony Aiello’s path from audio engineering to enterprise IT and software consulting includes a master’s in Computer and Information Systems at UW–Parkside.' },
+    description: 'Anthony M. Aiello graduated from William Horlick High School in Racine in June 1980. He studied computer science at UW–Parkside and works in software and consulting.' },
   { path: '/biography/', template: 'biography', title: 'DJ Tonya At La Cage And Beyond | Anthony Aiello’s Biography',
     description: 'Follow Tony Aiello from early computing in Racine and Milwaukee’s DJ booths to audiovisual engineering, the UW–Parkside App Factory, and AI research.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
