@@ -23,8 +23,11 @@ RewriteRule ^(?:teaching|research)(?:/.*)?$ - [G,L,NC]
 RewriteRule ^projects/(?:app-factory|student-software-portfolio)(?:/index\.html|/)?$ - [G,L,NC]
 
 # Preserve bookmarks to the original project filters.
-RewriteCond %{QUERY_STRING} (?:^|&)group=(applications|community|web-design)(?:&|$)
-RewriteRule ^projects/?$ /projects/category/%1/ [R=301,L,QSD]
+RewriteRule ^projects/category/(?:community|web-design)(?:/index\.html|/)?$ /projects/category/websites/ [R=301,L,NC]
+RewriteCond %{QUERY_STRING} (?:^|&)group=(?:websites|community|web-design)(?:&|$)
+RewriteRule ^projects/?$ /projects/category/websites/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)group=applications(?:&|$)
+RewriteRule ^projects/?$ /projects/category/applications/ [R=301,L,QSD]
 
 # Apache serves the built directories through DirectoryIndex. Send explicit
 # index.html links to the canonical directory URL.

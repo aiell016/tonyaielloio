@@ -12,12 +12,10 @@ const navigation = [
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
-  { path: '/projects/category/applications/', label: 'Applications', heading: 'Software applications',
-    description: 'AIELA helps students work through programming questions. On the Radar maps course choices to degree requirements, and Project Volga connects a book catalog to a cart.' },
-  { path: '/projects/category/community/', label: 'Client & community', heading: 'Client and community websites',
-    description: 'Client and community projects include Mission Got Your Six, CCSC Midwest conferences, a harpist’s music store, and a local shea butter storefront.' },
-  { path: '/projects/category/web-design/', label: 'Web design', heading: 'Web design projects',
-    description: 'An early Milwaukee DJ store, a WordPress audio blog, and hand-coded sites for Barnacle Bud’s and Save the Tigers trace Tony Aiello’s work in web design.' }
+  { path: '/projects/category/websites/', label: 'Websites', heading: 'Websites',
+    description: 'Browse the websites in Tony Aiello’s portfolio, including research prototypes, community projects, and music archives.' },
+  { path: '/projects/category/applications/', label: 'Applications', heading: 'Applications',
+    description: 'On the Radar is a Vue course planner that maps course choices to degree requirements.' }
 ]
 const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
