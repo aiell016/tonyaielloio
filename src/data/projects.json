@@ -253,7 +253,7 @@
       {
         "id": "directory",
         "label": "Open CareFinder",
-        "url": "https://carefinder-vwsy.onrender.com/"
+        "url": "https://carefinder-vwsy.onrender.com/#/find"
       },
       {
         "label": "View the source on GitHub",
@@ -273,7 +273,7 @@
     "galleryTitle": "Inside CareFinder",
     "detail": {
       "title": "Finding A Hospital",
-      "body": "Create an account or sign in, then enter Kenosha in the City field. Open either Wisconsin listing to see its address, call the hospital, or check whether it reports offering emergency services.",
+      "body": "Enter Kenosha in the City field to try the directory without an account. Open either Wisconsin listing to see its address, call the hospital, or check whether it reports offering emergency services.",
       "related": "open-arms"
     },
     "searchTitle": "CareFinder Hospital Directory",
