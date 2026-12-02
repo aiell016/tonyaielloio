@@ -52,6 +52,66 @@
     "searchDescription": "Explore Tony Aiello’s DJ Tonya website, a music archive for video mixes, mixtapes, and curated playlists."
   },
   {
+    "slug": "sturtevant-transmission",
+    "title": "Sturtevant Transmission",
+    "group": "Websites",
+    "intro": "A website for a family-owned transmission and auto repair shop in Sturtevant, Wisconsin.",
+    "story": "I refreshed the shop’s WordPress website. The homepage shows what the shop repairs, when it’s open, and how to call or find it.",
+    "links": [
+      {
+        "label": "Visit Sturtevant Transmission",
+        "url": "https://sturtevanttransmission.com/"
+      }
+    ],
+    "images": [
+      {
+        "file": "sturtevant-transmission.webp",
+        "caption": "The shop on Durand Avenue",
+        "alt": "Stone-front Sturtevant Transmission shop and garage doors on Durand Avenue.",
+        "width": 1000,
+        "height": 309
+      }
+    ],
+    "galleryTitle": "Website imagery",
+    "detail": {
+      "title": "Finding the shop",
+      "body": "The homepage puts the phone number, weekday hours, and Durand Avenue address together so customers can call or plan a visit.",
+      "related": "mission-got-your-six"
+    },
+    "searchTitle": "Sturtevant Transmission Website",
+    "searchDescription": "A WordPress website for Sturtevant Transmission, a family-owned transmission and auto repair shop in Sturtevant, Wisconsin."
+  },
+  {
+    "slug": "ffxi-clock",
+    "title": "Final Fantasy XI Clock",
+    "group": "Websites",
+    "intro": "A browser companion for Final Fantasy XI that tracks Vana’diel time, moon phases, and in-game schedules.",
+    "story": "I adapted and hosted Pyogenes’ original FFXI clock for the Katalyst linkshell. Players can check in-game time and upcoming events from one page.",
+    "links": [
+      {
+        "label": "Open the FFXI clock",
+        "url": "https://clock.aiello.io/"
+      }
+    ],
+    "images": [
+      {
+        "file": "ffxi-clock.webp",
+        "caption": "Original clock website background",
+        "alt": "Seascape used behind the Final Fantasy XI clock.",
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "galleryTitle": "Website imagery",
+    "detail": {
+      "title": "Planning around in-game schedules",
+      "body": "The clock pairs Vana’diel and Earth time with crafting guild information, a Conquest tally countdown, and calendars for moon phases and race-specific equipment events.",
+      "related": "on-the-radar"
+    },
+    "searchTitle": "Final Fantasy XI Clock | Vana’diel Time",
+    "searchDescription": "A Final Fantasy XI companion site with Vana’diel time, moon phases, crafting guild information, and in-game calendars."
+  },
+  {
     "slug": "project-volga",
     "title": "Project Volga",
     "group": "Websites",
