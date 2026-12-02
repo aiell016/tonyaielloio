@@ -178,6 +178,38 @@
     "searchDescription": "Tony Aiello built AMediaPlayer in Swift to stream videos from DJTonya.net and play bundled clips offline. See the native iPhone player in action."
   },
   {
+    "slug": "open-arms",
+    "title": "Open Arms",
+    "group": "Applications",
+    "intro": "I built Open Arms in Vue to help staff track daily resident checklists. The dashboard groups residents by location and turns a resident’s row green when every checklist is signed.",
+    "story": "Staff use Home and Fire, Home Repairs Needed, and Body Check for their daily rounds. Every resident receives each checklist, and each review is signed separately. Staff can flag an issue for follow-up even after all of a resident’s checks are complete.",
+    "links": [
+      {
+        "id": "login",
+        "label": "Staff login",
+        "url": "https://oadev.aiello.io/login"
+      }
+    ],
+    "images": [
+      {
+        "file": "open-arms-dashboard.webp",
+        "caption": "Daily checklist progress by location, shown with fictional residents",
+        "alt": "Open Arms shows two residents with all three checklists signed in green and the remaining residents with zero, one, or two reviews complete.",
+        "width": 1320,
+        "height": 800,
+        "site": "login"
+      }
+    ],
+    "galleryTitle": "Inside Open Arms",
+    "detail": {
+      "title": "A record of each day’s checks",
+      "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
+      "related": "on-the-radar"
+    },
+    "searchTitle": "Open Arms Resident Checklist App",
+    "searchDescription": "Tony Aiello’s Vue application helps staff track daily resident checklists by location, sign reviews, and look up completed checklists in a searchable archive."
+  },
+  {
     "slug": "on-the-radar",
     "title": "On the Radar",
     "group": "Applications",
