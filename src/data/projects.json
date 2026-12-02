@@ -96,7 +96,16 @@
         "url": "https://shop.uwpclubs.com/"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "file": "uwp-clubs-shop-storefront.webp",
+        "width": 1440,
+        "height": 810,
+        "alt": "PrestaShop storefront with category navigation, a sample banner, and a grid of popular products.",
+        "caption": "UWP Clubs Shop storefront with sample products for e-commerce training."
+      }
+    ],
+    "galleryTitle": "Storefront",
     "story": "The UWP Clubs Shop uses PrestaShop as the basis for an e-commerce training platform.",
     "detail": {
       "title": "Storefront Features",
