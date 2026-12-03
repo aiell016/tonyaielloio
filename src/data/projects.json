@@ -230,9 +230,9 @@
     "slug": "project-volga",
     "title": "Project Volga",
     "group": "Websites",
-    "intro": "A full-stack online bookstore with a browsable catalog and shopping cart.",
+    "intro": "I built this bookstore before I had any front-end design experience or had taken a class in digital art or web design.",
     "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
-    "story": "Project Volga began as an individual assignment in Web Concepts I and continued in Web Concepts II. The first course covered the storefront, and the second brought it together with the back end. The river name was a nod to another online bookstore.",
+    "story": "Volga was my individual project across two courses at UW–Parkside. In Web Concepts I, I built the storefront in HTML and CSS. In Web Concepts II, I connected it to a MySQL book catalog with PHP. Naming my bookstore after a river was a nod to Amazon.",
     "links": [
       {
         "label": "Explore the bookstore",
@@ -243,18 +243,18 @@
       {
         "file": "volga-bookstore.webp",
         "caption": "Original bookstore",
-        "alt": "The Volga Book Store homepage with book covers, a category menu, and the shopping cart.",
+        "alt": "The original Volga storefront with its river banner and two yellow arrows flanking three book covers.",
         "width": 1068,
         "height": 765
       }
     ],
     "detail": {
-      "title": "Following A Book Through The Store",
-      "body": "The storefront started with book covers, categories, and a cart. Connecting it to the catalog meant that clicking a book on the shelf added that exact title to the cart.",
+      "title": "My First Book Slider",
+      "body": "I wanted visitors to browse the shelves a few books at a time. I put a yellow arrow on either side of three book covers. My version of a slider had a simple trick. Clicking either arrow picked three more books at random. Each cover opened that book’s detail page, where the reader could add it to the cart.",
       "related": "natures-best"
     },
     "searchTitle": "Project Volga: Full-Stack Online Bookstore",
-    "searchDescription": "Project Volga began as a bookstore storefront. Across two web development courses, Tony Aiello connected its book catalog to a working shopping cart."
+    "searchDescription": "Tony Aiello built Project Volga before studying digital art or web design. Explore the original PHP and MySQL bookstore and its homemade book slider."
   },
   {
     "slug": "amediaplayer",
