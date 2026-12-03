@@ -21,7 +21,8 @@
   <meta name="robots" content="noindex">
   <% } %>
   <meta property="og:site_name" content="Tony Aiello’s Portfolio">
-  <meta property="og:type" content="<%= page.project ? 'article' : page.template === 'about' ? 'profile' : 'website' %>">
+  <meta property="og:type" content="<%= page.project ? 'article' : ['about', 'biography'].includes(page.template) ? 'profile' : 'website' %>">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="<%= page.title %>">
   <meta property="og:description" content="<%= page.description %>">
   <meta property="og:image" content="<%= siteUrl %>/media/<%= shareImage.file %>">
@@ -30,6 +31,7 @@
   <link rel="icon" href="/hotglobe2.ico">
   <link rel="stylesheet" href="/portfolio.css">
   <% if (page.template === 'biography') { %>
+  <link rel="preload" as="image" href="/media/la-cage-pride.webp" fetchpriority="high">
   <link rel="stylesheet" href="/biography-film.css">
   <script src="/biography-film.js" defer></script>
   <% } %>

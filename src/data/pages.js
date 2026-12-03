@@ -7,7 +7,7 @@ const projectIndex = [...projects].sort((a, b) =>
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
-  ['/biography/', 'Biography'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
+  ['/', 'Biography'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
   ['/about/', 'About'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
@@ -18,15 +18,15 @@ const categories = [
     description: 'Practice with Quiz flashcards, find hospitals with CareFinder, watch videos with AMediaPlayer, track resident checklists with Open Arms, or plan courses with On the Radar.' }
 ]
 const pages = [
-  { path: '/', template: 'home', title: 'Anthony Aiello | Software Development, Cybersecurity & AI',
+  { path: '/', template: 'biography', title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
+    description: 'Meet Anthony “Tony” Aiello, UW–Parkside computer science lecturer and Milwaukee’s DJ Tonya. Explore his AI research, software projects, and years at La Cage.',
+    image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
+  { path: '/projects/selected-work/', template: 'selected-work', title: 'Selected Work in Software Development & AI | Anthony Aiello',
     description: 'Explore Tony Aiello’s work in applied AI and software development, including the AIELA research prototypes, the On the Radar planner, and Mission Got Your Six.' },
   { path: '/projects/', template: 'projects', title: 'Software, AI Research & Web Projects | Anthony Aiello', heading: 'Software, Research & Web Projects', projects: projectIndex,
     description: 'Explore AIELA, a learning assistant tested in computer science discussions, the Vue course planner I built, and websites for clients and community organizations.' },
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
     description: 'Anthony M. Aiello graduated from William Horlick High School in Racine in June 1980. He studied computer science at UW–Parkside and works in software and consulting.' },
-  { path: '/biography/', template: 'biography', title: 'DJ Tonya At La Cage And Beyond | Anthony Aiello’s Biography',
-    description: 'Follow Tony Aiello from early computing in Racine and Milwaukee’s DJ booths to audiovisual engineering, the UW–Parkside App Factory, and AI research.',
-    image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
   { path: '/skills/', template: 'skills', title: 'AI Research, Technical Skills & Tools | Anthony Aiello',
     description: 'Read Anthony Aiello’s IEEE papers on the AIELA learning assistant and explore his work with full-stack software, Linux systems, and local AI tools.',
     papers: [

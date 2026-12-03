@@ -68,7 +68,7 @@ mirror --reverse --transfer-all --no-perms --no-symlinks $work/pages .
 put dist/.htaccess -o .htaccess
 put dist/index.html -o index.html"
 
-for route in '' 'projects/' 'skills/' 'about/' 'biography/' 'projects/project-volga/' 'robots.txt' 'sitemap.xml'; do
+for route in '' 'projects/' 'skills/' 'about/' 'projects/selected-work/' 'projects/project-volga/' 'robots.txt' 'sitemap.xml'; do
   file="dist/$route"
   if [[ -d "$file" ]]; then file+="index.html"; fi
   if ! fetch_page "$site/${route}?verify=$proof" || ! cmp -s "$file" "$work/response"; then
@@ -76,6 +76,12 @@ for route in '' 'projects/' 'skills/' 'about/' 'biography/' 'projects/project-vo
     exit 1
   fi
 done
+biography_redirect=$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' \
+  --max-time 25 --retry 2 "$site/biography/?verify=$proof")
+if [[ "$biography_redirect" != "301 $site/?verify=$proof" ]]; then
+  echo "The former biography URL did not redirect to the homepage." >&2
+  exit 1
+fi
 contact_redirect=$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' \
   --max-time 25 --retry 2 "$site/contact/?verify=$proof")
 if [[ "$contact_redirect" != '301 https://aiello.io/contact/#wpcf7-f358-p10-o1' ]]; then

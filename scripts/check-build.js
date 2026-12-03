@@ -62,7 +62,10 @@ for (const page of [...pages, notFound]) {
   descriptions.add(page.description)
   assert(all('meta').some(tag => attr(tag, 'name') === 'description' && attr(tag, 'content') === page.description))
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
-  assert(elements(mainNav).some(node => node.tagName === 'a' && attr(node, 'href') === '/biography/' && content(node) === 'Biography'), 'Missing Biography menu link on ' + page.path)
+  const biographyLink = elements(mainNav).find(node => node.tagName === 'a' && content(node) === 'Biography')
+  assert(biographyLink, 'Missing Biography menu link on ' + page.path)
+  assert.equal(attr(biographyLink, 'href'), '/', 'Biography menu link must lead to the homepage on ' + page.path)
+  if (page.path === '/') assert.equal(attr(biographyLink, 'aria-current'), 'page')
   const footer = all('footer')[0]
   const year = new Date().getUTCFullYear()
   assert(footer && content(footer).includes('© ' + year + ' Aiello.io'), 'Missing copyright credit on ' + page.path)
@@ -72,7 +75,7 @@ for (const page of [...pages, notFound]) {
   assert(footerNodes.some(node => node.tagName === 'a' && attr(node, 'href') === profile.contactUrl), 'Missing footer contact link on ' + page.path)
   assert(!hrefs.some(href => /^mailto:/i.test(href)), 'Email link on ' + page.path)
   const contactLinks = links.filter(link => attr(link, 'href') === profile.contactUrl)
-  const expectedContactLinks = page.template === 'home' || page.template === 'about' ? 3 : 2
+  const expectedContactLinks = page.template === 'selected-work' || page.template === 'about' ? 3 : 2
   assert.equal(contactLinks.length, expectedContactLinks, 'Missing contact link on ' + page.path)
   for (const link of contactLinks) {
     assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
@@ -91,6 +94,13 @@ for (const page of [...pages, notFound]) {
     const pageNode = schema['@graph'].find(item => item['@id'] === siteUrl + page.path + '#webpage')
     assert.equal(pageNode.url, siteUrl + page.path)
     assert.equal(pageNode.description, page.description)
+    if (page.path === '/') {
+      assert.equal(pageNode['@type'], 'ProfilePage')
+      const subject = schema['@graph'].find(item => item['@id'] === pageNode.mainEntity['@id'])
+      assert.equal(subject['@type'], 'Person')
+      assert.equal(subject.url, siteUrl + '/')
+      for (const url of subject.sameAs) assert(hrefs.includes(url), 'Missing public profile link ' + url)
+    }
     if (page.project || page.template === 'projects') {
       const trail = schema['@graph'].find(item => item['@id'] === pageNode.breadcrumb['@id']).itemListElement
       const nav = all('nav').find(node => attr(node, 'aria-label') === 'Breadcrumb')
@@ -175,30 +185,31 @@ for (const project of projects) {
     assert(!documents.get(other.path).hrefs.includes(url), 'Incorrect category for ' + project.slug)
   }
 }
-const film = documents.get('/biography/').nodes.find(node => node.tagName === 'video')
+const film = documents.get('/').nodes.find(node => node.tagName === 'video')
 assert(film, 'The biography must render its background video in HTML')
 for (const name of ['autoplay', 'muted', 'loop', 'playsinline']) assert.equal(attr(film, name), '')
 const filmSources = film.childNodes.filter(node => node.tagName === 'source')
 assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
 
-const home = documents.get('/')
+const selectedWork = documents.get('/projects/selected-work/')
+assert(projectIndex.hrefs.includes('/projects/selected-work/'), 'Projects must link to selected work')
 const featuredSlugs = [
   'aiela', 'on-the-radar', 'mission-got-your-six',
   'dj-tonya', 'ccsc-midwest', 'save-the-tigers',
   'sturtevant-transmission', 'ffxi-clock', 'anne-morse-hambrock'
 ]
-const featuredLinks = home.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
+const featuredLinks = selectedWork.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {
   const project = projects.find(item => item.slug === slug)
   const image = slug === 'ccsc-midwest' ? project.images.find(item => item.site === '2020') : project.images[0]
-  if (project.images.length) checkScreenshot(home, project, image)
+  if (project.images.length) checkScreenshot(selectedWork, project, image)
 }
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
 }
 for (const [route, doc] of documents) {
-  if (route === '/biography/') continue
+  if (route === '/') continue
   assert(!/\b(?:teach(?:es|ing|er)?|lecturer|faculty|advising)\b/i.test(content(doc.main)), 'Academic employment copy on ' + route)
 }
 assert(fs.existsSync(fileFor('/.htaccess')))

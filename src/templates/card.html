@@ -1,4 +1,4 @@
-<% const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'home' ? 'h3' : 'h2' %>
+<% const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'selected-work' ? 'h3' : 'h2' %>
 <article class="work-card<%= image ? '' : ' text-card' %>">
   <% if (image) { %>
   <a class="card-visual art-<%= project.slug %>" href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= project.title %>. <%= site.label %> (opens in a new tab)">
