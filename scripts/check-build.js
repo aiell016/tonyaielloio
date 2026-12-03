@@ -74,7 +74,11 @@ for (const page of [...pages, notFound]) {
   const contactLinks = links.filter(link => attr(link, 'href') === profile.contactUrl)
   const expectedContactLinks = page.template === 'home' || page.template === 'about' ? 3 : 2
   assert.equal(contactLinks.length, expectedContactLinks, 'Missing contact link on ' + page.path)
-  for (const link of contactLinks) assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
+  for (const link of contactLinks) {
+    assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
+    assert.equal(attr(link, 'target'), '_blank', 'Contact link must open in a new tab on ' + page.path)
+    assert.match(attr(link, 'rel') || '', /\bnoopener\b/, 'Contact link must isolate its opener on ' + page.path)
+  }
   const canonical = all('link').find(tag => attr(tag, 'rel') === 'canonical')
   const shareImage = all('meta').find(tag => attr(tag, 'property') === 'og:image')
   assert(fs.existsSync(fileFor(new URL(attr(shareImage, 'content')).pathname)))
