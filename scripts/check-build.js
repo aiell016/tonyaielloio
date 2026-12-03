@@ -62,10 +62,12 @@ for (const page of [...pages, notFound]) {
   descriptions.add(page.description)
   assert(all('meta').some(tag => attr(tag, 'name') === 'description' && attr(tag, 'content') === page.description))
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
-  const biographyLink = elements(mainNav).find(node => node.tagName === 'a' && content(node) === 'Biography')
-  assert(biographyLink, 'Missing Biography menu link on ' + page.path)
-  assert.equal(attr(biographyLink, 'href'), '/', 'Biography menu link must lead to the homepage on ' + page.path)
-  if (page.path === '/') assert.equal(attr(biographyLink, 'aria-current'), 'page')
+  for (const [label, route] of [['Home', '/'], ['Biography', '/biography/']]) {
+    const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
+    assert(link, 'Missing ' + label + ' menu link on ' + page.path)
+    assert.equal(attr(link, 'href'), route)
+    assert.equal(attr(link, 'aria-current'), route === page.path ? 'page' : undefined)
+  }
   const footer = all('footer')[0]
   const year = new Date().getUTCFullYear()
   assert(footer && content(footer).includes('© ' + year + ' Aiello.io'), 'Missing copyright credit on ' + page.path)
@@ -75,7 +77,7 @@ for (const page of [...pages, notFound]) {
   assert(footerNodes.some(node => node.tagName === 'a' && attr(node, 'href') === profile.contactUrl), 'Missing footer contact link on ' + page.path)
   assert(!hrefs.some(href => /^mailto:/i.test(href)), 'Email link on ' + page.path)
   const contactLinks = links.filter(link => attr(link, 'href') === profile.contactUrl)
-  const expectedContactLinks = page.template === 'selected-work' || page.template === 'about' ? 3 : 2
+  const expectedContactLinks = page.template === 'home' || page.template === 'about' ? 3 : 2
   assert.equal(contactLinks.length, expectedContactLinks, 'Missing contact link on ' + page.path)
   for (const link of contactLinks) {
     assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
@@ -94,11 +96,11 @@ for (const page of [...pages, notFound]) {
     const pageNode = schema['@graph'].find(item => item['@id'] === siteUrl + page.path + '#webpage')
     assert.equal(pageNode.url, siteUrl + page.path)
     assert.equal(pageNode.description, page.description)
-    if (page.path === '/') {
+    if (page.path === '/biography/') {
       assert.equal(pageNode['@type'], 'ProfilePage')
       const subject = schema['@graph'].find(item => item['@id'] === pageNode.mainEntity['@id'])
       assert.equal(subject['@type'], 'Person')
-      assert.equal(subject.url, siteUrl + '/')
+      assert.equal(subject.url, siteUrl + '/biography/')
       for (const url of subject.sameAs) assert(hrefs.includes(url), 'Missing public profile link ' + url)
     }
     if (page.project || page.template === 'projects') {
@@ -185,14 +187,15 @@ for (const project of projects) {
     assert(!documents.get(other.path).hrefs.includes(url), 'Incorrect category for ' + project.slug)
   }
 }
-const film = documents.get('/').nodes.find(node => node.tagName === 'video')
+const film = documents.get('/biography/').nodes.find(node => node.tagName === 'video')
 assert(film, 'The biography must render its background video in HTML')
 for (const name of ['autoplay', 'muted', 'loop', 'playsinline']) assert.equal(attr(film, name), '')
 const filmSources = film.childNodes.filter(node => node.tagName === 'source')
 assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
 
-const selectedWork = documents.get('/projects/selected-work/')
-assert(projectIndex.hrefs.includes('/projects/selected-work/'), 'Projects must link to selected work')
+const selectedWork = documents.get('/')
+assert(selectedWork.ids.has('technical-skills'), 'The homepage must showcase technical skills')
+assert(projectIndex.hrefs.includes('/#featured'), 'Projects must link to selected work')
 const featuredSlugs = [
   'aiela', 'on-the-radar', 'mission-got-your-six',
   'dj-tonya', 'ccsc-midwest', 'save-the-tigers',
@@ -209,7 +212,7 @@ for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
 }
 for (const [route, doc] of documents) {
-  if (route === '/') continue
+  if (route === '/biography/') continue
   assert(!/\b(?:teach(?:es|ing|er)?|lecturer|faculty|advising)\b/i.test(content(doc.main)), 'Academic employment copy on ' + route)
 }
 assert(fs.existsSync(fileFor('/.htaccess')))

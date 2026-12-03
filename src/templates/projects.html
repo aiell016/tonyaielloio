@@ -3,7 +3,7 @@
     <header class="page-intro">
       <h1><%= page.heading %></h1>
       <p><%= page.description %></p>
-      <% if (page.path === '/projects/') { %><a href="/projects/selected-work/">View selected work</a><% } %>
+      <% if (page.path === '/projects/') { %><a href="/#featured">View selected work</a><% } %>
     </header>
     <nav aria-label="Filter projects" class="filters">
       <% for (const category of categories) { %>

@@ -1,0 +1,47 @@
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Anthony “Tony” Aiello</p>
+      <h1>Applied AI and full-stack development</h1>
+      <p class="hero-summary">I build software for the people who use it. My AIELA team tested two ways for students to get help with programming. For Open Arms, I built a dashboard that shows staff which resident checklists still need attention.</p>
+      <div class="actions">
+        <a class="button primary" href="#featured">Explore selected work</a>
+        <a class="button secondary" href="<%= profile.contactUrl %>" target="_blank" rel="noopener"><%= profile.contactLabel %></a>
+        <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
+      </div>
+    </div>
+    <section class="hero-skills" aria-labelledby="technical-skills">
+      <h2 id="technical-skills">Skills in practice</h2>
+      <dl>
+        <dt><a href="/projects/aiela/">Applied AI</a></dt>
+        <dd>AIELA paired a Raspberry Pi with GPT-4 Turbo. We compared that prototype with a web app in two classroom trials.</dd>
+        <dt><a href="/projects/open-arms/">Full-stack development</a></dt>
+        <dd>The Open Arms Vue dashboard uses a PHP API to save signed checklists and retrieve them by resident or date.</dd>
+        <dt><a href="/projects/carefinder/">Cloud deployment</a></dt>
+        <dd>CareFinder runs on Render and searches a MongoDB Atlas database of more than 5,400 U.S. hospitals.</dd>
+        <dt><a href="/skills/#tools">Cybersecurity and secure software development</a></dt>
+        <dd>My MS CIS concentration was secure software development and cybersecurity. In CareFinder, visitors can search hospital records while only admins can edit them.</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+<section class="wrap home-work" aria-labelledby="featured">
+  <div class="section-head"><h2 id="featured">Selected Work</h2><a href="/projects/">All projects</a></div>
+  <div class="cards">
+    <% for (const slug of [
+      'aiela', 'on-the-radar', 'mission-got-your-six',
+      'dj-tonya', 'ccsc-midwest', 'save-the-tigers',
+      'sturtevant-transmission', 'ffxi-clock', 'anne-morse-hambrock'
+    ]) { %>
+      <% const project = projects.find(item => item.slug === slug) %>
+      <% const cardImage = slug === 'ccsc-midwest' ? project.images.find(image => image.site === '2020') : project.images[0] %>
+      <%- include('card.html', { project, cardImage }) %>
+    <% } %>
+  </div>
+  <article class="work-card home-confidential">
+    <div class="card-copy">
+      <h3>Confidential Projects</h3>
+      <p class="card-description">Some projects involve sensitive work or nondisclosure agreements. We share client projects publicly only with the client’s permission.</p>
+    </div>
+  </article>
+</section>

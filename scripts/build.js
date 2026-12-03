@@ -12,7 +12,7 @@ const render = ejs.compile(fs.readFileSync(layoutFile, 'utf8'), { filename: layo
 const defaultImage = { file: 'lakefront-sunrise.webp', alt: 'Sunrise reflecting off Lake Michigan below a bank of clouds.' }
 const person = {
   '@type': 'Person', '@id': siteUrl + '/about/#anthony-aiello', name: 'Anthony M. Aiello',
-  alternateName: [profile.name, 'Tony Aiello', 'DJ Tonya'], url: siteUrl + '/',
+  alternateName: [profile.name, 'Tony Aiello', 'DJ Tonya'], url: siteUrl + '/biography/',
   sameAs: [profile.linkedInUrl, profile.facultyUrl, profile.djProfileUrl],
   jobTitle: 'Computer Science Lecturer',
   worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Wisconsin–Parkside', url: 'https://www.uwp.edu/' },
