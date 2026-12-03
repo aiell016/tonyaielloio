@@ -19,7 +19,7 @@ const categories = [
 ]
 const pages = [
   { path: '/', template: 'home', title: 'Anthony M. Aiello | Applied AI, Software Development & Cybersecurity',
-    description: 'Explore Tony Aiello’s work in applied AI, full-stack development, cloud deployment, and cybersecurity through classroom research, Open Arms, and CareFinder.' },
+    description: 'Explore Tony Aiello’s work in applied AI, full-stack development, cloud deployment, and cybersecurity, from classroom research to software for assisted living.' },
   { path: '/biography/', template: 'biography', title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
     description: 'Meet Anthony “Tony” Aiello, UW–Parkside computer science lecturer and Milwaukee’s DJ Tonya. Explore his AI research, software projects, and years at La Cage.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
