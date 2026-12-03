@@ -85,6 +85,44 @@
     "searchDescription": "Explore the WordPress and WooCommerce storefront Tony Aiello runs for Still Matter, an independent small-batch 3D printing shop."
   },
   {
+    "slug": "mystic-matter",
+    "title": "Mystic Matter",
+    "group": "Websites",
+    "intro": "An interactive tarot reading room where visitors can try four decks, explore card imagery, and keep a reading journal.",
+    "technology": "Vue.js on a LAMP stack with Apache, a PHP/PDO API, and MariaDB on IONOS.",
+    "story": "I built Mystic Matter so readers can look closely at the artwork behind a reading. Visitors can compare the same card across four decks, then try a daily card, a three-card spread, or a ten-card Celtic Cross.",
+    "links": [
+      {
+        "id": "reading-room",
+        "label": "Visit Mystic Matter",
+        "url": "https://mysticmatter.aiello.io/"
+      },
+      {
+        "id": "celtic",
+        "label": "Try a Celtic Cross reading",
+        "url": "https://mysticmatter.aiello.io/reading/celtic/"
+      }
+    ],
+    "images": [
+      {
+        "file": "mystic-matter-reading-room.webp",
+        "width": 1348,
+        "height": 926,
+        "alt": "Mystic Matter’s reading room shows The Star, Four of Wands, and The Magician above three reading options.",
+        "caption": "The reading room with the Standard deck selected.",
+        "site": "reading-room"
+      }
+    ],
+    "galleryTitle": "The reading room",
+    "detail": {
+      "title": "Keeping a reading together",
+      "body": "Each draw pairs the card’s upright or reversed meaning with its position in the spread. Readers can save a reading on their device or sign in to sync their journal. The Vue.js interface uses a PHP API backed by MariaDB on IONOS.",
+      "related": "open-arms"
+    },
+    "searchTitle": "Mystic Matter Tarot Reading Website",
+    "searchDescription": "Explore Mystic Matter, Anthony Aiello’s tarot website built with Vue.js, PHP, and MariaDB. Compare four decks, try a Celtic Cross, and save readings in a journal."
+  },
+  {
     "slug": "uwp-clubs-shop",
     "title": "UWP Clubs Shop",
     "group": "Websites",
