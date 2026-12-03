@@ -1,26 +1,37 @@
 [
   {
     "slug": "aiela",
-    "title": "AIELA",
+    "title": "Artificial Intelligence Enhanced Learning Assistant (AIELA)",
     "group": "Websites",
-    "intro": "I led the team that built the Artificial Intelligence Enhanced Learning Assistant. We tested a Raspberry Pi prototype and a web app with computer science students.",
+    "intro": "We built and tested two ways for computer science students to ask for help during programming discussions. Our first prototype sat on the table. The second ran in a web browser.",
     "technology": "The tabletop prototype paired a Raspberry Pi with OpenAI’s GPT-4 Turbo chatbot.",
     "links": [
       {
         "label": "Read the 2025 IEEE comparison",
-        "url": "https://doi.org/10.1109/SoutheastCon56624.2025.10971472"
+        "url": "https://doi.org/10.1109/SoutheastCon56624.2025.10971472",
+        "id": "comparison-2025"
       },
       {
         "label": "Read the 2024 IEEE pilot study",
         "url": "https://doi.org/10.1109/FIE61694.2024.10893294"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "file": "learning-assistant-java-method.webp",
+        "width": 1570,
+        "height": 1544,
+        "site": "comparison-2025",
+        "alt": "Classroom prototype chat showing a Java method question and the assistant’s prompts about return type and parameters.",
+        "caption": "The assistant asks the student to identify the return type and parameters before calling a Java method.",
+        "credit": "Figure 2, Murry et al., IEEE SoutheastCon 2025. © 2025 IEEE."
+      }
+    ],
     "detail": {
       "related": "on-the-radar"
     },
-    "searchTitle": "AIELA | AI Learning Assistant Research",
-    "searchDescription": "Anthony Aiello led the team that built and evaluated Raspberry Pi and web prototypes of AIELA after an NSF-funded Learning Assistant pilot at UW–Parkside."
+    "searchDescription": "Our team at UW–Parkside tested Raspberry Pi and web versions of the Artificial Intelligence Enhanced Learning Assistant (AIELA) in programming discussions.",
+    "galleryTitle": "A conversation with the prototype"
   },
   {
     "slug": "dj-tonya",
@@ -28,7 +39,7 @@
     "group": "Websites",
     "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
     "technology": "WordPress with a Poseidon child theme and MetaSlider for slideshows.",
-    "story": "I built DJTonya.net to share my mixes and give listeners a place to revisit the music. The archive brings together music video mixes, numbered mixtapes, and playlists.",
+    "story": "We built DJTonya.net so listeners can revisit DJ Tonya’s mixes, from the music videos to the numbered CD volumes and mixtapes.",
     "links": [
       {
         "label": "Explore the music archive",
@@ -57,9 +68,9 @@
     "slug": "still-matter",
     "title": "Still Matter",
     "group": "Websites",
-    "intro": "My online shop for small-batch 3D prints, from tabletop dice towers and articulated dragons to birdhouses and desk accessories.",
+    "intro": "An online shop for small-batch 3D prints, from tabletop dice towers and articulated dragons to birdhouses and desk accessories.",
     "technology": "WordPress with the Astra theme and WooCommerce for the product catalog, cart, and checkout.",
-    "story": "Still Matter began as a local Computer Club fundraiser and grew into an independent business. I run the shop and maintain the storefront, from photographing prints and writing product descriptions to organizing the catalog.",
+    "story": "Still Matter began as a local Computer Club fundraiser and grew into an independent business. We photograph the prints, write the product descriptions, and organize the storefront so shoppers can see what each piece looks like and how it works.",
     "links": [
       {
         "label": "Visit Still Matter",
@@ -90,7 +101,7 @@
     "group": "Websites",
     "intro": "An interactive tarot reading room where visitors can try four decks, explore card imagery, and keep a reading journal.",
     "technology": "Vue.js on a LAMP stack with Apache, a PHP/PDO API, and MariaDB on IONOS.",
-    "story": "I built Mystic Matter so readers can look closely at the artwork behind a reading. Visitors can compare the same card across four decks, then try a daily card, a three-card spread, or a ten-card Celtic Cross.",
+    "story": "We built Mystic Matter so readers can look closely at the artwork behind a reading. Visitors can compare the same card across four decks, then try a daily card, a three-card spread, or a ten-card Celtic Cross.",
     "links": [
       {
         "id": "reading-room",
@@ -159,7 +170,7 @@
     "group": "Websites",
     "intro": "A website for a family-owned transmission and auto repair shop in Sturtevant, Wisconsin.",
     "technology": "WordPress with a Poseidon child theme for the shop’s layout and styling.",
-    "story": "I refreshed the shop’s WordPress website. The homepage shows what the shop repairs, when it’s open, and how to call or find it.",
+    "story": "We refreshed the shop’s WordPress website so visitors can see what the shop repairs, check its hours, and call or get directions from the homepage.",
     "links": [
       {
         "label": "Visit Sturtevant Transmission",
@@ -190,7 +201,7 @@
     "group": "Websites",
     "intro": "A browser companion for Final Fantasy XI that tracks Vana’diel time, moon phases, and in-game schedules.",
     "technology": "JavaScript calculates game time and schedules. HTML and CSS display the clock and calendars.",
-    "story": "I adapted and hosted Pyogenes’ original FFXI clock for the Katalyst linkshell. Players can check in-game time and upcoming events from one page.",
+    "story": "For the Katalyst linkshell, we adapted and hosted Pyogenes’ original FFXI clock. Players can check in-game time and upcoming events from one page.",
     "links": [
       {
         "label": "Open the FFXI clock",
@@ -221,7 +232,7 @@
     "group": "Websites",
     "intro": "A full-stack online bookstore with a browsable catalog and shopping cart.",
     "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
-    "story": "In Web Concepts I, I built the storefront visitors would see. In Web Concepts II, I connected it to the back end. I named it after a river in the tradition of another online bookstore. Watching the two halves finally work together is one of my favorite memories from those courses.",
+    "story": "Project Volga began as an individual assignment in Web Concepts I and continued in Web Concepts II. The first course covered the storefront, and the second brought it together with the back end. The river name was a nod to another online bookstore.",
     "links": [
       {
         "label": "Explore the bookstore",
@@ -239,7 +250,7 @@
     ],
     "detail": {
       "title": "Following A Book Through The Store",
-      "body": "I first built the storefront around book covers, categories, and a cart. I then connected the catalog to the backend so the book selected by a shopper was the one added to the cart.",
+      "body": "The storefront started with book covers, categories, and a cart. Connecting it to the catalog meant that clicking a book on the shelf added that exact title to the cart.",
       "related": "natures-best"
     },
     "searchTitle": "Project Volga: Full-Stack Online Bookstore",
@@ -262,9 +273,9 @@
     ],
     "title": "AMediaPlayer",
     "group": "Applications",
-    "intro": "AMediaPlayer streams 12 music and roller-coaster videos from my DJ Tonya archive. The native Android and iPhone editions also include four travel videos you can watch offline.",
+    "intro": "AMediaPlayer streams 12 music and roller-coaster videos from the DJ Tonya archive. The native Android and iPhone editions also include four travel videos you can watch offline.",
     "technology": "Swift, UIKit, and AVKit on iOS. Java and Android’s VideoView handle playback on Android.",
-    "story": "I started AMediaPlayer in 2019 as an idea for a streaming radio app. I chose video so I could work with buffering, thumbnails, and a preview that keeps playing while someone browses the feed.",
+    "story": "AMediaPlayer began in 2019 as an idea for a streaming radio app. Moving to video introduced a useful design problem for us. How to keep a preview playing while someone browses thumbnails and the next video buffers?",
     "links": [
       {
         "id": "android-screenshot",
@@ -323,7 +334,7 @@
     ],
     "intro": "Three flashcards on arithmetic, geography, and trivia. Tap to reveal each answer and work through the deck offline.",
     "technology": "Swift and UIKit on iOS. The Android edition uses Java and Gradle to package the same question deck.",
-    "story": "I wrote Quiz in Swift in 2019 as a programming assignment. The native Android edition reads the original questions and answers when it builds, so both editions use the same deck.",
+    "story": "Quiz began as a Swift programming assignment in 2019. When we added the native Android edition, we reused the original questions and answers at build time so both editions use the same deck.",
     "links": [
       {
         "id": "android",
@@ -356,7 +367,7 @@
     "group": "Applications",
     "intro": "Search 5,435 U.S. hospitals by name, location, or services. Each listing includes contact details and the hospital’s overall Medicare rating when available.",
     "technology": "MEVN stack (MongoDB, Express, Vue.js, and Node.js). MongoDB Atlas hosts the database, and Render runs the app.",
-    "story": "CareFinder began as a Vue hospital directory. When its original backend went offline, I rebuilt the API with Express and connected it to MongoDB Atlas. The directory now uses hospital listings published by the Centers for Medicare & Medicaid Services.",
+    "story": "CareFinder began as a Vue hospital directory. When the original backend went offline, we rebuilt the API with Express and connected it to MongoDB Atlas. The directory uses hospital listings published by the Centers for Medicare & Medicaid Services.",
     "links": [
       {
         "id": "directory",
@@ -391,7 +402,7 @@
     "slug": "open-arms",
     "title": "Open Arms",
     "group": "Applications",
-    "intro": "I built Open Arms in Vue to help staff track daily resident checklists. The dashboard groups residents by location and turns a resident’s row green when every checklist is signed.",
+    "intro": "We built Open Arms in Vue so staff can see which daily resident checklists need attention. The dashboard groups residents by location and turns a resident’s row green when every checklist is signed.",
     "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
     "story": "Staff use Home and Fire, Home Repairs Needed, and Body Check for their daily rounds. Every resident receives each checklist, and each review is signed separately. Staff can flag an issue for follow-up even after all of a resident’s checks are complete.",
     "links": [
@@ -429,9 +440,9 @@
     "slug": "on-the-radar",
     "title": "On The Radar",
     "group": "Applications",
-    "intro": "I built the Vue site for a course planner that shows how a student’s course choices fit their general education requirements.",
+    "intro": "We built a course planner that shows students how their course choices fit general education requirements. My contribution was the Vue frontend.",
     "technology": "The original planner used the MEVN stack (MongoDB, Express, Vue.js, and Node.js). The current Vue demo draws its radar charts with Chart.js.",
-    "story": "I built the entire Vue site for On the Radar. Our team used MongoDB, Express, Vue, and Node.js to develop the course planner for students, advisors, and department administrators. A later team continued the project in Angular. The screenshot below shows my Vue implementation.",
+    "story": "We used MongoDB, Express, Vue, and Node.js to develop On the Radar for students, advisors, and department administrators. My responsibility was the entire Vue site shown below. A later team continued the project in Angular.",
     "links": [
       {
         "label": "Open the course planner",
@@ -461,7 +472,7 @@
     "group": "Websites",
     "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
     "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
-    "story": "Nick needed a domain, hosting, and a website to tell people about the mission. I volunteered in 2018, and former classmates helped build the site. It launched in June 2019. I have continued to donate the hosting, domain, and time to maintain it.",
+    "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
     "links": [
       {
         "label": "Visit Mission Got Your Six",
@@ -486,7 +497,7 @@
     ],
     "detail": {
       "title": "Keeping A Community Project Online",
-      "body": "I met Nick while I was a student intern. His fundraising and events brought veterans and first responders together, and the site gave people a way to find that work. Former classmates built the first version, and more people joined in 2021. Maintaining the domain and hosting has let the project outlast any one student team.",
+      "body": "Nick and Tony met during Tony’s student internship. Nick’s events brought veterans and first responders together, and we wanted people to be able to find that work. Former classmates built the first version. More people joined in 2021, and continued hosting has kept the site available across teams.",
       "related": "ccsc-midwest"
     },
     "searchTitle": "Mission Got Your Six: Veterans’ Nonprofit Website",
@@ -496,9 +507,9 @@
     "slug": "uw-parkside-app-factory",
     "title": "UW–Parkside App Factory",
     "group": "Websites",
-    "intro": "I built the App Factory website as a UW–Parkside student and organized the team photo shoot with A. Nepper Photography.",
+    "intro": "At the UW–Parkside App Factory, we used the website to introduce our student teams and their work. My contributions included building the site and organizing the team photo shoot with A. Nepper Photography.",
     "technology": "WordPress with the Colibri theme.",
-    "story": "I designed the site so community organizations could explore apps our student teams had built and submit an idea of their own. The original homepage dates to December 2017, while I was studying for my bachelor’s degree in computer science. I continued developing and maintaining the site as a graduate student.",
+    "story": "We wanted community organizations to explore the apps our student teams had built and propose projects of their own. The original homepage dates to December 2017. My work on the site continued from undergraduate study through graduate school.",
     "links": [
       {
         "id": "website",
@@ -524,7 +535,7 @@
     "galleryTitle": "Team photography",
     "detail": {
       "title": "Bringing the team together",
-      "body": "I arranged the session with the campus photographer and coordinated the students’ schedules so the team could be photographed together in the lab. A. Nepper Photography took the photographs.",
+      "body": "We coordinated schedules so the students could gather in the lab for one session. Tony arranged the shoot with the campus photographer. A. Nepper Photography took the photographs.",
       "related": "on-the-radar"
     },
     "searchTitle": "UW–Parkside App Factory Website",
@@ -536,7 +547,7 @@
     "group": "Websites",
     "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
     "technology": "WordPress powered the conference sites. The 2019 edition used the Hestia theme and Bootstrap, and the 2020 edition used Fluida.",
-    "story": "In spring 2018 I took on the first site for the Consortium for Computing Sciences in Colleges Midwest conference. Our work continued across three events. Each edition brought together the program, calls for papers, registration, and directions for a different host campus.",
+    "story": "Our work on the Consortium for Computing Sciences in Colleges Midwest conference websites began in spring 2018 and continued across three events. For each host campus, we brought together the program, calls for papers, registration, and directions.",
     "links": [
       {
         "label": "View the archived 2018 conference highlights",
@@ -594,7 +605,7 @@
     "group": "Websites",
     "intro": "An early MIS team project building a storefront for a local entrepreneur.",
     "technology": "Weebly for the storefront and product catalog, with jQuery on the published pages.",
-    "story": "My team worked with a local entrepreneur to present her shea butter products online. We used Weebly to organize the catalog around the way she introduced and sold her products.",
+    "story": "We worked with a local entrepreneur to present her shea butter products online. We organized the Weebly catalog around the way she introduced and sold her products.",
     "links": [
       {
         "label": "Visit the Nature’s Best storefront",
@@ -624,7 +635,7 @@
     "group": "Websites",
     "intro": "A portfolio and music storefront for a harpist, writer, humorist, and performer.",
     "technology": "The current site uses WordPress, WooCommerce, and Easy Digital Downloads for its music storefront.",
-    "story": "The project brought several parts of Anne’s work into one site. Visitors could explore her music, buy recordings, and inquire about performances. The screenshots show the design I worked on, and the link leads to her current website.",
+    "story": "We brought several parts of Anne’s work into one site so visitors could explore her music, buy recordings, and inquire about performances. The screenshots show the design we worked on. The link leads to her current website.",
     "links": [
       {
         "label": "Visit Anne’s current website",
@@ -659,9 +670,9 @@
     "slug": "professional-dj-store",
     "title": "Professional DJ Store",
     "group": "Websites",
-    "intro": "One of the first online stores I designed for a Milwaukee sound and lighting business.",
+    "intro": "An early online store for a Milwaukee sound and lighting business, designed to bring its Bay View showroom online.",
     "technology": "Zen Cart powered the PHP storefront, with CSS for the catalog layout.",
-    "story": "Custom Designed Lighting, Sound & Video supplied the clubs and venues where this gear went to work. This storefront predates my formal UX training. The script logo, drop shadows, and dense product listings are part of why I kept it. They make a good starting point for a conversation about how web design has changed.",
+    "story": "At Custom Designed Lighting, Sound & Video, we supplied the clubs and venues where this gear went to work. The storefront predates my formal UX training. Its script logo, drop shadows, and dense product listings show how much storefront design has changed.",
     "links": [
       {
         "label": "Visit the archived DJ store",
@@ -686,7 +697,7 @@
     ],
     "detail": {
       "title": "From A Bay View Counter To An Online Catalog",
-      "body": "Custom Designed Lighting, Sound & Video was a Milwaukee business that designed and installed equipment for clubs and sports bars. The online shop grew out of its Bay View storefront. I knew what the gear did in a room; the design challenge was explaining the same equipment to someone who could only see a photograph and a price.",
+      "body": "At our Bay View shop, we could demonstrate a lighting rig or a sound system in person. The online store had to explain the same equipment to someone who could see only a photograph and a price.",
       "related": "gear-blabs"
     },
     "searchTitle": "Professional DJ Store: Milwaukee E-Commerce Archive",
@@ -698,7 +709,7 @@
     "group": "Websites",
     "intro": "A hand-coded restaurant website with original artwork and icons for a web design course.",
     "technology": "Hand-coded HTML and CSS, with jQuery and jqFancyTransitions for the slideshow.",
-    "story": "Our web design assignment asked us to redesign an independent restaurant’s website. I chose a friend’s restaurant in Bay View. I made the artwork and icons by hand and wrote the HTML and CSS for the site.",
+    "story": "Our web design assignment was to redesign an independent restaurant’s website. This individual project featured a friend’s restaurant in Bay View, with hand-drawn artwork and icons and hand-coded HTML and CSS.",
     "links": [
       {
         "label": "Explore the class project",
@@ -716,7 +727,7 @@
     ],
     "detail": {
       "title": "Designing For Someone Choosing A Restaurant",
-      "body": "The waterfront setting gave me a starting point, but a visitor also needed to find the menu. The archived homepage shows how I used the waterside photograph, food images, and hand-drawn navigation to put those two tasks together. Writing the HTML and CSS myself let me place each piece of artwork where it belonged.",
+      "body": "The homepage had two jobs. The waterfront photograph gave visitors a sense of the place, and the food images and hand-drawn navigation helped them find the menu. Hand-coding the HTML and CSS made it possible to position the artwork around those tasks.",
       "related": "save-the-tigers"
     },
     "searchTitle": "Barnacle Bud’s: Restaurant Website Redesign",
@@ -726,9 +737,9 @@
     "slug": "gear-blabs",
     "title": "Gear Blabs",
     "group": "Websites",
-    "intro": "My first WordPress blog, built around the sound and lighting equipment I knew from live shows.",
+    "intro": "A first WordPress blog about the sound and lighting equipment used at live shows.",
     "technology": "WordPress with the Padhang blog theme.",
-    "story": "For a web design course, I had to design a blog to a set of specifications. I used sound systems, stage lighting, and shows as the subject. That gave me a familiar collection of material to organize while learning a new publishing tool.",
+    "story": "Our web design assignment called for a blog that met a set of publishing specifications. Gear Blabs drew on my live-production experience, with sound systems, stage lighting, and performances as its subjects.",
     "links": [
       {
         "label": "Visit the blog archive",
@@ -745,8 +756,8 @@
       }
     ],
     "detail": {
-      "title": "Giving A Blog A Subject I Knew",
-      "body": "I could draw on the lighting rigs, audio equipment, and performances I already knew from live production. The brief was a mock blog for class, so the point was to learn how a publishing system handles successive articles and images. A photograph of a show could lead into a post about the equipment that made it possible.",
+      "title": "Writing About Live Production",
+      "body": "The brief called for a mock blog that could handle successive articles and images. A photograph from a show could introduce a post about the lighting rig or audio equipment that made it possible.",
       "related": "professional-dj-store"
     },
     "searchTitle": "Gear Blabs: WordPress Audio & Lighting Blog",
@@ -758,7 +769,7 @@
     "group": "Websites",
     "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
     "technology": "Hand-coded HTML and CSS, with original graphics made in Adobe Illustrator and Photoshop.",
-    "story": "For this web design project, I researched the Bengal tiger and turned the findings into a short educational website. I made the graphics in Illustrator and Photoshop, then implemented the design by hand.",
+    "story": "Our web design brief called for a short educational site about an endangered species. This individual project combined research on the Bengal tiger with original illustrations and hand-coded pages.",
     "links": [
       {
         "label": "Explore the class project",
@@ -776,7 +787,7 @@
     ],
     "detail": {
       "title": "Turning Research Into A Small Public Site",
-      "body": "The brief called for four or five pages about an endangered species. After researching Bengal tigers, I used Illustrator and Photoshop to make a consistent set of visual elements and built the pages in HTML and CSS. The illustrated navigation helped carry a reader from the opening photograph into the subject.",
+      "body": "The assignment called for four or five pages. Original artwork in Illustrator and Photoshop gave the pages a consistent look. The hand-coded HTML and CSS carried the illustrated navigation from the opening photograph through the rest of the site.",
       "related": "barnacle-buds"
     },
     "searchTitle": "Save The Tigers! Bengal Tiger Web Design Project",

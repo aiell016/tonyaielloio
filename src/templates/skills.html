@@ -1,40 +1,41 @@
 <div class="wrap inner-page">
   <header class="page-intro">
     <h1>Technical Skills &amp; Tools</h1>
-    <p>I build software, study how students use AI, and work with the Linux and database systems behind web applications.</p>
+    <p>We build web applications, run the Linux and database systems behind them, and study how students use AI when they get stuck on a programming problem.</p>
   </header>
   <div class="skills-grid">
     <section aria-labelledby="ai-learning-assistants">
       <h2 id="ai-learning-assistants">AI Research &amp; CS Education</h2>
-      <p>I led the <a href="/projects/aiela/">AIELA research team</a> from a Raspberry Pi chatbot to a web app that students tested during programming discussions.</p>
-      <p>Our student project <strong>AURRA</strong> used knowledge graphs to analyze privacy policies. I also use LM Studio Bionic to run language models locally.</p>
+      <p>We built the <a href="/projects/aiela/">Artificial Intelligence Enhanced Learning Assistant (AIELA)</a> first as a Raspberry Pi chatbot, then as a web app students could try during programming discussions.</p>
+      <p>Our student project <strong>AURRA</strong> used knowledge graphs to analyze privacy policies. We also run language models locally with LM Studio Bionic.</p>
     </section>
     <section class="publications">
       <h2>Publications</h2>
       <ol>
         <% for (const paper of page.papers) { %>
         <li><span class="publication-venue"><%= paper.year %> · <%= paper.venue %></span>
-          <cite><a href="<%= paper.url %>"><%= paper.title %></a></cite></li>
+          <cite><a href="<%= paper.url %>"><%= paper.title %></a></cite>
+          <% if (paper.title.includes('AIELA')) { %><small>Artificial Intelligence Enhanced Learning Assistant (AIELA) research</small><% } %></li>
         <% } %>
       </ol>
     </section>
     <section>
       <h2>Software Development</h2>
-      <p>I built the Vue site for <a href="/projects/on-the-radar/">On the Radar</a>. Our team used MongoDB, Express, Vue, and Node.js. My work also includes Java, Python, C, C++, C#, JavaScript, and PHP.</p>
-      <p>I use Git for version control and Jira for user stories, estimates, and team planning.</p>
+      <p>We built <a href="/projects/on-the-radar/">On the Radar</a> with MongoDB, Express, Vue, and Node.js. My contribution was the entire Vue frontend. My programming experience also includes Java, Python, C, C++, C#, JavaScript, and PHP.</p>
+      <p>We use Git for version control and Jira for user stories, estimates, and team planning.</p>
     </section>
     <section id="tools">
       <h2>Systems, Security &amp; Databases</h2>
-      <p>My MS CIS concentration was cybersecurity and secure software development. My systems experience includes Linux, Windows, AWS, and Apache.</p>
-      <p>I work with relational databases including PostgreSQL and MariaDB, and with MongoDB for document storage.</p>
+      <p>My MS CIS concentration was cybersecurity and secure software development. My systems experience includes Linux, Windows, AWS, and the Apache and Nginx web servers.</p>
+      <p>We use PostgreSQL and MariaDB for relational data and MongoDB for document storage.</p>
     </section>
     <section>
       <h2>Web Publishing &amp; Commerce</h2>
-      <p>I built the <a href="/projects/dj-tonya/">DJ Tonya music archive</a> to bring video mixes, mixtapes, and playlists together. I use WordPress and WooCommerce for web publishing and online stores.</p>
+      <p>We built the <a href="/projects/dj-tonya/">DJ Tonya music archive</a> to bring video mixes, mixtapes, and playlists together. We use WordPress and WooCommerce for web publishing and online stores.</p>
     </section>
     <section>
       <h2>Design &amp; Fabrication</h2>
-      <p>I made the illustrations for <a href="/projects/save-the-tigers/">Save the Tigers!</a> in Illustrator and Photoshop. My 3D work includes modeling in Blender and preparing prints in OrcaSlicer. <a href="https://stillmatter.shop/">See the prints at Still Matter</a>.</p>
+      <p>The original illustrations for <a href="/projects/save-the-tigers/">Save the Tigers!</a> came from my work in Illustrator and Photoshop. For Still Matter, we model in Blender and prepare prints in OrcaSlicer. <a href="https://stillmatter.shop/">See the prints at Still Matter</a>.</p>
     </section>
   </div>
 </div>

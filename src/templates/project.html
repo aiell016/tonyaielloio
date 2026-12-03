@@ -29,7 +29,7 @@
         <a href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= site.label %> (opens in a new tab)">
           <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="<%= index === 0 ? 'eager' : 'lazy' %>" decoding="async">
         </a>
-        <figcaption><%= image.caption %> · <a href="/media/<%= image.file %>" aria-label="View full-size image of <%= image.caption %>">Full-size image</a></figcaption>
+        <figcaption><%= image.caption %><% if (image.credit) { %> <%= image.credit %><% } %> · <a href="/media/<%= image.file %>" aria-label="View full-size image of <%= image.caption %>">Full-size image</a></figcaption>
       </figure>
       <% }) %>
     </div>

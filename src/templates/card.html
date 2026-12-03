@@ -4,6 +4,7 @@
   <a class="card-visual art-<%= project.slug %>" href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= project.title %>. <%= site.label %> (opens in a new tab)">
     <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="lazy" decoding="async">
   </a>
+  <% if (image.credit) { %><small class="image-credit"><%= image.credit %></small><% } %>
   <% } %>
   <div class="card-copy">
     <p class="eyebrow"><%= project.group %></p>
