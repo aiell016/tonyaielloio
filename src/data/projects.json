@@ -365,14 +365,14 @@
     "slug": "carefinder",
     "title": "CareFinder",
     "group": "Applications",
-    "intro": "Search 5,435 U.S. hospitals by name, location, or services. Each listing includes contact details and the hospital’s overall Medicare rating when available.",
+    "intro": "Find nearby hospitals across the United States using your location or a ZIP code. Explore 6,213 listings with reported services, bed counts, and Medicare ratings where available.",
     "technology": "MEVN stack (MongoDB, Express, Vue.js, and Node.js). MongoDB Atlas hosts the database, and Render runs the app.",
-    "story": "CareFinder began as a Vue hospital directory. When the original backend went offline, we rebuilt the API with Express and connected it to MongoDB Atlas. The directory uses hospital listings published by the Centers for Medicare & Medicaid Services.",
+    "story": "CareFinder began as a Vue hospital directory. When the original backend went offline, we rebuilt the API with Express and connected it to MongoDB Atlas. We matched CMS and HRSA listings by provider ID and used Census ZIP-area reference points to support nationwide nearby search.",
     "links": [
       {
         "id": "directory",
         "label": "Open CareFinder",
-        "url": "https://carefinder-vwsy.onrender.com/#/find"
+        "url": "https://carefinder-vwsy.onrender.com/#/nearby"
       },
       {
         "label": "View the source on GitHub",
@@ -383,7 +383,7 @@
       {
         "file": "carefinder-home.webp",
         "caption": "CareFinder’s hospital directory",
-        "alt": "The CareFinder home page offers a hospital search and shortcuts to listings in Wisconsin and Illinois.",
+        "alt": "CareFinder displays nearby hospitals in order of distance from ZIP code 53140 in Kenosha, Wisconsin.",
         "width": 1363,
         "height": 936,
         "site": "directory"
@@ -392,11 +392,11 @@
     "galleryTitle": "Inside CareFinder",
     "detail": {
       "title": "Finding A Hospital",
-      "body": "Enter Kenosha in the City field to try the directory without an account. Open either Wisconsin listing to see its address, call the hospital, or check whether it reports offering emergency services.",
+      "body": "Choose Use my location, or enter a ZIP code such as 53140 for Kenosha. Change the radius to search across state lines, then open a listing for contact information and reported services. Guests can search without an account.",
       "related": "open-arms"
     },
     "searchTitle": "CareFinder Hospital Directory",
-    "searchDescription": "Explore Tony Aiello’s CareFinder hospital directory, built with Vue, Express, and MongoDB Atlas using public Medicare data for 5,435 U.S. hospitals."
+    "searchDescription": "Explore Tony Aiello’s nationwide CareFinder directory. Search 6,213 hospital listings by ZIP code or current location using Vue, Express, and MongoDB Atlas."
   },
   {
     "slug": "open-arms",
