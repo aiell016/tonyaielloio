@@ -36,7 +36,7 @@ jobs:
       - name: Package the tested site, including the Apache configuration
         if: github.ref == 'refs/heads/master'
         run: tar -czf "$RUNNER_TEMP/portfolio.tar.gz" -C dist .
-      - name: Save the production build
+      - name: Save the tested portfolio build
         if: github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -45,20 +45,30 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+
   deploy:
-    name: Publish to IONOS
+    name: Publish to InterServer preview
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment:
-      name: SFTPIonosTonyAielloio
-      url: https://tony.aiello.io
+      name: InterServerPreviewTonyAielloio
+      url: https://tony.stillmatter3d.com
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
+      - name: Check deployment credentials
+        id: credentials
+        env:
+          FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
+          FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
+        run: |
+          if [[ -n "$FTPS_USER" && -n "$FTPS_PASSWORD" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Set INTERSERVER_FTPS_USER and INTERSERVER_FTPS_PASSWORD to enable publishing."
+          fi
       - name: Confirm this revision is still on master
+        if: steps.credentials.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -68,19 +78,81 @@ jobs:
             exit 1
           fi
       - name: Download the tested build
+        if: steps.credentials.outputs.ready == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: portfolio-site
           path: ${{ runner.temp }}/portfolio-build
-      - name: Prepare the upload
+      - name: Prepare Apache configuration for the preview host
+        if: steps.credentials.outputs.ready == 'true'
         run: |
           mkdir dist
           tar -xzf "$RUNNER_TEMP/portfolio-build/portfolio.tar.gz" -C dist
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends lftp
-      - name: Upload and verify tony.aiello.io
+          python3 - <<'PY'
+          from pathlib import Path
+
+          apache = Path("dist/.htaccess")
+          rules = apache.read_text()
+          original = r"RewriteRule ^ https://tony.aiello.io%{REQUEST_URI} [R=301,L]"
+          replacement = (
+              r"RewriteCond %{HTTP_HOST} ^tony\.aiello\.io$ [NC]" + "\n" + original
+          )
+          if rules.count(original) != 1:
+              raise SystemExit("Unexpected portfolio HTTPS redirect configuration.")
+          preview_headers = (
+              "\n<IfModule mod_headers.c>\n"
+              r'  SetEnvIfNoCase Host "^tony\.stillmatter3d\.com$" portfolio_preview' + "\n"
+              '  Header always set X-Robots-Tag "noindex" env=portfolio_preview\n'
+              "</IfModule>\n"
+          )
+          apache.write_text(rules.replace(original, replacement) + preview_headers)
+          PY
+      - name: Upload and verify portfolio files over FTPS
+        if: steps.credentials.outputs.ready == 'true'
         env:
-          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
-          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
-          IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
-        run: bash scripts/deploy-ionos.sh
+          FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
+          FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import ssl
+          from ftplib import FTP_TLS, error_perm
+          from pathlib import Path
+
+          dist = Path("dist")
+          files = [path for path in dist.rglob("*") if path.is_file()]
+          for required in ("index.html", "sitemap.xml", "robots.txt", ".htaccess"):
+              if not (dist / required).is_file():
+                  raise SystemExit(f"Missing required portfolio file: {required}")
+          with FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
+              ftp.connect("stillmatter3d.com", 21)
+              ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
+              ftp.prot_p()
+              ftp.cwd("/tony.stillmatter3d.com/public_html/")
+              remote_root = ftp.pwd()
+              folders = sorted({path.parent.relative_to(dist).as_posix() for path in files} - {"."})
+              for folder in folders:
+                  built = []
+                  for part in folder.split("/"):
+                      built.append(part)
+                      remote_folder = "/".join(built)
+                      try:
+                          ftp.mkd(remote_folder)
+                      except error_perm:
+                          ftp.cwd(remote_folder)
+                          ftp.cwd(remote_root)
+              for path in sorted(files, key=lambda p: (p.name == ".htaccess", p.suffix == ".html", p)):
+                  name = path.relative_to(dist).as_posix()
+                  temporary = name + ".portfolio-upload"
+                  with path.open("rb") as source:
+                      ftp.storbinary(f"STOR {temporary}", source)
+                  actual = hashlib.sha256()
+                  ftp.retrbinary(f"RETR {temporary}", actual.update)
+                  with path.open("rb") as source:
+                      expected = hashlib.file_digest(source, "sha256")
+                  if actual.digest() != expected.digest():
+                      raise RuntimeError(f"Transfer verification failed for {name}.")
+                  ftp.rename(temporary, name)
+              print(f"Uploaded and verified {len(files)} portfolio files on InterServer.")
+          PY
