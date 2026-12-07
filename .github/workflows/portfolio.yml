@@ -31,6 +31,48 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Use InterServer project links in the preview build
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const source = 'src/data/projects.json'
+          const projects = JSON.parse(fs.readFileSync(source, 'utf8'))
+          const destinations = new Map(Object.entries({
+            "https://stillmatter.shop/": "https://stillmatter3d.com/",
+            "https://mysticmatter.aiello.io/": "https://mysticmatter.stillmatter3d.com/",
+            "https://mysticmatter.aiello.io/reading/celtic/": "https://mysticmatter.stillmatter3d.com/reading/celtic/",
+            "https://volga.aiello.io/": "https://projectvolga.stillmatter3d.com/",
+            "https://deployotr.aiello.io/": "https://otr.stillmatter3d.com/",
+            "https://ccscmw2019.aiello.io/conference-home#:~:text=CCSC%3AMW%202018%20Conference": "https://ccscmw2018.stillmatter3d.com/",
+            "https://ccscmw2019.aiello.io/": "https://ccscmw2019.stillmatter3d.com/",
+            "https://web.archive.org/web/20160511133112/http://www.professionaldjstore.com/cart/zc/": "https://professionaldjstore.stillmatter3d.com/",
+            "https://barnaclebuds.aiello.io/": "https://barnaclebuds.stillmatter3d.com/",
+            "https://gearblabs.aiello.io/": "https://gearblabs.stillmatter3d.com/",
+            "https://savethetigers.aiello.io/": "https://savethetigers.stillmatter3d.com/",
+            "https://tony.aiello.io/media/amediaplayer-android.webp": "https://tony.stillmatter3d.com/media/amediaplayer-android.webp",
+            "https://tony.aiello.io/media/amediaplayer-iphone.webp": "https://tony.stillmatter3d.com/media/amediaplayer-iphone.webp",
+            "https://tony.aiello.io/media/quiz-android.webp": "https://tony.stillmatter3d.com/media/quiz-android.webp"
+          }))
+          for (const project of projects) {
+            for (const link of project.links) {
+              if (!destinations.has(link.url)) continue
+              const original = link.url
+              link.url = destinations.get(original)
+              destinations.delete(original)
+              if (project.slug === 'ccsc-midwest' && link.id === '2018') {
+                link.label = 'Visit the 2018 conference archive'
+              }
+              if (project.slug === 'professional-dj-store') {
+                link.label = 'Visit the restored DJ store'
+              }
+            }
+          }
+          if (destinations.size) {
+            throw new Error('Review changed portfolio source links: ' + [...destinations.keys()].join(', '))
+          }
+          fs.writeFileSync(source, JSON.stringify(projects, null, 2) + '\n')
+          NODE
       - run: npm run lint
       - run: npm test
       - name: Package the tested site, including the Apache configuration
