@@ -146,3 +146,6 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 .biography h3 { margin-top: 1.65rem; }
 .biography section p { margin-top: .85rem; }
 .biography .sources { font-size: .9375rem; }
+
+.migration-banner { margin: 0; padding: .55rem .9rem; background: #ffe3a3; color: #392500; font-weight: 700; }
+.project-page > .migration-banner { margin-block: 0 1rem; border-radius: .4rem; }
