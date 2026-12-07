@@ -1,5 +1,8 @@
 <% const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'home' ? 'h3' : 'h2' %>
 <article class="work-card<%= image ? '' : ' text-card' %>">
+  <% if (project.links.some(link => /^https?:\/\/(?:[^/]+\.)?aiello\.io(?:[/:?#]|$)/i.test(link.url))) { %>
+  <p class="migration-banner">Migration needed</p>
+  <% } %>
   <% if (image) { %>
   <a class="card-visual art-<%= project.slug %>" href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= project.title %>. <%= site.label %> (opens in a new tab)">
     <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="lazy" decoding="async">
