@@ -71,6 +71,8 @@ jobs:
               }
             }
             if (project.slug === 'on-the-radar') {
+              project.links[0].id = 'vue-planner'
+              for (const image of project.images) image.site = 'vue-planner'
               project.links.push({
                 label: 'Open the original PHP proof of concept',
                 url: 'https://otrpoc.stillmatter3d.com/'
