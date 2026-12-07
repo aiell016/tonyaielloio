@@ -42,6 +42,9 @@ jobs:
             "https://stillmatter.shop/": "https://stillmatter3d.com/",
             "https://mysticmatter.aiello.io/": "https://mysticmatter.stillmatter3d.com/",
             "https://mysticmatter.aiello.io/reading/celtic/": "https://mysticmatter.stillmatter3d.com/reading/celtic/",
+            "https://clock.aiello.io/": "https://ffxiclock.stillmatter3d.com/",
+            "https://oadev.aiello.io/dashboard": "https://openarms.stillmatter3d.com/dashboard",
+            "https://oadev.aiello.io/login": "https://openarms.stillmatter3d.com/login",
             "https://volga.aiello.io/": "https://projectvolga.stillmatter3d.com/",
             "https://deployotr.aiello.io/": "https://otr.stillmatter3d.com/",
             "https://ccscmw2019.aiello.io/conference-home#:~:text=CCSC%3AMW%202018%20Conference": "https://ccscmw2018.stillmatter3d.com/",
@@ -66,6 +69,15 @@ jobs:
               if (project.slug === 'professional-dj-store') {
                 link.label = 'Visit the restored DJ store'
               }
+            }
+            if (project.slug === 'on-the-radar') {
+              project.links.push({
+                label: 'Open the original PHP proof of concept',
+                url: 'https://otrpoc.stillmatter3d.com/'
+              })
+            }
+            if (project.slug === 'ffxi-clock') {
+              project.story += ' The InterServer copy is deployed through GitHub Actions, which checks the timer, publishes the site over FTPS, and verifies the published files over HTTPS.'
             }
           }
           if (destinations.size) {
