@@ -17,13 +17,33 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background-color: var(--bg);
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 65% 24%, #172e3e, transparent 66%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  inset: -300% -100% 0;
+  transform: perspective(42vh) rotateX(55deg);
   background-image:
-    linear-gradient(120deg, rgb(11 20 34 / 30%), rgb(11 20 34 / 72%)),
-    radial-gradient(circle at 1px 1px, #396071 1px, transparent 1.5px),
-    linear-gradient(to right, #1b3240 1px, transparent 1px),
-    linear-gradient(to bottom, #1b3240 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px, 48px 48px; color: var(--ink); line-height: 1.6; }
+    linear-gradient(to right, #68c7db33 1px, transparent 1px),
+    linear-gradient(to bottom, #68c7db33 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, transparent, #0008 36%, #000 95%);
+  transform-origin: center bottom;
+}
 a { color: var(--accent); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .14em; }
 :focus-visible { outline: 3px solid #f9cd7c; outline-offset: 4px; }
