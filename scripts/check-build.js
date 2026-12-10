@@ -77,7 +77,7 @@ for (const page of [...pages, notFound]) {
   assert(footerNodes.some(node => node.tagName === 'a' && attr(node, 'href') === profile.contactUrl), 'Missing footer contact link on ' + page.path)
   assert(!hrefs.some(href => /^mailto:/i.test(href)), 'Email link on ' + page.path)
   const contactLinks = links.filter(link => attr(link, 'href') === profile.contactUrl)
-  const expectedContactLinks = page.template === 'home' || page.template === 'about' ? 3 : 2
+  const expectedContactLinks = ['home', 'about', 'contact'].includes(page.template) ? 3 : 2
   assert.equal(contactLinks.length, expectedContactLinks, 'Missing contact link on ' + page.path)
   for (const link of contactLinks) {
     assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
