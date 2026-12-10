@@ -8,9 +8,11 @@ RewriteBase /
 # Preserve bookmarks to selected work now that it is on the homepage.
 RewriteRule ^projects/selected-work(?:/index\.html|/)?$ https://tony.aiello.io/#featured [R=301,L,NC,NE]
 
-# Send bookmarked portfolio contact URLs directly to the Aiello.io contact form.
-RewriteRule ^contact(?:/index\.html|\.html|/)?$ https://aiello.io/contact/#wpcf7-f358-p10-o1 [R=301,L,NC,NE,QSD]
+# Preserve old contact bookmarks on the portfolio host.
+RewriteRule ^contact\.html$ /contact/ [R=301,L,NC]
 
+# Allow the hosting provider to verify domain control over plain HTTP.
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://tony.aiello.io%{REQUEST_URI} [R=301,L]
 
@@ -24,7 +26,8 @@ RewriteRule ^projects/(?:rainbow-of-dreams|chi-steppin)(?:/index\.html|/)?$ - [G
 RewriteRule ^media/(?:rainbow-gifts|chi-steppin)\.webp$ - [G,L,NC]
 RewriteRule ^media/racine-lakefront\.webp$ /media/lakefront-sunrise.webp [R=301,L,NC]
 RewriteRule ^(?:teaching|research)(?:/.*)?$ - [G,L,NC]
-RewriteRule ^projects/(?:app-factory|student-software-portfolio)(?:/index\.html|/)?$ - [G,L,NC]
+RewriteRule ^projects/app-factory(?:/index\.html|/)?$ /projects/uw-parkside-app-factory/ [R=301,L,NC]
+RewriteRule ^projects/student-software-portfolio(?:/index\.html|/)?$ - [G,L,NC]
 
 # Preserve bookmarks to the original project filters.
 RewriteRule ^projects/category/(?:community|web-design)(?:/index\.html|/)?$ /projects/category/websites/ [R=301,L,NC]

@@ -18,6 +18,8 @@ const categories = [
     description: 'Practice with Quiz flashcards, find hospitals with CareFinder, watch videos with AMediaPlayer, track resident checklists with Open Arms, or plan courses with On the Radar.' }
 ]
 const pages = [
+  { path: '/contact/', template: 'contact', title: 'Contact Anthony Aiello | Consulting & University Inquiries',
+    description: 'Contact Anthony Aiello about software consulting and collaboration, or find his office and contact details at UW–Parkside.' },
   { path: '/', template: 'home', title: 'Anthony M. Aiello | Applied AI, Software Development & Cybersecurity',
     description: 'Explore Tony Aiello’s work in applied AI, full-stack development, cloud deployment, and cybersecurity, from classroom research to software for assisted living.' },
   { path: '/biography/', template: 'biography', title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',

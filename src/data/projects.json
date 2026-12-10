@@ -513,13 +513,13 @@
     "links": [
       {
         "id": "website",
-        "label": "Visit the App Factory website",
-        "url": "https://afw.aiello.io/"
+        "label": "Read about the App Factory at UW–Parkside",
+        "url": "https://www.uwp.edu/learn/beyondtheclassroom/aiworks/"
       },
       {
         "id": "team",
-        "label": "Meet the 2019 App Factory team",
-        "url": "https://afw.aiello.io/team/"
+        "label": "View the 2017 App Factory team photo",
+        "url": "/media/app-factory-team.webp"
       }
     ],
     "images": [

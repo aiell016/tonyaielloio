@@ -171,7 +171,7 @@ for (const project of projects) {
   assert(projectIndex.hrefs.includes(url), 'Unlinked case study ' + url)
   assert(project.links.length, 'Project has no destination ' + project.slug)
   for (const link of project.links) {
-    assert(link.label && new URL(link.url).protocol === 'https:' && detail.hrefs.includes(link.url))
+    assert(link.label && new URL(link.url, siteUrl).protocol === 'https:' && detail.hrefs.includes(link.url))
   }
   for (const image of project.images) {
     checkScreenshot(detail, project, image)
