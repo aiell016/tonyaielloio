@@ -104,14 +104,18 @@ jobs:
 
 
   deploy:
-    name: Publish to InterServer preview
+    name: Publish to ${{ matrix.hostname }}
+    strategy:
+      fail-fast: false
+      matrix:
+        hostname: [tony.aiello.io, tony.stillmatter3d.com]
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
       name: InterServerPreviewTonyAielloio
-      url: https://tony.stillmatter3d.com
+      url: https://${{ matrix.hostname }}
     steps:
       - name: Check deployment credentials
         id: credentials
@@ -167,6 +171,7 @@ jobs:
       - name: Upload and verify portfolio files over FTPS
         if: steps.credentials.outputs.ready == 'true'
         env:
+          PORTFOLIO_HOST: ${{ matrix.hostname }}
           FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
           FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
         run: |
@@ -186,8 +191,21 @@ jobs:
               ftp.connect("stillmatter3d.com", 21)
               ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
               ftp.prot_p()
-              ftp.cwd("/tony.stillmatter3d.com/public_html/")
+              hostname = os.environ["PORTFOLIO_HOST"]
+              if hostname not in ("tony.aiello.io", "tony.stillmatter3d.com"):
+                  raise ValueError("Unrecognized portfolio host.")
+              for target in (f"/{hostname}/public_html", f"/domains/{hostname}/public_html"):
+                  try:
+                      ftp.cwd(target)
+                  except error_perm:
+                      continue
+                  if ftp.pwd().rstrip("/") != target:
+                      raise RuntimeError(f"Unexpected document root for {hostname}.")
+                  break
+              else:
+                  raise RuntimeError(f"The saved InterServer login cannot open the {hostname} document root.")
               remote_root = ftp.pwd()
+              print(f"Verified FTPS access to {remote_root}.", flush=True)
               folders = sorted({path.parent.relative_to(dist).as_posix() for path in files} - {"."})
               for folder in folders:
                   built = []
