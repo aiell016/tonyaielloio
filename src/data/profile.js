@@ -4,5 +4,5 @@ module.exports = {
   facultyUrl: 'https://www.uwp.edu/faculty-and-staff/aielloa/',
   djProfileUrl: 'https://djtonya.net/about',
   contactLabel: "Let's Talk",
-  contactUrl: '/contact/'
+  contactUrl: 'https://aiello.io/contact/'
 }
