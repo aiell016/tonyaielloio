@@ -9,24 +9,20 @@ npm run serve
 
 Open `http://127.0.0.1:8080/` for a local preview. Run `npm run lint` for JavaScript syntax checks and `npm test` to build the site and check the actual HTML, project destinations, internal links, page metadata and sitemap.
 
-## GitHub Actions and IONOS
+## GitHub Actions and InterServer
 
-The **Portfolio CI and deployment** workflow runs `npm ci`, `npm run lint`, and `npm test` on Node 24. It checks pushes to `master`, and pull requests targeting `master`. A successful build on `master` publishes that same build to <https://tony.aiello.io> over SFTP.
+The **Portfolio CI and deployment** workflow runs npm ci, npm run lint, and npm test on Node 24. It checks pushes to master and pull requests targeting master. A successful master build publishes over explicit FTPS to both tony.aiello.io and tony.stillmatter3d.com.
 
-### One-time hosting setup
+### Hosting configuration
 
-1. In IONOS, check which webspace directory serves `tony.aiello.io`. Under **Hosting → SFTP & SSH → Manage**, create an SFTP user and assign that directory as its home. Copy the server name and username shown by IONOS. [IONOS account setup](https://www.ionos.com/help/hosting/setting-up-and-managing-ftp-access/creating-an-sftp/ssh-account/)
-2. In GitHub, open **Settings → Environments → SFTPIonosTonyAielloio**. Under **Environment secrets**, use **Add environment secret** for each value below. GitHub makes these credentials available to the job that publishes the site. [Portfolio environments](https://github.com/aiell016/tonyaielloio/settings/environments)
+The InterServer DirectAdmin document roots are the respective domain directories' public_html folders. In GitHub **Settings → Environments → InterServerPreviewTonyAielloio**, configure these environment secrets:
 
 | Secret | Value |
 | --- | --- |
-| `IONOS_SFTP_HOST` | The IONOS SFTP server name shown under connection details |
-| `IONOS_SFTP_USER` | The SFTP username assigned to the portfolio directory |
-| `IONOS_SFTP_PASSWORD` | The password for that SFTP user |
+| INTERSERVER_FTPS_USER | InterServer FTPS username with access to both document roots |
+| INTERSERVER_FTPS_PASSWORD | InterServer FTPS password |
 
-3. Merge the portfolio change into `master`, or open [the workflow](https://github.com/aiell016/tonyaielloio/actions/workflows/portfolio.yml), select **Run workflow**, and choose **master**. You can use the same button after saving or updating credentials.
-
-The upload verifies the IONOS host key and confirms the SFTP directory serves the portfolio by fetching a temporary file from the public domain. It uploads assets before HTML, keeps existing files outside the build, and checks the published home, skills, about, project archive and Project Volga pages, sitemap and robots.txt against the build. It also verifies that the old contact URL redirects to the Aiello.io contact form. To roll back a content change, revert its commit on `master` and let that build deploy.
+The workflow uses stillmatter3d.com on port 21 with TLS and certificate validation. It verifies the destination directory and checks each uploaded file's SHA-256 digest before renaming the temporary upload into place. The preview host is marked noindex. To publish, merge into master or manually run the [portfolio workflow](https://github.com/aiell016/tonyaielloio/actions/workflows/portfolio.yml) on master. Revert a commit to roll back a content change.
 
 ## Manual publishing on Apache
 
