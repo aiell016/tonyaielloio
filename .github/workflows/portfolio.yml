@@ -180,7 +180,8 @@ jobs:
           import os
           import ssl
           import re
-          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
           from ftplib import FTP_TLS, error_perm
           from pathlib import Path
 
@@ -235,11 +236,22 @@ jobs:
           css = (dist / "portfolio.css").read_bytes()
           asset = "/portfolio-" + hashlib.sha256(css).hexdigest()[:16] + ".css"
           release = os.environ["GITHUB_SHA"]
-          with urlopen(f"https://{hostname}/?release={release}", timeout=30) as response:
+          def release_request(url):
+              request = Request(url, headers={
+                  "User-Agent": "TonyAiello-ReleaseCheck/1.0 (+https://tony.aiello.io/)",
+                  "Accept": "*/*",
+              })
+              try:
+                  return urlopen(request, timeout=30)
+              except HTTPError as error:
+                  print(f"HTTP {error.code} verifying {url}; server={error.headers.get('Server','unknown')}; cf-ray={error.headers.get('CF-Ray','unavailable')}", flush=True)
+                  raise
+
+          with release_request(f"https://{hostname}/?release={release}") as response:
               html = response.read().decode("utf-8")
           if not re.search(r'href=["\']' + re.escape(asset) + r'["\']', html):
               raise SystemExit(f"{hostname} is serving HTML from another release.")
-          with urlopen(f"https://{hostname}{asset}", timeout=30) as response:
+          with release_request(f"https://{hostname}{asset}") as response:
               if response.read() != css:
                   raise SystemExit(f"{hostname} is serving a different grid stylesheet.")
           print(f"Verified the published stylesheet over HTTPS on {hostname}.")
