@@ -11,18 +11,18 @@ Open `http://127.0.0.1:8080/` for a local preview. Run `npm run lint` for JavaSc
 
 ## GitHub Actions and InterServer
 
-The **Portfolio CI and deployment** workflow runs npm ci, npm run lint, and npm test on Node 24. It checks pushes to master and pull requests targeting master. A successful master build publishes over explicit FTPS to both tony.aiello.io and tony.stillmatter3d.com.
+The **Portfolio CI and deployment** workflow runs npm ci, npm run lint, and npm test on Node 24. It checks pushes to master and pull requests targeting master. A successful master build publishes the portfolio to `https://tony.aiello.io` over explicit FTPS. The former `tony.stillmatter3d.com` address permanently redirects to the matching page on `tony.aiello.io` and carries the query string forward.
 
 ### Hosting configuration
 
-The InterServer DirectAdmin document roots are the respective domain directories' public_html folders. In GitHub **Settings → Environments → InterServerPreviewTonyAielloio**, configure these environment secrets:
+InterServer DirectAdmin serves the portfolio from the `public_html` folder for `tony.aiello.io`. The `public_html` folder for `tony.stillmatter3d.com` serves the redirect. In GitHub **Settings → Environments → InterServerPreviewTonyAielloio**, configure these environment secrets:
 
 | Secret | Value |
 | --- | --- |
 | INTERSERVER_FTPS_USER | InterServer FTPS username with access to both document roots |
 | INTERSERVER_FTPS_PASSWORD | InterServer FTPS password |
 
-The workflow uses stillmatter3d.com on port 21 with TLS and certificate validation. It verifies the destination directory and checks each uploaded file's SHA-256 digest before renaming the temporary upload into place. The preview host is marked noindex. To publish, merge into master or manually run the [portfolio workflow](https://github.com/aiell016/tonyaielloio/actions/workflows/portfolio.yml) on master. Revert a commit to roll back a content change.
+The workflow uses stillmatter3d.com on port 21 with TLS and certificate validation. It verifies the destination directory and checks each uploaded file's SHA-256 digest before renaming the temporary upload into place. To publish, merge into master or manually run the [portfolio workflow](https://github.com/aiell016/tonyaielloio/actions/workflows/portfolio.yml) on master. Revert a commit to roll back a content change.
 
 ## Manual publishing on Apache
 
