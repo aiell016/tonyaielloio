@@ -1,5 +1,6 @@
 const fs = require('node:fs')
 const path = require('node:path')
+const { createHash } = require('node:crypto')
 const ejs = require('ejs')
 const { pages, notFound, categories, navigation, siteUrl } = require('../src/data/pages')
 const projects = require('../src/data/projects.json')
@@ -82,6 +83,10 @@ function metadata(page, canonical, breadcrumbs) {
 
 fs.rmSync(dist, { recursive: true, force: true })
 fs.cpSync(path.join(root, 'public'), dist, { recursive: true })
+const css = fs.readFileSync(path.join(dist, 'portfolio.css'))
+const cssHash = createHash('sha256').update(css).digest('hex').slice(0, 16)
+const portfolioStylesheet = '/portfolio-' + cssHash + '.css'
+fs.writeFileSync(path.join(dist, portfolioStylesheet.slice(1)), css)
 const fontDir = path.join(dist, 'fonts')
 fs.mkdirSync(fontDir, { recursive: true })
 const fonts = {
@@ -95,7 +100,7 @@ for (const page of [...pages, notFound]) {
   const canonical = page === notFound ? null : siteUrl + page.path
   const breadcrumbs = projectBreadcrumbs(page)
   const html = render({ page, canonical, breadcrumbs, categories, navigation, siteUrl, projects, profile,
-    websiteFor, shareImage: page.image || defaultImage,
+    websiteFor, portfolioStylesheet, shareImage: page.image || defaultImage,
     structuredData: metadata(page, canonical, breadcrumbs) })
   const output = path.join(dist, page === notFound ? '404.html' : page.path.slice(1) + 'index.html')
   fs.mkdirSync(path.dirname(output), { recursive: true })

@@ -179,6 +179,8 @@ jobs:
           import hashlib
           import os
           import ssl
+          import re
+          from urllib.request import urlopen
           from ftplib import FTP_TLS, error_perm
           from pathlib import Path
 
@@ -230,4 +232,15 @@ jobs:
                       raise RuntimeError(f"Transfer verification failed for {name}.")
                   ftp.rename(temporary, name)
               print(f"Uploaded and verified {len(files)} portfolio files on InterServer.")
+          css = (dist / "portfolio.css").read_bytes()
+          asset = "/portfolio-" + hashlib.sha256(css).hexdigest()[:16] + ".css"
+          release = os.environ["GITHUB_SHA"]
+          with urlopen(f"https://{hostname}/?release={release}", timeout=30) as response:
+              html = response.read().decode("utf-8")
+          if not re.search(r'href=["\']' + re.escape(asset) + r'["\']', html):
+              raise SystemExit(f"{hostname} is serving HTML from another release.")
+          with urlopen(f"https://{hostname}{asset}", timeout=30) as response:
+              if response.read() != css:
+                  raise SystemExit(f"{hostname} is serving a different grid stylesheet.")
+          print(f"Verified the published stylesheet over HTTPS on {hostname}.")
           PY
