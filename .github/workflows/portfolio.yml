@@ -31,7 +31,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Use InterServer project links in the preview build
+      - name: Use the published project links in the production build
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         run: |
           node <<'NODE'
@@ -53,10 +53,7 @@ jobs:
             "https://web.archive.org/web/20160511133112/http://www.professionaldjstore.com/cart/zc/": "https://professionaldjstore.stillmatter3d.com/",
             "https://barnaclebuds.aiello.io/": "https://barnaclebuds.stillmatter3d.com/",
             "https://gearblabs.aiello.io/": "https://gearblabs.stillmatter3d.com/",
-            "https://savethetigers.aiello.io/": "https://savethetigers.stillmatter3d.com/",
-            "https://tony.aiello.io/media/amediaplayer-android.webp": "https://tony.stillmatter3d.com/media/amediaplayer-android.webp",
-            "https://tony.aiello.io/media/amediaplayer-iphone.webp": "https://tony.stillmatter3d.com/media/amediaplayer-iphone.webp",
-            "https://tony.aiello.io/media/quiz-android.webp": "https://tony.stillmatter3d.com/media/quiz-android.webp"
+            "https://savethetigers.aiello.io/": "https://savethetigers.stillmatter3d.com/"
           }))
           for (const project of projects) {
             for (const link of project.links) {
@@ -104,19 +101,18 @@ jobs:
 
 
   deploy:
-    name: Publish to ${{ matrix.hostname }}
-    strategy:
-      fail-fast: false
-      matrix:
-        hostname: [tony.aiello.io, tony.stillmatter3d.com]
+    name: Publish to tony.aiello.io
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
       name: InterServerPreviewTonyAielloio
-      url: https://${{ matrix.hostname }}
+      url: https://tony.aiello.io/
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Check deployment credentials
         id: credentials
         env:
@@ -126,7 +122,8 @@ jobs:
           if [[ -n "$FTPS_USER" && -n "$FTPS_PASSWORD" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::Set INTERSERVER_FTPS_USER and INTERSERVER_FTPS_PASSWORD to enable publishing."
+            echo "::error::InterServer publishing credentials are missing."
+            exit 1
           fi
       - name: Confirm this revision is still on master
         if: steps.credentials.outputs.ready == 'true'
@@ -144,34 +141,15 @@ jobs:
         with:
           name: portfolio-site
           path: ${{ runner.temp }}/portfolio-build
-      - name: Prepare Apache configuration for the preview host
+      - name: Extract the tested canonical build
         if: steps.credentials.outputs.ready == 'true'
         run: |
           mkdir dist
           tar -xzf "$RUNNER_TEMP/portfolio-build/portfolio.tar.gz" -C dist
-          python3 - <<'PY'
-          from pathlib import Path
-
-          apache = Path("dist/.htaccess")
-          rules = apache.read_text()
-          original = r"RewriteRule ^ https://tony.aiello.io%{REQUEST_URI} [R=301,L]"
-          replacement = (
-              r"RewriteCond %{HTTP_HOST} ^tony\.aiello\.io$ [NC]" + "\n" + original
-          )
-          if rules.count(original) != 1:
-              raise SystemExit("Unexpected portfolio HTTPS redirect configuration.")
-          preview_headers = (
-              "\n<IfModule mod_headers.c>\n"
-              r'  SetEnvIfNoCase Host "^tony\.stillmatter3d\.com$" portfolio_preview' + "\n"
-              '  Header always set X-Robots-Tag "noindex" env=portfolio_preview\n'
-              "</IfModule>\n"
-          )
-          apache.write_text(rules.replace(original, replacement) + preview_headers)
-          PY
       - name: Upload and verify portfolio files over FTPS
         if: steps.credentials.outputs.ready == 'true'
         env:
-          PORTFOLIO_HOST: ${{ matrix.hostname }}
+          PORTFOLIO_HOST: tony.aiello.io
           FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
           FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
         run: |
@@ -195,7 +173,7 @@ jobs:
               ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
               ftp.prot_p()
               hostname = os.environ["PORTFOLIO_HOST"]
-              if hostname not in ("tony.aiello.io", "tony.stillmatter3d.com"):
+              if hostname != "tony.aiello.io":
                   raise ValueError("Unrecognized portfolio host.")
               for target in (f"/{hostname}/public_html", f"/domains/{hostname}/public_html"):
                   try:
@@ -256,3 +234,10 @@ jobs:
                   raise SystemExit(f"{hostname} is serving a different grid stylesheet.")
           print(f"Verified the published stylesheet over HTTPS on {hostname}.")
           PY
+
+      - name: Preserve old public files and verify permanent redirects
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
+          FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
+        run: python3 scripts/retire-portfolio-preview.py
