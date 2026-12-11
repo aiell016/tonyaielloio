@@ -87,6 +87,12 @@ jobs:
           NODE
       - run: npm run lint
       - run: npm test
+      - name: Check the build for links to the retired portfolio hostname
+        run: |
+          if grep -rilF --include='*.html' --include='*.xml' --include='*.txt' --include='*.js' --include='*.json' --include='*.css' 'tony.stillmatter3d.com' dist; then
+            echo "::error::The portfolio still contains a link to its former hostname."
+            exit 1
+          fi
       - name: Package the tested site, including the Apache configuration
         if: github.ref == 'refs/heads/master'
         run: tar -czf "$RUNNER_TEMP/portfolio.tar.gz" -C dist .
@@ -110,9 +116,6 @@ jobs:
       name: InterServerPreviewTonyAielloio
       url: https://tony.aiello.io/
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
       - name: Check deployment credentials
         id: credentials
         env:
@@ -234,10 +237,3 @@ jobs:
                   raise SystemExit(f"{hostname} is serving a different grid stylesheet.")
           print(f"Verified the published stylesheet over HTTPS on {hostname}.")
           PY
-
-      - name: Preserve old public files and verify permanent redirects
-        if: steps.credentials.outputs.ready == 'true'
-        env:
-          FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
-          FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
-        run: python3 scripts/retire-portfolio-preview.py
