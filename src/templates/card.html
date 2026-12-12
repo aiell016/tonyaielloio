@@ -15,6 +15,14 @@
     <p class="card-description"><%= project.intro %></p>
     <p class="card-technology"><strong>Technologies</strong> <%= project.technology %></p>
     <%- include('mobile-downloads.html', { project }) %>
+    <% if (project.slug === 'ccsc-midwest') { %>
+    <nav aria-label="CCSC Midwest conference archives" class="conference-years">
+      <% for (const image of project.images) { const archive = websiteFor(project, image); %>
+      <a class="text-link" href="<%= archive.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= image.site %> CCSC Midwest conference archive"><%= image.site %></a>
+      <% } %>
+    </nav>
+    <% } else { %>
     <a class="text-link card-visit" href="<%= site.url %>" target="_blank" rel="noopener noreferrer"><%= site.label %><span class="sr-only"> (opens in a new tab)</span></a>
+    <% } %>
   </div>
 </article>
