@@ -53,6 +53,18 @@ for (const project of projects) {
     title: (project.searchTitle || project.title) + ' | Tony Aiello',
     description: project.searchDescription, image: project.images[0] })
 }
+for (const page of pages.filter(page => page.template === 'projects')) {
+  page.projects = page.projects.flatMap(project => {
+      if (project.slug !== 'ccsc-midwest') return [project];
+      return project.images.map(image => ({
+        ...project,
+        title: 'CCSC Midwest ' + image.site,
+        intro: 'Program, registration, and conference information for the ' + image.site + ' Midwest computing conference.',
+        images: [image],
+        links: [project.links.find(link => link.id === image.site)]
+      }));
+    });
+}
 const notFound = {
   path: '/404.html', template: 'not-found', title: 'Page Not Found | Tony Aiello',
   description: 'Find a project or return to Anthony Aiello’s portfolio.'
