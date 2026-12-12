@@ -96,42 +96,37 @@
     "searchDescription": "Explore the WordPress and WooCommerce storefront Tony Aiello runs for Still Matter, an independent small-batch 3D printing shop."
   },
   {
-    "slug": "mystic-matter",
-    "title": "Mystic Matter",
+    "slug": "still-matter-games",
+    "title": "Still Matter Games",
     "group": "Web",
-    "intro": "An interactive tarot reading room where visitors can try four decks, explore card imagery, and keep a reading journal.",
-    "technology": "Vue.js on a LAMP stack with Apache, a PHP/PDO API, and MariaDB on IONOS.",
-    "story": "We built Mystic Matter so readers can look closely at the artwork behind a reading. Visitors can compare the same card across four decks, then try a daily card, a three-card spread, or a ten-card Celtic Cross.",
+    "intro": "A free neon arcade with layered Mahjong solitaire, the Rimshift tunnel shooter, and a three-reel slot machine that uses pretend credits.",
+    "technology": "HTML, CSS, JavaScript, Canvas and Web Audio, with a PHP backend for arcade accounts.",
+    "story": "Match traditional Mahjong tiles, skate the rim of a neon tunnel, or pull the lever on Cherry Voltage. Each game runs in the browser and can be played as a guest.",
     "links": [
       {
-        "id": "reading-room",
-        "label": "Visit Mystic Matter",
-        "url": "https://mysticmatter.aiello.io/"
-      },
-      {
-        "id": "celtic",
-        "label": "Try a Celtic Cross reading",
-        "url": "https://mysticmatter.aiello.io/reading/celtic/"
+        "id": "arcade",
+        "label": "Play Still Matter Games",
+        "url": "https://games.stillmatter3d.com/"
       }
     ],
     "images": [
       {
-        "file": "mystic-matter-reading-room.webp",
-        "width": 1348,
-        "height": 926,
-        "alt": "Mystic Matter’s reading room shows The Star, Four of Wands, and The Magician above three reading options.",
-        "caption": "The reading room with the Standard deck selected.",
-        "site": "reading-room"
+        "file": "still-matter-games-room.webp",
+        "width": 1360,
+        "height": 1177,
+        "alt": "The neon game room shows Mahjong tiles, the Rimshift tunnel, and the Cherry Voltage slot cabinet.",
+        "caption": "The game room with Mahjong Solitaire, Rimshift, and Cherry Voltage.",
+        "site": "arcade"
       }
     ],
-    "galleryTitle": "The reading room",
+    "galleryTitle": "The game room",
     "detail": {
-      "title": "Keeping a reading together",
-      "body": "Each draw pairs the card’s upright or reversed meaning with its position in the spread. Readers can save a reading on their device or sign in to sync their journal. The Vue.js interface uses a PHP API backed by MariaDB on IONOS.",
-      "related": "open-arms"
+      "title": "Three ways to play",
+      "body": "Mahjong builds solvable deals across five layouts. Rimshift uses a canvas to draw its tunnels, and Cherry Voltage pairs its spinning reels with synthesized arcade sounds. Players can sign in to save their results and play-credit balance.",
+      "related": "still-matter"
     },
-    "searchTitle": "Mystic Matter Tarot Reading Website",
-    "searchDescription": "Explore Mystic Matter, Anthony Aiello’s tarot website built with Vue.js, PHP, and MariaDB. Compare four decks, try a Celtic Cross, and save readings in a journal."
+    "searchTitle": "Still Matter Games Browser Arcade",
+    "searchDescription": "Play Mahjong Solitaire, Rimshift, and Cherry Voltage in Anthony Aiello’s free browser arcade. Explore the game design, traditional tile artwork, and neon reel effects."
   },
   {
     "slug": "uwp-clubs-shop",
