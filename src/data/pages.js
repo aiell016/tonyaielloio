@@ -2,7 +2,7 @@ const projects = require('./projects.json')
 const profile = require('./profile')
 
 const lastInProjectIndex = ['on-the-radar', 'project-volga']
-const firstInProjectIndex = ['mystic-matter', 'uwp-clubs-shop', 'still-matter']
+const firstInProjectIndex = ['mystic-matter', 'uwp-clubs-shop', 'still-matter', 'aiela']
 function projectRank(project) {
   const first = firstInProjectIndex.indexOf(project.slug)
   if (first >= 0) return first - firstInProjectIndex.length
