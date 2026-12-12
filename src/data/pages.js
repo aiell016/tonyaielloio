@@ -12,7 +12,7 @@ const navigation = [
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
-  { path: '/projects/category/websites/', label: 'Websites', heading: 'Websites',
+  { path: '/projects/category/websites/', label: 'Web', heading: 'Web',
     description: 'Browse the websites in Tony Aiello’s portfolio, including research prototypes, community projects, and music archives.' },
   { path: '/projects/category/applications/', label: 'Applications', heading: 'Applications',
     description: 'Practice with Quiz flashcards, find hospitals with CareFinder, watch videos with AMediaPlayer, track resident checklists with Open Arms, or plan courses with On the Radar.' }

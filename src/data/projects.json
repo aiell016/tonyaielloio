@@ -2,7 +2,7 @@
   {
     "slug": "aiela",
     "title": "Artificial Intelligence Enhanced Learning Assistant (AIELA)",
-    "group": "Websites",
+    "group": "Web",
     "intro": "We built and tested two ways for computer science students to ask for help during programming discussions. Our first prototype sat on the table. The second ran in a web browser.",
     "technology": "The tabletop prototype paired a Raspberry Pi with OpenAI’s GPT-4 Turbo chatbot.",
     "links": [
@@ -36,7 +36,7 @@
   {
     "slug": "dj-tonya",
     "title": "DJ Tonya",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
     "technology": "WordPress with a Poseidon child theme and MetaSlider for slideshows.",
     "story": "We built DJTonya.net so listeners can revisit DJ Tonya’s mixes, from the music videos to the numbered CD volumes and mixtapes.",
@@ -67,7 +67,7 @@
   {
     "slug": "still-matter",
     "title": "Still Matter",
-    "group": "Websites",
+    "group": "Web",
     "intro": "An online shop for small-batch 3D prints, from tabletop dice towers and articulated dragons to birdhouses and desk accessories.",
     "technology": "WordPress with the Astra theme and WooCommerce for the product catalog, cart, and checkout.",
     "story": "Still Matter began as a local Computer Club fundraiser and grew into an independent business. We photograph the prints, write the product descriptions, and organize the storefront so shoppers can see what each piece looks like and how it works.",
@@ -98,7 +98,7 @@
   {
     "slug": "mystic-matter",
     "title": "Mystic Matter",
-    "group": "Websites",
+    "group": "Web",
     "intro": "An interactive tarot reading room where visitors can try four decks, explore card imagery, and keep a reading journal.",
     "technology": "Vue.js on a LAMP stack with Apache, a PHP/PDO API, and MariaDB on IONOS.",
     "story": "We built Mystic Matter so readers can look closely at the artwork behind a reading. Visitors can compare the same card across four decks, then try a daily card, a three-card spread, or a ten-card Celtic Cross.",
@@ -136,7 +136,7 @@
   {
     "slug": "uwp-clubs-shop",
     "title": "UWP Clubs Shop",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A storefront used as a template for an e-commerce training platform.",
     "technology": "PrestaShop powers the product catalog, shopping cart, and checkout.",
     "links": [
@@ -167,7 +167,7 @@
   {
     "slug": "sturtevant-transmission",
     "title": "Sturtevant Transmission",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A website for a family-owned transmission and auto repair shop in Sturtevant, Wisconsin.",
     "technology": "WordPress with a Poseidon child theme for the shop’s layout and styling.",
     "story": "We refreshed the shop’s WordPress website so visitors can see what the shop repairs, check its hours, and call or get directions from the homepage.",
@@ -198,7 +198,7 @@
   {
     "slug": "ffxi-clock",
     "title": "Final Fantasy XI Clock",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A browser companion for Final Fantasy XI that tracks Vana’diel time, moon phases, and in-game schedules.",
     "technology": "JavaScript calculates game time and schedules. HTML and CSS display the clock and calendars.",
     "story": "For the Katalyst linkshell, we adapted and hosted Pyogenes’ original FFXI clock. Players can check in-game time and upcoming events from one page.",
@@ -229,7 +229,7 @@
   {
     "slug": "project-volga",
     "title": "Project Volga",
-    "group": "Websites",
+    "group": "Web",
     "intro": "I built this bookstore before I had any front-end design experience or had taken a class in digital art or web design.",
     "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
     "story": "Volga was my individual project across two courses at UW–Parkside. In Web Concepts I, I built the storefront in HTML and CSS. In Web Concepts II, I connected it to a MySQL book catalog with PHP. Naming my bookstore after a river was a nod to Amazon.",
@@ -469,7 +469,7 @@
   {
     "slug": "mission-got-your-six",
     "title": "Mission Got Your Six",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
     "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
     "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
@@ -506,7 +506,7 @@
   {
     "slug": "uw-parkside-app-factory",
     "title": "UW–Parkside App Factory",
-    "group": "Websites",
+    "group": "Web",
     "intro": "At the UW–Parkside App Factory, we used the website to introduce our student teams and their work. My contributions included building the site and organizing the team photo shoot with A. Nepper Photography.",
     "technology": "WordPress with the Colibri theme.",
     "story": "We wanted community organizations to explore the apps our student teams had built and propose projects of their own. The original homepage dates to December 2017. My work on the site continued from undergraduate study through graduate school.",
@@ -544,7 +544,7 @@
   {
     "slug": "ccsc-midwest",
     "title": "CCSC Midwest Conferences",
-    "group": "Websites",
+    "group": "Web",
     "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
     "technology": "WordPress powered the conference sites. The 2019 edition used the Hestia theme and Bootstrap, and the 2020 edition used Fluida.",
     "story": "Our work on the Consortium for Computing Sciences in Colleges Midwest conference websites began in spring 2018 and continued across three events. For each host campus, we brought together the program, calls for papers, registration, and directions.",
@@ -602,7 +602,7 @@
   {
     "slug": "natures-best",
     "title": "Nature’s Best Shea Butter",
-    "group": "Websites",
+    "group": "Web",
     "intro": "An early MIS team project building a storefront for a local entrepreneur.",
     "technology": "Weebly for the storefront and product catalog, with jQuery on the published pages.",
     "story": "We worked with a local entrepreneur to present her shea butter products online. We organized the Weebly catalog around the way she introduced and sold her products.",
@@ -632,7 +632,7 @@
   {
     "slug": "anne-morse-hambrock",
     "title": "Anne Morse-Hambrock",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A portfolio and music storefront for a harpist, writer, humorist, and performer.",
     "technology": "The current site uses WordPress, WooCommerce, and Easy Digital Downloads for its music storefront.",
     "story": "We brought several parts of Anne’s work into one site so visitors could explore her music, buy recordings, and inquire about performances. The screenshots show the design we worked on. The link leads to her current website.",
@@ -669,7 +669,7 @@
   {
     "slug": "professional-dj-store",
     "title": "Professional DJ Store",
-    "group": "Websites",
+    "group": "Web",
     "intro": "An early online store for a Milwaukee sound and lighting business, designed to bring its Bay View showroom online.",
     "technology": "Zen Cart powered the PHP storefront, with CSS for the catalog layout.",
     "story": "At Custom Designed Lighting, Sound & Video, we supplied the clubs and venues where this gear went to work. The storefront predates my formal UX training. Its script logo, drop shadows, and dense product listings show how much storefront design has changed.",
@@ -706,7 +706,7 @@
   {
     "slug": "barnacle-buds",
     "title": "Barnacle Bud’s",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A hand-coded restaurant website with original artwork and icons for a web design course.",
     "technology": "Hand-coded HTML and CSS, with jQuery and jqFancyTransitions for the slideshow.",
     "story": "Our web design assignment was to redesign an independent restaurant’s website. This individual project featured a friend’s restaurant in Bay View, with hand-drawn artwork and icons and hand-coded HTML and CSS.",
@@ -736,7 +736,7 @@
   {
     "slug": "gear-blabs",
     "title": "Gear Blabs",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A first WordPress blog about the sound and lighting equipment used at live shows.",
     "technology": "WordPress with the Padhang blog theme.",
     "story": "Our web design assignment called for a blog that met a set of publishing specifications. Gear Blabs drew on my live-production experience, with sound systems, stage lighting, and performances as its subjects.",
@@ -766,7 +766,7 @@
   {
     "slug": "save-the-tigers",
     "title": "Save The Tigers!",
-    "group": "Websites",
+    "group": "Web",
     "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
     "technology": "Hand-coded HTML and CSS, with original graphics made in Adobe Illustrator and Photoshop.",
     "story": "Our web design brief called for a short educational site about an endangered species. This individual project combined research on the Bengal tiger with original illustrations and hand-coded pages.",
