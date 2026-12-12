@@ -2,8 +2,13 @@ const projects = require('./projects.json')
 const profile = require('./profile')
 
 const lastInProjectIndex = ['on-the-radar', 'project-volga']
-const projectIndex = [...projects].sort((a, b) =>
-  lastInProjectIndex.indexOf(a.slug) - lastInProjectIndex.indexOf(b.slug))
+const firstInProjectIndex = ['mystic-matter', 'uwp-clubs-shop', 'still-matter']
+function projectRank(project) {
+  const first = firstInProjectIndex.indexOf(project.slug)
+  if (first >= 0) return first - firstInProjectIndex.length
+  return lastInProjectIndex.indexOf(project.slug) + 1
+}
+const projectIndex = [...projects].sort((a, b) => projectRank(a) - projectRank(b))
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
@@ -39,7 +44,7 @@ const pages = [
     ] }
 ]
 for (const category of categories.slice(1)) {
-  const collection = projects.filter(project => project.group === category.label)
+  const collection = projectIndex.filter(project => project.group === category.label)
   pages.push({ ...category, template: 'projects', title: category.heading + ' | Tony Aiello',
     projects: collection, image: collection[0]?.images[0] })
 }
