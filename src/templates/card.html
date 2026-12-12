@@ -1,6 +1,6 @@
 <% const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'home' ? 'h3' : 'h2' %>
 <article class="work-card<%= image ? '' : ' text-card' %>">
-  <% if (project.links.some(link => /^https?:\/\/(?:[^/]+\.)?aiello\.io(?:[/:?#]|$)/i.test(link.url))) { %>
+  <% if (!['amediaplayer', 'quiz'].includes(project.slug) && project.links.some(link => /^https?:\/\/(?:[^/]+\.)?aiello\.io(?:[/:?#]|$)/i.test(link.url))) { %>
   <p class="migration-banner">Migration needed</p>
   <% } %>
   <% if (image) { %>
