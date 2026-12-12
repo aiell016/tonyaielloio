@@ -1,19 +1,13 @@
 const projects = require('./projects.json')
 const profile = require('./profile')
 
-const lastInProjectIndex = ['on-the-radar', 'project-volga']
-const firstInProjectIndex = ['still-matter-games', 'uwp-clubs-shop', 'still-matter', 'aiela']
-function projectRank(project) {
-  const first = firstInProjectIndex.indexOf(project.slug)
-  if (first >= 0) return first - firstInProjectIndex.length
-  return lastInProjectIndex.indexOf(project.slug) + 1
-}
-const projectIndex = [...projects].sort((a, b) => projectRank(a) - projectRank(b))
+// The editorial sequence in projects.json runs from recent projects to early work.
+const projectIndex = projects
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
-  ['/', 'Home'], ['/skills/', 'Skills'], ['/projects/', 'Projects'], ['/about/', 'About'],
-  ['/biography/', 'Biography'], [profile.contactUrl, profile.contactLabel]
+  ['/', 'Home'], ['/biography/', 'Biography'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
+  ['/about/', 'About'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },

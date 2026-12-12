@@ -1,37 +1,36 @@
 [
   {
-    "slug": "aiela",
-    "title": "Artificial Intelligence Enhanced Learning Assistant (AIELA)",
+    "slug": "still-matter-games",
+    "title": "Still Matter Games",
     "group": "Web",
-    "intro": "We built and tested two ways for computer science students to ask for help during programming discussions. Our first prototype sat on the table. The second ran in a web browser.",
-    "technology": "The tabletop prototype paired a Raspberry Pi with OpenAI’s GPT-4 Turbo chatbot.",
+    "intro": "A browser arcade with Goose on Glass, Mahjong Solitaire, Rimshift, Cherry Voltage, and Blackjack.",
+    "technology": "HTML, CSS, JavaScript, Canvas and Web Audio, with a PHP backend for arcade accounts.",
+    "story": "Match traditional Mahjong tiles, skate the rim of a neon tunnel, or pull the lever on Cherry Voltage. Each game runs in the browser and can be played as a guest.",
     "links": [
       {
-        "label": "Read the 2025 IEEE comparison",
-        "url": "https://doi.org/10.1109/SoutheastCon56624.2025.10971472",
-        "id": "comparison-2025"
-      },
-      {
-        "label": "Read the 2024 IEEE pilot study",
-        "url": "https://doi.org/10.1109/FIE61694.2024.10893294"
+        "id": "arcade",
+        "label": "Play Still Matter Games",
+        "url": "https://games.stillmatter3d.com/"
       }
     ],
     "images": [
       {
-        "file": "learning-assistant-java-method.webp",
-        "width": 1570,
-        "height": 1544,
-        "site": "comparison-2025",
-        "alt": "Classroom prototype chat showing a Java method question and the assistant’s prompts about return type and parameters.",
-        "caption": "The assistant asks the student to identify the return type and parameters before calling a Java method.",
-        "credit": "Figure 2, Murry et al., IEEE SoutheastCon 2025. © 2025 IEEE."
+        "file": "still-matter-games-dec12.webp",
+        "width": 1348,
+        "height": 926,
+        "alt": "The neon game room with Goose on Glass playing above the Mahjong Solitaire game.",
+        "caption": "The live Games homepage features the Goose on Glass preview and links into the arcade.",
+        "site": "arcade"
       }
     ],
+    "galleryTitle": "The game room",
     "detail": {
-      "related": "on-the-radar"
+      "title": "Inside the game room",
+      "body": "Watch Goose on Glass in action, play a solo hand of Blackjack, or join a multiplayer table. Mahjong has five layouts, Rimshift draws its tunnels on a canvas, and Cherry Voltage pairs its spinning reels with synthesized arcade sounds.",
+      "related": "still-matter"
     },
-    "searchDescription": "Our team at UW–Parkside tested Raspberry Pi and web versions of the Artificial Intelligence Enhanced Learning Assistant (AIELA) in programming discussions.",
-    "galleryTitle": "A conversation with the prototype"
+    "searchTitle": "Still Matter Games Browser Arcade",
+    "searchDescription": "Explore Tony Aiello’s browser arcade, from the Goose on Glass preview to Mahjong, vector tunnels, slots, and Blackjack."
   },
   {
     "slug": "dj-tonya",
@@ -94,39 +93,6 @@
     },
     "searchTitle": "Still Matter 3D Printing Store",
     "searchDescription": "Explore the WordPress and WooCommerce storefront Tony Aiello runs for Still Matter, an independent small-batch 3D printing shop."
-  },
-  {
-    "slug": "still-matter-games",
-    "title": "Still Matter Games",
-    "group": "Web",
-    "intro": "A free neon arcade with layered Mahjong solitaire, the Rimshift tunnel shooter, and a three-reel slot machine that uses pretend credits.",
-    "technology": "HTML, CSS, JavaScript, Canvas and Web Audio, with a PHP backend for arcade accounts.",
-    "story": "Match traditional Mahjong tiles, skate the rim of a neon tunnel, or pull the lever on Cherry Voltage. Each game runs in the browser and can be played as a guest.",
-    "links": [
-      {
-        "id": "arcade",
-        "label": "Play Still Matter Games",
-        "url": "https://games.stillmatter3d.com/"
-      }
-    ],
-    "images": [
-      {
-        "file": "still-matter-games-room.webp",
-        "width": 1360,
-        "height": 1177,
-        "alt": "The neon game room shows Mahjong tiles, the Rimshift tunnel, and the Cherry Voltage slot cabinet.",
-        "caption": "The game room with Mahjong Solitaire, Rimshift, and Cherry Voltage.",
-        "site": "arcade"
-      }
-    ],
-    "galleryTitle": "The game room",
-    "detail": {
-      "title": "Three ways to play",
-      "body": "Mahjong builds solvable deals across five layouts. Rimshift uses a canvas to draw its tunnels, and Cherry Voltage pairs its spinning reels with synthesized arcade sounds. Players can sign in to save their results and play-credit balance.",
-      "related": "still-matter"
-    },
-    "searchTitle": "Still Matter Games Browser Arcade",
-    "searchDescription": "Play Mahjong Solitaire, Rimshift, and Cherry Voltage in Anthony Aiello’s free browser arcade. Explore the game design, traditional tile artwork, and neon reel effects."
   },
   {
     "slug": "uwp-clubs-shop",
@@ -222,34 +188,208 @@
     "searchDescription": "A Final Fantasy XI companion site with Vana’diel time, moon phases, crafting guild information, and in-game calendars."
   },
   {
-    "slug": "project-volga",
-    "title": "Project Volga",
+    "slug": "aiela",
+    "title": "Artificial Intelligence Enhanced Learning Assistant (AIELA)",
     "group": "Web",
-    "intro": "I built this bookstore before I had any front-end design experience or had taken a class in digital art or web design.",
-    "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
-    "story": "Volga was my individual project across two courses at UW–Parkside. In Web Concepts I, I built the storefront in HTML and CSS. In Web Concepts II, I connected it to a MySQL book catalog with PHP. Naming my bookstore after a river was a nod to Amazon.",
+    "intro": "We built and tested two ways for computer science students to ask for help during programming discussions. Our first prototype sat on the table. The second ran in a web browser.",
+    "technology": "The tabletop prototype paired a Raspberry Pi with OpenAI’s GPT-4 Turbo chatbot.",
     "links": [
       {
-        "label": "Explore the bookstore",
-        "url": "https://volga.aiello.io/"
+        "label": "Read the 2025 IEEE comparison",
+        "url": "https://doi.org/10.1109/SoutheastCon56624.2025.10971472",
+        "id": "comparison-2025"
+      },
+      {
+        "label": "Read the 2024 IEEE pilot study",
+        "url": "https://doi.org/10.1109/FIE61694.2024.10893294"
       }
     ],
     "images": [
       {
-        "file": "volga-bookstore.webp",
-        "caption": "Original bookstore",
-        "alt": "The original Volga storefront with its river banner and two yellow arrows flanking three book covers.",
-        "width": 1068,
-        "height": 765
+        "file": "learning-assistant-java-method.webp",
+        "width": 1570,
+        "height": 1544,
+        "site": "comparison-2025",
+        "alt": "Classroom prototype chat showing a Java method question and the assistant’s prompts about return type and parameters.",
+        "caption": "The assistant asks the student to identify the return type and parameters before calling a Java method.",
+        "credit": "Figure 2, Murry et al., IEEE SoutheastCon 2025. © 2025 IEEE."
       }
     ],
     "detail": {
-      "title": "My First Book Slider",
-      "body": "I wanted visitors to browse the shelves a few books at a time. I put a yellow arrow on either side of three book covers. My version of a slider had a simple trick. Clicking either arrow picked three more books at random. Each cover opened that book’s detail page, where the reader could add it to the cart.",
-      "related": "natures-best"
+      "related": "on-the-radar"
     },
-    "searchTitle": "Project Volga: Full-Stack Online Bookstore",
-    "searchDescription": "Tony Aiello built Project Volga before studying digital art or web design. Explore the original PHP and MySQL bookstore and its homemade book slider."
+    "searchDescription": "Our team at UW–Parkside tested Raspberry Pi and web versions of the Artificial Intelligence Enhanced Learning Assistant (AIELA) in programming discussions.",
+    "galleryTitle": "A conversation with the prototype"
+  },
+  {
+    "slug": "open-arms",
+    "title": "OA Project",
+    "group": "Applications",
+    "intro": "The facility requires staff to complete and sign every resident’s checklists by the end of each day for compliance. We digitized the checklists so managers can see what’s still open across the facility and focus their follow-up where it’s needed.",
+    "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
+    "story": "Tracking sign-offs for every resident was a daily burden for managers. We grouped residents by location on one dashboard. During daily rounds, staff complete Home and Fire, Home Repairs Needed, and Body Check for each resident. They sign each review separately. A resident’s row turns green when all checklists are signed, and staff can still flag individual issues for follow-up.",
+    "links": [
+      {
+        "id": "dashboard",
+        "label": "Open the dashboard",
+        "url": "https://oadev.aiello.io/dashboard"
+      },
+      {
+        "id": "login",
+        "label": "Staff login",
+        "url": "https://oadev.aiello.io/login"
+      }
+    ],
+    "images": [
+      {
+        "file": "open-arms-dashboard.webp",
+        "caption": "Signed and unsigned daily checklists and manager contacts, shown with fictional records",
+        "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
+        "width": 1440,
+        "height": 900,
+        "site": "dashboard"
+      }
+    ],
+    "galleryTitle": "Inside OA Project",
+    "detail": {
+      "title": "A Record Of Each Day’s Checks",
+      "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
+      "related": "on-the-radar"
+    },
+    "searchTitle": "OA Project Resident Checklist App",
+    "searchDescription": "Tony Aiello’s Vue application helps staff track daily resident checklists by location, sign reviews, and look up completed checklists in a searchable archive."
+  },
+  {
+    "slug": "ccsc-midwest",
+    "title": "CCSC Midwest Conferences",
+    "group": "Web",
+    "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
+    "technology": "WordPress powered the conference sites. The 2019 edition used the Hestia theme and Bootstrap, and the 2020 edition used Fluida.",
+    "story": "Our work on the Consortium for Computing Sciences in Colleges Midwest conference websites began in spring 2018 and continued across three events. For each host campus, we brought together the program, calls for papers, registration, and directions.",
+    "links": [
+      {
+        "label": "View the archived 2018 conference highlights",
+        "url": "https://ccscmw2019.aiello.io/conference-home#:~:text=CCSC%3AMW%202018%20Conference",
+        "id": "2018"
+      },
+      {
+        "label": "View the 2019 conference archive",
+        "url": "https://ccscmw2019.aiello.io/",
+        "id": "2019"
+      },
+      {
+        "label": "View the 2020 conference archive",
+        "url": "https://ccscmwtwenty.aiello.io/",
+        "id": "2020"
+      }
+    ],
+    "images": [
+      {
+        "file": "ccsc-2018.webp",
+        "caption": "2018 conference",
+        "alt": "The 2018 Midwest Conference homepage with a campus photograph behind the conference title.",
+        "width": 1582,
+        "height": 739,
+        "site": "2018"
+      },
+      {
+        "file": "ccsc-2019.webp",
+        "caption": "2019 conference",
+        "alt": "The 2019 conference homepage featuring Benedictine University.",
+        "width": 1580,
+        "height": 638,
+        "site": "2019"
+      },
+      {
+        "file": "ccsc-2020.webp",
+        "caption": "2020 conference",
+        "alt": "The 2020 Midwest Conference header and calls for submissions.",
+        "width": 1600,
+        "height": 751,
+        "site": "2020"
+      }
+    ],
+    "detail": {
+      "title": "A Website That Changes With Its Host",
+      "body": "The host campus and dates changed each year. Someone submitting a paper needed a different set of details from someone looking for a workshop or directions on arrival. The three screenshots show how the conference website handled those recurring jobs across successive editions.",
+      "related": "project-volga"
+    },
+    "searchTitle": "CCSC Midwest Conference Websites, 2018–2020",
+    "searchDescription": "Compare the 2018, 2019, and 2020 CCSC Midwest conference sites through original screens, calls for papers, registration details, and campus archives."
+  },
+  {
+    "slug": "carefinder",
+    "title": "CareFinder",
+    "group": "Applications",
+    "intro": "Find nearby hospitals across the United States using your location or a ZIP code. Explore 6,213 listings with reported services, bed counts, and Medicare ratings where available.",
+    "technology": "MEVN stack (MongoDB, Express, Vue.js, and Node.js). MongoDB Atlas hosts the database, and Render runs the app.",
+    "story": "CareFinder began as a Vue hospital directory. When the original backend went offline, we rebuilt the API with Express and connected it to MongoDB Atlas. We matched CMS and HRSA listings by provider ID and used Census ZIP-area reference points to support nationwide nearby search.",
+    "links": [
+      {
+        "id": "directory",
+        "label": "Open CareFinder",
+        "url": "https://carefinder-vwsy.onrender.com/#/nearby"
+      },
+      {
+        "label": "View the source on GitHub",
+        "url": "https://github.com/aiell016/carefinder"
+      }
+    ],
+    "images": [
+      {
+        "file": "carefinder-home.webp",
+        "caption": "CareFinder’s hospital directory",
+        "alt": "CareFinder displays nearby hospitals in order of distance from ZIP code 53140 in Kenosha, Wisconsin.",
+        "width": 1363,
+        "height": 936,
+        "site": "directory"
+      }
+    ],
+    "galleryTitle": "Inside CareFinder",
+    "detail": {
+      "title": "Finding A Hospital",
+      "body": "Choose Use my location, or enter a ZIP code such as 53140 for Kenosha. Change the radius to search across state lines, then open a listing for contact information and reported services. Guests can search without an account.",
+      "related": "open-arms"
+    },
+    "searchTitle": "CareFinder Hospital Directory",
+    "searchDescription": "Explore Tony Aiello’s nationwide CareFinder directory. Search 6,213 hospital listings by ZIP code or current location using Vue, Express, and MongoDB Atlas."
+  },
+  {
+    "slug": "mission-got-your-six",
+    "title": "Mission Got Your Six",
+    "group": "Web",
+    "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
+    "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
+    "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
+    "links": [
+      {
+        "label": "Visit Mission Got Your Six",
+        "url": "https://missiongotyoursix.org/"
+      }
+    ],
+    "images": [
+      {
+        "file": "mission-home.webp",
+        "caption": "Original homepage",
+        "alt": "Mission Got Your Six homepage featuring the organization’s name and a parachutist in flight.",
+        "width": 1582,
+        "height": 735
+      },
+      {
+        "file": "mission-programs.webp",
+        "caption": "Original site design",
+        "alt": "An interior view of the early site with its navigation and military imagery.",
+        "width": 1584,
+        "height": 735
+      }
+    ],
+    "detail": {
+      "title": "Keeping A Community Project Online",
+      "body": "Nick and Tony met during Tony’s student internship. Nick’s events brought veterans and first responders together, and we wanted people to be able to find that work. Former classmates built the first version. More people joined in 2021, and continued hosting has kept the site available across teams.",
+      "related": "ccsc-midwest"
+    },
+    "searchTitle": "Mission Got Your Six: Veterans’ Nonprofit Website",
+    "searchDescription": "Mission Got Your Six launched in 2019 to support veterans and first responders. Tony Aiello documents the volunteer team, site launch, and donated hosting."
   },
   {
     "slug": "amediaplayer",
@@ -357,81 +497,6 @@
     "searchDescription": "Download Tony Aiello’s Quiz Android app. Play the original three-question flashcard deck offline, reveal the answers, and cycle through all three cards."
   },
   {
-    "slug": "carefinder",
-    "title": "CareFinder",
-    "group": "Applications",
-    "intro": "Find nearby hospitals across the United States using your location or a ZIP code. Explore 6,213 listings with reported services, bed counts, and Medicare ratings where available.",
-    "technology": "MEVN stack (MongoDB, Express, Vue.js, and Node.js). MongoDB Atlas hosts the database, and Render runs the app.",
-    "story": "CareFinder began as a Vue hospital directory. When the original backend went offline, we rebuilt the API with Express and connected it to MongoDB Atlas. We matched CMS and HRSA listings by provider ID and used Census ZIP-area reference points to support nationwide nearby search.",
-    "links": [
-      {
-        "id": "directory",
-        "label": "Open CareFinder",
-        "url": "https://carefinder-vwsy.onrender.com/#/nearby"
-      },
-      {
-        "label": "View the source on GitHub",
-        "url": "https://github.com/aiell016/carefinder"
-      }
-    ],
-    "images": [
-      {
-        "file": "carefinder-home.webp",
-        "caption": "CareFinder’s hospital directory",
-        "alt": "CareFinder displays nearby hospitals in order of distance from ZIP code 53140 in Kenosha, Wisconsin.",
-        "width": 1363,
-        "height": 936,
-        "site": "directory"
-      }
-    ],
-    "galleryTitle": "Inside CareFinder",
-    "detail": {
-      "title": "Finding A Hospital",
-      "body": "Choose Use my location, or enter a ZIP code such as 53140 for Kenosha. Change the radius to search across state lines, then open a listing for contact information and reported services. Guests can search without an account.",
-      "related": "open-arms"
-    },
-    "searchTitle": "CareFinder Hospital Directory",
-    "searchDescription": "Explore Tony Aiello’s nationwide CareFinder directory. Search 6,213 hospital listings by ZIP code or current location using Vue, Express, and MongoDB Atlas."
-  },
-  {
-    "slug": "open-arms",
-    "title": "OA Project",
-    "group": "Applications",
-    "intro": "The facility requires staff to complete and sign every resident’s checklists by the end of each day for compliance. We digitized the checklists so managers can see what’s still open across the facility and focus their follow-up where it’s needed.",
-    "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
-    "story": "Tracking sign-offs for every resident was a daily burden for managers. We grouped residents by location on one dashboard. During daily rounds, staff complete Home and Fire, Home Repairs Needed, and Body Check for each resident. They sign each review separately. A resident’s row turns green when all checklists are signed, and staff can still flag individual issues for follow-up.",
-    "links": [
-      {
-        "id": "dashboard",
-        "label": "Open the dashboard",
-        "url": "https://oadev.aiello.io/dashboard"
-      },
-      {
-        "id": "login",
-        "label": "Staff login",
-        "url": "https://oadev.aiello.io/login"
-      }
-    ],
-    "images": [
-      {
-        "file": "open-arms-dashboard.webp",
-        "caption": "Signed and unsigned daily checklists and manager contacts, shown with fictional records",
-        "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
-        "width": 1440,
-        "height": 900,
-        "site": "dashboard"
-      }
-    ],
-    "galleryTitle": "Inside OA Project",
-    "detail": {
-      "title": "A Record Of Each Day’s Checks",
-      "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
-      "related": "on-the-radar"
-    },
-    "searchTitle": "OA Project Resident Checklist App",
-    "searchDescription": "Tony Aiello’s Vue application helps staff track daily resident checklists by location, sign reviews, and look up completed checklists in a searchable archive."
-  },
-  {
     "slug": "on-the-radar",
     "title": "On The Radar",
     "group": "Applications",
@@ -460,43 +525,6 @@
     },
     "searchTitle": "On The Radar: Vue Course Planner",
     "searchDescription": "On the Radar maps course choices to degree requirements with a radar chart. Tony Aiello built the Vue site for his team’s course-planning prototype."
-  },
-  {
-    "slug": "mission-got-your-six",
-    "title": "Mission Got Your Six",
-    "group": "Web",
-    "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
-    "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
-    "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
-    "links": [
-      {
-        "label": "Visit Mission Got Your Six",
-        "url": "https://missiongotyoursix.org/"
-      }
-    ],
-    "images": [
-      {
-        "file": "mission-home.webp",
-        "caption": "Original homepage",
-        "alt": "Mission Got Your Six homepage featuring the organization’s name and a parachutist in flight.",
-        "width": 1582,
-        "height": 735
-      },
-      {
-        "file": "mission-programs.webp",
-        "caption": "Original site design",
-        "alt": "An interior view of the early site with its navigation and military imagery.",
-        "width": 1584,
-        "height": 735
-      }
-    ],
-    "detail": {
-      "title": "Keeping A Community Project Online",
-      "body": "Nick and Tony met during Tony’s student internship. Nick’s events brought veterans and first responders together, and we wanted people to be able to find that work. Former classmates built the first version. More people joined in 2021, and continued hosting has kept the site available across teams.",
-      "related": "ccsc-midwest"
-    },
-    "searchTitle": "Mission Got Your Six: Veterans’ Nonprofit Website",
-    "searchDescription": "Mission Got Your Six launched in 2019 to support veterans and first responders. Tony Aiello documents the volunteer team, site launch, and donated hosting."
   },
   {
     "slug": "uw-parkside-app-factory",
@@ -537,94 +565,6 @@
     "searchDescription": "Tony Aiello built the UW–Parkside App Factory website as a student and organized the team photo shoot with A. Nepper Photography in 2017."
   },
   {
-    "slug": "ccsc-midwest",
-    "title": "CCSC Midwest Conferences",
-    "group": "Web",
-    "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
-    "technology": "WordPress powered the conference sites. The 2019 edition used the Hestia theme and Bootstrap, and the 2020 edition used Fluida.",
-    "story": "Our work on the Consortium for Computing Sciences in Colleges Midwest conference websites began in spring 2018 and continued across three events. For each host campus, we brought together the program, calls for papers, registration, and directions.",
-    "links": [
-      {
-        "label": "View the archived 2018 conference highlights",
-        "url": "https://ccscmw2019.aiello.io/conference-home#:~:text=CCSC%3AMW%202018%20Conference",
-        "id": "2018"
-      },
-      {
-        "label": "View the 2019 conference archive",
-        "url": "https://ccscmw2019.aiello.io/",
-        "id": "2019"
-      },
-      {
-        "label": "View the 2020 conference archive",
-        "url": "https://ccscmwtwenty.aiello.io/",
-        "id": "2020"
-      }
-    ],
-    "images": [
-      {
-        "file": "ccsc-2018.webp",
-        "caption": "2018 conference",
-        "alt": "The 2018 Midwest Conference homepage with a campus photograph behind the conference title.",
-        "width": 1582,
-        "height": 739,
-        "site": "2018"
-      },
-      {
-        "file": "ccsc-2019.webp",
-        "caption": "2019 conference",
-        "alt": "The 2019 conference homepage featuring Benedictine University.",
-        "width": 1580,
-        "height": 638,
-        "site": "2019"
-      },
-      {
-        "file": "ccsc-2020.webp",
-        "caption": "2020 conference",
-        "alt": "The 2020 Midwest Conference header and calls for submissions.",
-        "width": 1600,
-        "height": 751,
-        "site": "2020"
-      }
-    ],
-    "detail": {
-      "title": "A Website That Changes With Its Host",
-      "body": "The host campus and dates changed each year. Someone submitting a paper needed a different set of details from someone looking for a workshop or directions on arrival. The three screenshots show how the conference website handled those recurring jobs across successive editions.",
-      "related": "project-volga"
-    },
-    "searchTitle": "CCSC Midwest Conference Websites, 2018–2020",
-    "searchDescription": "Compare the 2018, 2019, and 2020 CCSC Midwest conference sites through original screens, calls for papers, registration details, and campus archives."
-  },
-  {
-    "slug": "natures-best",
-    "title": "Nature’s Best Shea Butter",
-    "group": "Web",
-    "intro": "An early MIS team project building a storefront for a local entrepreneur.",
-    "technology": "Weebly for the storefront and product catalog, with jQuery on the published pages.",
-    "story": "We worked with a local entrepreneur to present her shea butter products online. We organized the Weebly catalog around the way she introduced and sold her products.",
-    "links": [
-      {
-        "label": "Visit the Nature’s Best storefront",
-        "url": "https://naturesbestshea.weebly.com/"
-      }
-    ],
-    "images": [
-      {
-        "file": "natures-best.webp",
-        "caption": "Original storefront",
-        "alt": "Nature’s Best Online Store with a shea butter product photograph and the founder’s introduction.",
-        "width": 900,
-        "height": 456
-      }
-    ],
-    "detail": {
-      "title": "Making A Catalog Work For Its Owner",
-      "body": "The homepage paired the founder’s introduction with a photograph of her shea butter. The catalog gave returning visitors a direct path to the products.",
-      "related": "project-volga"
-    },
-    "searchDescription": "A student team built Nature’s Best Shea Butter in Weebly for a local entrepreneur, pairing the founder’s introduction with her product catalog.",
-    "searchTitle": "Nature’s Best Shea Butter: Weebly Storefront"
-  },
-  {
     "slug": "anne-morse-hambrock",
     "title": "Anne Morse-Hambrock",
     "group": "Web",
@@ -660,6 +600,126 @@
     },
     "searchTitle": "Anne Morse-Hambrock: Harpist’s Website & Music Store",
     "searchDescription": "Original screens from Anne Morse-Hambrock’s website show how listeners could buy harp recordings and event organizers could inquire about performances."
+  },
+  {
+    "slug": "natures-best",
+    "title": "Nature’s Best Shea Butter",
+    "group": "Web",
+    "intro": "An early MIS team project building a storefront for a local entrepreneur.",
+    "technology": "Weebly for the storefront and product catalog, with jQuery on the published pages.",
+    "story": "We worked with a local entrepreneur to present her shea butter products online. We organized the Weebly catalog around the way she introduced and sold her products.",
+    "links": [
+      {
+        "label": "Visit the Nature’s Best storefront",
+        "url": "https://naturesbestshea.weebly.com/"
+      }
+    ],
+    "images": [
+      {
+        "file": "natures-best.webp",
+        "caption": "Original storefront",
+        "alt": "Nature’s Best Online Store with a shea butter product photograph and the founder’s introduction.",
+        "width": 900,
+        "height": 456
+      }
+    ],
+    "detail": {
+      "title": "Making A Catalog Work For Its Owner",
+      "body": "The homepage paired the founder’s introduction with a photograph of her shea butter. The catalog gave returning visitors a direct path to the products.",
+      "related": "project-volga"
+    },
+    "searchDescription": "A student team built Nature’s Best Shea Butter in Weebly for a local entrepreneur, pairing the founder’s introduction with her product catalog.",
+    "searchTitle": "Nature’s Best Shea Butter: Weebly Storefront"
+  },
+  {
+    "slug": "barnacle-buds",
+    "title": "Barnacle Bud’s",
+    "group": "Web",
+    "intro": "A hand-coded restaurant website with original artwork and icons for a web design course.",
+    "technology": "Hand-coded HTML and CSS, with jQuery and jqFancyTransitions for the slideshow.",
+    "story": "Our web design assignment was to redesign an independent restaurant’s website. This individual project featured a friend’s restaurant in Bay View, with hand-drawn artwork and icons and hand-coded HTML and CSS.",
+    "links": [
+      {
+        "label": "Explore the class project",
+        "url": "https://barnaclebuds.aiello.io/"
+      }
+    ],
+    "images": [
+      {
+        "file": "barnacle-buds.webp",
+        "caption": "Restaurant design",
+        "alt": "The restaurant design pairs a waterside photograph with a menu and food photography.",
+        "width": 562,
+        "height": 700
+      }
+    ],
+    "detail": {
+      "title": "Designing For Someone Choosing A Restaurant",
+      "body": "The homepage had two jobs. The waterfront photograph gave visitors a sense of the place, and the food images and hand-drawn navigation helped them find the menu. Hand-coding the HTML and CSS made it possible to position the artwork around those tasks.",
+      "related": "save-the-tigers"
+    },
+    "searchTitle": "Barnacle Bud’s: Restaurant Website Redesign",
+    "searchDescription": "Tony Aiello hand-coded a class redesign for Barnacle Bud’s in Milwaukee’s Bay View, using original artwork and illustrated navigation to help visitors find the menu."
+  },
+  {
+    "slug": "save-the-tigers",
+    "title": "Save The Tigers!",
+    "group": "Web",
+    "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
+    "technology": "Hand-coded HTML and CSS, with original graphics made in Adobe Illustrator and Photoshop.",
+    "story": "Our web design brief called for a short educational site about an endangered species. This individual project combined research on the Bengal tiger with original illustrations and hand-coded pages.",
+    "links": [
+      {
+        "label": "Explore the class project",
+        "url": "https://savethetigers.aiello.io/"
+      }
+    ],
+    "images": [
+      {
+        "file": "save-the-tigers.webp",
+        "caption": "Conservation website",
+        "alt": "The Bengal Tiger Foundation class project with tiger photographs and illustrated navigation.",
+        "width": 947,
+        "height": 919
+      }
+    ],
+    "detail": {
+      "title": "Turning Research Into A Small Public Site",
+      "body": "The assignment called for four or five pages. Original artwork in Illustrator and Photoshop gave the pages a consistent look. The hand-coded HTML and CSS carried the illustrated navigation from the opening photograph through the rest of the site.",
+      "related": "barnacle-buds"
+    },
+    "searchTitle": "Save The Tigers! Bengal Tiger Web Design Project",
+    "searchDescription": "Bengal tiger research became a hand-coded HTML and CSS site with illustrated navigation. See the graphics Tony Aiello made in Illustrator and Photoshop."
+  },
+  {
+    "slug": "gear-blabs",
+    "title": "Gear Blabs",
+    "group": "Web",
+    "intro": "A first WordPress blog about the sound and lighting equipment used at live shows.",
+    "technology": "WordPress with the Padhang blog theme.",
+    "story": "Our web design assignment called for a blog that met a set of publishing specifications. Gear Blabs drew on my live-production experience, with sound systems, stage lighting, and performances as its subjects.",
+    "links": [
+      {
+        "label": "Visit the blog archive",
+        "url": "https://gearblabs.aiello.io/"
+      }
+    ],
+    "images": [
+      {
+        "file": "gear-blabs.webp",
+        "caption": "Blog homepage",
+        "alt": "Gear Blabs homepage with live-stage photography behind an audio and lighting article.",
+        "width": 1600,
+        "height": 775
+      }
+    ],
+    "detail": {
+      "title": "Writing About Live Production",
+      "body": "The brief called for a mock blog that could handle successive articles and images. A photograph from a show could introduce a post about the lighting rig or audio equipment that made it possible.",
+      "related": "professional-dj-store"
+    },
+    "searchTitle": "Gear Blabs: WordPress Audio & Lighting Blog",
+    "searchDescription": "Gear Blabs was Tony Aiello’s first WordPress blog. The class project used stage photography and articles about professional audio and lighting equipment."
   },
   {
     "slug": "professional-dj-store",
@@ -699,93 +759,33 @@
     "searchDescription": "See the original DJ equipment homepage and catalog Tony Aiello designed for Custom Designed Lighting, Sound & Video, a Milwaukee sound and lighting business."
   },
   {
-    "slug": "barnacle-buds",
-    "title": "Barnacle Bud’s",
+    "slug": "project-volga",
+    "title": "Project Volga",
     "group": "Web",
-    "intro": "A hand-coded restaurant website with original artwork and icons for a web design course.",
-    "technology": "Hand-coded HTML and CSS, with jQuery and jqFancyTransitions for the slideshow.",
-    "story": "Our web design assignment was to redesign an independent restaurant’s website. This individual project featured a friend’s restaurant in Bay View, with hand-drawn artwork and icons and hand-coded HTML and CSS.",
+    "intro": "I built this bookstore before I had any front-end design experience or had taken a class in digital art or web design.",
+    "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
+    "story": "Volga was my individual project across two courses at UW–Parkside. In Web Concepts I, I built the storefront in HTML and CSS. In Web Concepts II, I connected it to a MySQL book catalog with PHP. Naming my bookstore after a river was a nod to Amazon.",
     "links": [
       {
-        "label": "Explore the class project",
-        "url": "https://barnaclebuds.aiello.io/"
+        "label": "Explore the bookstore",
+        "url": "https://volga.aiello.io/"
       }
     ],
     "images": [
       {
-        "file": "barnacle-buds.webp",
-        "caption": "Restaurant design",
-        "alt": "The restaurant design pairs a waterside photograph with a menu and food photography.",
-        "width": 562,
-        "height": 700
+        "file": "volga-bookstore.webp",
+        "caption": "Original bookstore",
+        "alt": "The original Volga storefront with its river banner and two yellow arrows flanking three book covers.",
+        "width": 1068,
+        "height": 765
       }
     ],
     "detail": {
-      "title": "Designing For Someone Choosing A Restaurant",
-      "body": "The homepage had two jobs. The waterfront photograph gave visitors a sense of the place, and the food images and hand-drawn navigation helped them find the menu. Hand-coding the HTML and CSS made it possible to position the artwork around those tasks.",
-      "related": "save-the-tigers"
+      "title": "My First Book Slider",
+      "body": "I wanted visitors to browse the shelves a few books at a time. I put a yellow arrow on either side of three book covers. My version of a slider had a simple trick. Clicking either arrow picked three more books at random. Each cover opened that book’s detail page, where the reader could add it to the cart.",
+      "related": "natures-best"
     },
-    "searchTitle": "Barnacle Bud’s: Restaurant Website Redesign",
-    "searchDescription": "Tony Aiello hand-coded a class redesign for Barnacle Bud’s in Milwaukee’s Bay View, using original artwork and illustrated navigation to help visitors find the menu."
-  },
-  {
-    "slug": "gear-blabs",
-    "title": "Gear Blabs",
-    "group": "Web",
-    "intro": "A first WordPress blog about the sound and lighting equipment used at live shows.",
-    "technology": "WordPress with the Padhang blog theme.",
-    "story": "Our web design assignment called for a blog that met a set of publishing specifications. Gear Blabs drew on my live-production experience, with sound systems, stage lighting, and performances as its subjects.",
-    "links": [
-      {
-        "label": "Visit the blog archive",
-        "url": "https://gearblabs.aiello.io/"
-      }
-    ],
-    "images": [
-      {
-        "file": "gear-blabs.webp",
-        "caption": "Blog homepage",
-        "alt": "Gear Blabs homepage with live-stage photography behind an audio and lighting article.",
-        "width": 1600,
-        "height": 775
-      }
-    ],
-    "detail": {
-      "title": "Writing About Live Production",
-      "body": "The brief called for a mock blog that could handle successive articles and images. A photograph from a show could introduce a post about the lighting rig or audio equipment that made it possible.",
-      "related": "professional-dj-store"
-    },
-    "searchTitle": "Gear Blabs: WordPress Audio & Lighting Blog",
-    "searchDescription": "Gear Blabs was Tony Aiello’s first WordPress blog. The class project used stage photography and articles about professional audio and lighting equipment."
-  },
-  {
-    "slug": "save-the-tigers",
-    "title": "Save The Tigers!",
-    "group": "Web",
-    "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
-    "technology": "Hand-coded HTML and CSS, with original graphics made in Adobe Illustrator and Photoshop.",
-    "story": "Our web design brief called for a short educational site about an endangered species. This individual project combined research on the Bengal tiger with original illustrations and hand-coded pages.",
-    "links": [
-      {
-        "label": "Explore the class project",
-        "url": "https://savethetigers.aiello.io/"
-      }
-    ],
-    "images": [
-      {
-        "file": "save-the-tigers.webp",
-        "caption": "Conservation website",
-        "alt": "The Bengal Tiger Foundation class project with tiger photographs and illustrated navigation.",
-        "width": 947,
-        "height": 919
-      }
-    ],
-    "detail": {
-      "title": "Turning Research Into A Small Public Site",
-      "body": "The assignment called for four or five pages. Original artwork in Illustrator and Photoshop gave the pages a consistent look. The hand-coded HTML and CSS carried the illustrated navigation from the opening photograph through the rest of the site.",
-      "related": "barnacle-buds"
-    },
-    "searchTitle": "Save The Tigers! Bengal Tiger Web Design Project",
-    "searchDescription": "Bengal tiger research became a hand-coded HTML and CSS site with illustrated navigation. See the graphics Tony Aiello made in Illustrator and Photoshop."
+    "searchTitle": "Project Volga: Full-Stack Online Bookstore",
+    "searchDescription": "Tony Aiello built Project Volga before studying digital art or web design. Explore the original PHP and MySQL bookstore and its homemade book slider."
   }
 ]

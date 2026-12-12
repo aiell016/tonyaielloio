@@ -196,11 +196,7 @@ assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pr
 const selectedWork = documents.get('/')
 assert(selectedWork.ids.has('technical-skills'), 'The homepage must showcase technical skills')
 assert(projectIndex.hrefs.includes('/#featured'), 'Projects must link to selected work')
-const featuredSlugs = [
-  'aiela', 'on-the-radar', 'mission-got-your-six',
-  'dj-tonya', 'ccsc-midwest', 'save-the-tigers',
-  'sturtevant-transmission', 'ffxi-clock', 'anne-morse-hambrock'
-]
+const featuredSlugs = ['still-matter-games','aiela','uw-parkside-app-factory']
 const featuredLinks = selectedWork.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {
