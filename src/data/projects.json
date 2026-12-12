@@ -400,7 +400,7 @@
   },
   {
     "slug": "open-arms",
-    "title": "Open Arms",
+    "title": "OA Project",
     "group": "Applications",
     "intro": "The facility requires staff to complete and sign every resident’s checklists by the end of each day for compliance. We digitized the checklists so managers can see what’s still open across the facility and focus their follow-up where it’s needed.",
     "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
@@ -427,13 +427,13 @@
         "site": "dashboard"
       }
     ],
-    "galleryTitle": "Inside Open Arms",
+    "galleryTitle": "Inside OA Project",
     "detail": {
       "title": "A Record Of Each Day’s Checks",
       "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
       "related": "on-the-radar"
     },
-    "searchTitle": "Open Arms Resident Checklist App",
+    "searchTitle": "OA Project Resident Checklist App",
     "searchDescription": "Tony Aiello’s Vue application helps staff track daily resident checklists by location, sign reviews, and look up completed checklists in a searchable archive."
   },
   {
