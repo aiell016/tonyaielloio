@@ -4,7 +4,9 @@
   <header class="page-intro detail-intro">
     <h1><%= project.title %></h1><p><%= project.intro %></p>
   </header>
-  <% if (!['amediaplayer', 'quiz'].includes(project.slug) && project.links.some(link => /^https?:\/\/(?:[^/]+\.)?aiello\.io(?:[/:?#]|$)/i.test(link.url))) { %>
+  <% if (project.slug === 'uw-parkside-app-factory') { %>
+  <p class="closed-banner">Closed</p>
+  <% } else if (!['amediaplayer', 'quiz'].includes(project.slug) && project.links.some(link => /^https?:\/\/(?:[^/]+\.)?aiello\.io(?:[/:?#]|$)/i.test(link.url))) { %>
   <p class="migration-banner">Migration needed</p>
   <% } %>
   <% if (project.slug === 'aiela') { %>

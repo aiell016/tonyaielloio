@@ -192,3 +192,5 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 .migration-banner { margin: 0; padding: .55rem .9rem; background: #ffe3a3; color: #392500; font-weight: 700; }
 .project-page > .migration-banner { margin-block: 0 1rem; border-radius: .4rem; }
 
+
+.closed-banner { display:block; padding:.35rem .8rem; margin:0; background:#453644; color:white; font-weight:700; text-align:center; letter-spacing:.08em; }
