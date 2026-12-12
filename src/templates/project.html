@@ -5,7 +5,7 @@
     <h1><%= project.title %></h1><p><%= project.intro %></p>
   </header>
   <% if (project.slug === 'uw-parkside-app-factory') { %>
-  <p class="closed-banner">Closed</p>
+  <p class="closed-banner">Closed December 2025</p>
   <% } else if (!['amediaplayer', 'quiz'].includes(project.slug) && project.links.some(link => /^https?:\/\/(?:[^/]+\.)?aiello\.io(?:[/:?#]|$)/i.test(link.url))) { %>
   <p class="migration-banner">Migration needed</p>
   <% } %>
