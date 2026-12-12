@@ -10,9 +10,19 @@
       <a href="<%= category.path %>"<% if (category.path === page.path) { %> class="selected" aria-current="page"<% } %>><%= category.label %></a>
       <% } %>
     </nav>
-    <p class="result-count" aria-live="polite"><%= page.projects.length %> projects</p>
+    <% const cards = page.projects.flatMap(project => {
+      if (project.slug !== 'ccsc-midwest') return [project];
+      return project.images.map(image => ({
+        ...project,
+        title: 'CCSC Midwest ' + image.site,
+        intro: 'Program, registration, and conference information for the ' + image.site + ' Midwest computing conference.',
+        images: [image],
+        links: [websiteFor(project, image)]
+      }));
+    }); %>
+    <p class="result-count" aria-live="polite"><%= cards.length %> projects</p>
     <section aria-label="Project gallery" class="cards archive-cards">
-      <% for (const project of page.projects) { %>
+      <% for (const project of cards) { %>
       <%- include('card.html', { project }) %>
       <% } %>
     </section>
