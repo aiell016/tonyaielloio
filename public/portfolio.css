@@ -101,7 +101,7 @@ main { min-height: 65vh; }
   background: radial-gradient(ellipse at 88% 0%, rgb(33 78 80 / 48%), transparent 65%);
   border-bottom: 1px solid var(--line);
 }
-.eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .075em; text-transform: uppercase; font-size: .875rem; }
+.eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .075em; text-transform: uppercase; font-size: 1rem; }
 .hero h1 { margin-block: .6rem 1.2rem; }
 .hero-summary, .page-intro > p { max-width: 62ch; font-size: clamp(1.05rem, 2vw, 1.2rem); }
 .actions { margin-top: 1.55rem; }
@@ -140,7 +140,7 @@ main { min-height: 65vh; }
 .research-story { max-width: 72ch; }
 .research-story h2 { margin-top: 2rem; }
 .research-story p { margin-top: .75rem; }
-.research-story .sources { font-size: .95rem; }
+.research-story .sources { font-size: 1rem; }
 .card-title, .card-description, .card-visit { margin-top: .55rem; }
 .card-title a { color: var(--ink); }
 .card-title { font-size: 1.3rem; letter-spacing: normal; }
@@ -175,7 +175,7 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 
 .publications ol { margin: .75rem 0 0; padding: 0; list-style: none; }
 .publications li + li { margin-top: .75rem; }
-.publication-venue { font-size: .875rem; color: var(--muted); font-weight: 700; }
+.publication-venue { font-size: 1rem; color: var(--muted); font-weight: 700; }
 .publications cite { display: block; line-height: 1.4; font-style: normal; }
 
 .biography { --muted: #eef2f8; }
@@ -186,7 +186,7 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 .biography section { margin-top: 2.35rem; }
 .biography h3 { margin-top: 1.65rem; }
 .biography section p { margin-top: .85rem; }
-.biography .sources { font-size: .9375rem; }
+.biography .sources { font-size: 1rem; }
 
 .migration-banner { margin: 0; padding: .55rem .9rem; background: #ffe3a3; color: #392500; font-weight: 700; }
 .project-page > .migration-banner { margin-block: 0 1rem; border-radius: .4rem; }
@@ -195,3 +195,6 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 .closed-banner { display:block; padding:.35rem .8rem; margin:0; background:#453644; color:white; font-weight:700; text-align:center; letter-spacing:.08em; }
 
 .consulting-hero { padding-block: clamp(2.5rem, 7vw, 6rem); }
+
+body {font-size:1.125rem}
+nav {flex-wrap:wrap}
