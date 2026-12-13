@@ -32,3 +32,23 @@ function refreshCopyrightYear() {
   window.setTimeout(refreshCopyrightYear, midnight - now)
 }
 refreshCopyrightYear()
+
+// Count interest from the public portfolio without instrumenting private applications.
+document.addEventListener('click', event => {
+  if (location.hostname !== 'tony.aiello.io' || navigator.globalPrivacyControl ||
+      navigator.doNotTrack === '1' || typeof window.gtag !== 'function') return
+  const a = event.target.closest?.('a[href]')
+  if (!a) return
+  const u = new URL(a.href, location.href)
+  if (u.protocol !== 'https:' || u.search || u.hash) return
+  let project
+  if (['openarms.stillmatter3d.com', 'oadev.aiello.io'].includes(u.hostname) &&
+      ['/', '/dashboard', '/dashboard/'].includes(u.pathname)) project = 'open_arms'
+  if (u.hostname === 'projectvolga.stillmatter3d.com' && u.pathname === '/') project = 'volga'
+  if (!project) return
+  window.gtag('event', 'portfolio_demo_click', {
+    send_to: 'G-CLH0V84SHG', project_name: project,
+    page_location: 'https://tony.aiello.io/projects/', page_referrer: '',
+    page_title: 'Portfolio project demos'
+  })
+})
