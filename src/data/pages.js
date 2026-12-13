@@ -6,8 +6,8 @@ const projectIndex = projects
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
-  ['/', 'Home'], ['/biography/', 'Biography'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
-  ['/about/', 'About'], [profile.contactUrl, profile.contactLabel]
+  ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
+  ['/about/', 'About'], ['/biography/', 'Biography'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
