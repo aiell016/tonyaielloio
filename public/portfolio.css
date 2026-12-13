@@ -101,7 +101,6 @@ main { min-height: 65vh; }
   background: radial-gradient(ellipse at 88% 0%, rgb(33 78 80 / 48%), transparent 65%);
   border-bottom: 1px solid var(--line);
 }
-.hero-grid { display: grid; grid-template-columns: 1.65fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 8vw, 7rem); }
 .eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .075em; text-transform: uppercase; font-size: .875rem; }
 .hero h1 { margin-block: .6rem 1.2rem; }
 .hero-summary, .page-intro > p { max-width: 62ch; font-size: clamp(1.05rem, 2vw, 1.2rem); }
@@ -171,7 +170,7 @@ figcaption { color: var(--muted); padding-top: .5rem; }
   .main-nav { width: 100%; }
   .menu-ready .menu-toggle { display: block; cursor: pointer; }
   .menu-ready .main-nav:not(.open) { display: none; }
-  .hero-grid, .cards, .skills-grid, .about-grid, .detail-notes { grid-template-columns: minmax(0, 1fr); }
+  .cards, .skills-grid, .about-grid, .detail-notes { grid-template-columns: minmax(0, 1fr); }
 }
 
 .publications ol { margin: .75rem 0 0; padding: 0; list-style: none; }
@@ -195,9 +194,4 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 
 .closed-banner { display:block; padding:.35rem .8rem; margin:0; background:#453644; color:white; font-weight:700; text-align:center; letter-spacing:.08em; }
 
-.consulting-hero {padding-block:clamp(2.5rem,7vw,6rem);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-.bio-feature {display:block;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:1rem;color:#fff;background:#191b31;text-decoration:none}
-.bio-feature img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.bio-feature span {position:absolute;inset:auto 0 0;padding:3rem 1.25rem 1.25rem;background:linear-gradient(transparent,#0c1025 90%);font-size:.95rem}
-.bio-feature strong {display:block;margin-top:.2rem;font-size:1.3rem}
-@media(max-width:760px){.consulting-hero{grid-template-columns:1fr}.bio-feature img{aspect-ratio:16/8}}
+.consulting-hero { padding-block: clamp(2.5rem, 7vw, 6rem); }
