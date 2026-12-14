@@ -84,6 +84,9 @@ function metadata(page, canonical, breadcrumbs) {
 fs.rmSync(dist, { recursive: true, force: true })
 fs.cpSync(path.join(root, 'public'), dist, { recursive: true })
 const css = fs.readFileSync(path.join(dist, 'portfolio.css'))
+const script = fs.readFileSync(path.join(dist, 'site.js'))
+const portfolioScript = '/site-' + createHash('sha256').update(script).digest('hex').slice(0, 16) + '.js'
+fs.writeFileSync(path.join(dist, portfolioScript.slice(1)), script)
 const cssHash = createHash('sha256').update(css).digest('hex').slice(0, 16)
 const portfolioStylesheet = '/portfolio-' + cssHash + '.css'
 fs.writeFileSync(path.join(dist, portfolioStylesheet.slice(1)), css)
@@ -100,7 +103,7 @@ for (const page of [...pages, notFound]) {
   const canonical = page === notFound ? null : siteUrl + page.path
   const breadcrumbs = projectBreadcrumbs(page)
   const html = render({ page, canonical, breadcrumbs, categories, navigation, siteUrl, projects, profile,
-    websiteFor, portfolioStylesheet, shareImage: page.image || defaultImage,
+    websiteFor, portfolioScript, portfolioStylesheet, shareImage: page.image || defaultImage,
     structuredData: metadata(page, canonical, breadcrumbs) })
   const output = path.join(dist, page === notFound ? '404.html' : page.path.slice(1) + 'index.html')
   fs.mkdirSync(path.dirname(output), { recursive: true })
