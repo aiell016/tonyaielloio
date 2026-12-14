@@ -140,11 +140,11 @@
     ],
     "images": [
       {
-        "file": "sturtevant-transmission.webp",
-        "caption": "The shop on Durand Avenue",
-        "alt": "Stone-front Sturtevant Transmission shop and garage doors on Durand Avenue.",
-        "width": 1000,
-        "height": 309
+        "file": "sturtevant-homepage.webp",
+        "caption": "Sturtevant Transmission homepage",
+        "alt": "Sturtevant Transmission homepage showing the shop, phone number, directions and weekday hours.",
+        "width": 1348,
+        "height": 848
       }
     ],
     "galleryTitle": "Website Imagery",
