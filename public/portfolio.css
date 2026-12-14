@@ -198,3 +198,9 @@ figcaption { color: var(--muted); padding-top: .5rem; }
 
 body {font-size:1.125rem}
 nav {flex-wrap:wrap}
+
+.archive-preview { margin: .75rem 1rem; cursor: pointer; }
+dialog.archive-screen { position: fixed; inset: 0; margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; background: #101022; overflow: auto; overscroll-behavior: contain; }
+.archive-screen img { display: block; width: 100%; height: auto; }
+.archive-screen button { position: fixed; top: 1rem; right: 1.5rem; z-index: 1; cursor: pointer; }
+body:has(.archive-screen[open]) { overflow: hidden; }

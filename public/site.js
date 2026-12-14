@@ -52,3 +52,30 @@ document.addEventListener('click', event => {
     page_title: 'Portfolio project demos'
   })
 })
+
+document.querySelectorAll('img[src="/media/dj-tonya-homepage.jpg"]').forEach(photo => {
+  if (!window.HTMLDialogElement) return
+  const trigger = document.createElement('button')
+  trigger.type = 'button'
+  trigger.className = 'button archive-preview'
+  trigger.textContent = 'Full-screen screenshot'
+  const link = photo.closest('a')
+  if (!link) return
+  link.after(trigger)
+  const preview = document.createElement('dialog')
+  preview.className = 'archive-screen'
+  preview.setAttribute('aria-label', 'DJ Tonya homepage screenshot')
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.className = 'button primary'
+  close.textContent = 'Close ×'
+  const copy = photo.cloneNode()
+  copy.loading = 'eager'
+  preview.append(close, copy)
+  document.body.append(preview)
+  trigger.addEventListener('click', () => {
+    preview.showModal()
+    preview.scrollTop = 0
+  })
+  close.addEventListener('click', () => preview.close())
+})

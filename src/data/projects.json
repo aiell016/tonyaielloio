@@ -47,11 +47,11 @@
     ],
     "images": [
       {
-        "file": "dj-tonya.webp",
-        "caption": "DJTonya.net featured image",
-        "alt": "Featured photograph from the DJ Tonya music archive.",
-        "width": 840,
-        "height": 560
+        "file": "dj-tonya-homepage.jpg",
+        "caption": "The DJ Tonya music archive, from the opening photo to the latest posts.",
+        "alt": "DJ Tonya’s homepage with a PrideFest crowd, the Mix Archive, music collections and recent posts.",
+        "width": 1348,
+        "height": 3530
       }
     ],
     "galleryTitle": "Featured Image",
@@ -78,11 +78,11 @@
     ],
     "images": [
       {
-        "file": "still-matter-storefront.webp",
-        "width": 1440,
-        "height": 810,
-        "alt": "Still Matter’s storefront featuring a black and green articulated dragon beside the shop link.",
-        "caption": "The Still Matter storefront features a rotating selection of prints."
+        "file": "still-matter-shop-home.jpg",
+        "width": 1348,
+        "height": 900,
+        "alt": "Still Matter Shop homepage featuring a colorful 3D-printed candy dispenser and shopping categories.",
+        "caption": "The Still Matter storefront and its rotating selection of 3D prints."
       }
     ],
     "galleryTitle": "Storefront",
