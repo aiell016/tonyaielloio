@@ -1,4 +1,4 @@
-<% const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'home' ? 'h3' : 'h2' %>
+<% const homeCard = page.template === 'home'; const homeHighlights = { 'still-matter-games': ['Still Matter Games', 'Explore an arcade of original browser games.'], 'aiela': ['AIELA', 'An AI-powered learning assistant for computer science students.'], 'uw-parkside-app-factory': ['UW–Parkside App Factory', 'A showcase of student-built apps for community organizations.'] }; const highlight = homeCard && homeHighlights[project.slug]; const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'home' ? 'h3' : 'h2' %>
 <article class="work-card<%= image ? '' : ' text-card' %>">
   <% if (project.slug === 'uw-parkside-app-factory') { %>
   <p class="closed-banner">Closed December 2025</p>
@@ -7,15 +7,17 @@
   <% } %>
   <% if (image) { %>
   <a class="card-visual art-<%= project.slug %>" href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= project.title %>. <%= site.label %> (opens in a new tab)">
-    <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="lazy" decoding="async">
+    <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="<%= homeCard ? 'eager' : 'lazy' %>" decoding="async">
   </a>
   <% if (image.credit) { %><small class="image-credit"><%= image.credit %></small><% } %>
   <% } %>
   <div class="card-copy">
-    <p class="eyebrow"><%= project.group %></p>
-    <<%= heading %> class="card-title"><a href="/projects/<%= project.slug %>/" aria-label="<%= project.title %> case study"><%= project.title %></a></<%= heading %>>
-    <p class="card-description"><%= project.intro %></p>
-    <p class="card-technology"><strong>Technologies</strong> <%= project.technology %></p>
+    <% if (!homeCard) { %><p class="eyebrow"><%= project.group %></p><% } %>
+    <<%= heading %> class="card-title"><a href="/projects/<%= project.slug %>/" aria-label="<%= project.title %> case study"><%= highlight ? highlight[0] : project.title %></a></<%= heading %>>
+    <p class="card-description"><%= highlight ? highlight[1] : project.intro %></p>
+    <% if (homeCard) { %>
+    <details class="home-card-tech"><summary>Technologies</summary><p class="card-technology"><%= project.technology %></p></details>
+    <% } else { %><p class="card-technology"><strong>Technologies</strong> <%= project.technology %></p><% } %>
     <%- include('mobile-downloads.html', { project }) %>
     <% if (project.slug === 'ccsc-midwest') { %>
     <nav aria-label="CCSC Midwest conference archives" class="conference-years">

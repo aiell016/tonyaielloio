@@ -219,3 +219,39 @@ dialog.archive-screen { position: fixed; inset: 0; margin: 0; width: 100%; max-w
 .archive-screen img { display: block; width: 100%; height: auto; }
 .archive-screen button { position: fixed; top: 1rem; right: 1.5rem; z-index: 1; cursor: pointer; }
 body:has(.archive-screen[open]) { overflow: hidden; }
+
+
+/* Compact desktop landing page: keep details on the individual project pages. */
+.home-page .consulting-hero { padding-block: clamp(1.1rem, 3vh, 2rem); }
+.home-page .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.6rem); margin-block: .3rem .5rem; letter-spacing: -.035em; }
+.home-page .hero-summary { max-width: none; font-size: 1rem; line-height: 1.45; }
+.home-page .actions { margin-top: .75rem; gap: .85rem; }
+.home-page .home-work { padding-block: 1rem; }
+.home-page .home-work .cards { gap: 1rem; margin-top: .65rem; }
+.home-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; }
+.home-page .work-card { background: rgb(20 35 56 / 76%); border-color: rgb(99 145 170 / 46%); }
+.home-page .work-card .card-copy { padding: .75rem .9rem; }
+.home-page .card-title { margin-top: 0; font-size: 1.15rem; line-height: 1.23; }
+.home-page .card-description { margin-top: .35rem; font-size: 1rem; line-height: 1.4; }
+.home-page .card-visit { margin-top: .4rem; font-size: .95rem; }
+.home-page .closed-banner, .home-page .migration-banner { padding-block: .2rem; font-size: .85rem; letter-spacing: .03em; }
+.home-page .footer-inner { padding-block: .7rem; }
+@media (min-width: 53.001rem) {
+  .home-page main { min-height: 0; }
+  .home-page .header-inner { padding-block: .55rem; }
+  .home-page .home-work .card-visual img { aspect-ratio: 2 / 1; object-position: center top; }
+}
+@media (min-width: 53.001rem) and (max-height: 760px) {
+  .home-page .consulting-hero { padding-block: 1rem; }
+  .home-page .hero h1 { font-size: clamp(1.65rem, 3.2vw, 2.4rem); }
+  .home-page .home-work { padding-block: .8rem; }
+  .home-page .home-work .card-visual img { aspect-ratio: 2.35 / 1; }
+}
+@media (max-width: 53rem) {
+  .home-page .consulting-hero { padding-block: 1.4rem; }
+  .home-page .footer-inner { gap: .6rem; }
+}
+
+.home-card-tech { margin-top: .35rem; font-size: .875rem; line-height: 1.4; color: var(--muted); }
+.home-card-tech summary { cursor: pointer; }
+.home-card-tech .card-technology { margin-top: .25rem; }
