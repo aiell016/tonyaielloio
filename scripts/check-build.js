@@ -62,12 +62,13 @@ for (const page of [...pages, notFound]) {
   descriptions.add(page.description)
   assert(all('meta').some(tag => attr(tag, 'name') === 'description' && attr(tag, 'content') === page.description))
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
-  for (const [label, route] of [['Home', '/'], ['Biography', '/biography/'], ['Consulting', '/consulting/']]) {
+  for (const [label, route] of [['Home', '/'], ['Projects', '/projects/'], ['Skills', '/skills/'], ['About', '/about/'], ['Consulting', '/consulting/']]) {
     const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
     assert(link, 'Missing ' + label + ' menu link on ' + page.path)
     assert.equal(attr(link, 'href'), route)
     assert.equal(attr(link, 'aria-current'), route === page.path ? 'page' : undefined)
   }
+  assert(!elements(mainNav).some(node => node.tagName === 'a' && attr(node, 'href') === '/biography/'), 'Biography must be unlisted')
   const footer = all('footer')[0]
   const year = new Date().getUTCFullYear()
   assert(footer && content(footer).includes('© ' + year + ' Aiello.io'), 'Missing copyright credit on ' + page.path)
@@ -91,7 +92,7 @@ for (const page of [...pages, notFound]) {
     assert(!canonical && all('meta').some(tag => attr(tag, 'name') === 'robots' && attr(tag, 'content') === 'noindex'))
   } else {
     assert.equal(attr(canonical, 'href'), siteUrl + page.path)
-    assert(!all('meta').some(tag => attr(tag, 'name') === 'robots' && /noindex/i.test(attr(tag, 'content'))))
+    assert.equal(all('meta').some(tag => attr(tag, 'name') === 'robots' && /noindex/i.test(attr(tag, 'content'))), !!page.noindex)
     const schema = JSON.parse(content(all('script').find(tag => attr(tag, 'type') === 'application/ld+json')))
     const pageNode = schema['@graph'].find(item => item['@id'] === siteUrl + page.path + '#webpage')
     assert.equal(pageNode.url, siteUrl + page.path)
@@ -100,7 +101,7 @@ for (const page of [...pages, notFound]) {
       assert.equal(pageNode['@type'], 'ProfilePage')
       const subject = schema['@graph'].find(item => item['@id'] === pageNode.mainEntity['@id'])
       assert.equal(subject['@type'], 'Person')
-      assert.equal(subject.url, siteUrl + '/biography/')
+      assert.equal(subject.url, siteUrl + '/about/')
       for (const url of subject.sameAs) assert(hrefs.includes(url), 'Missing public profile link ' + url)
     }
     if (page.project || page.template === 'projects') {
@@ -146,7 +147,7 @@ for (const [route, doc] of documents) {
 }
 const sitemap = fs.readFileSync(fileFor('/sitemap.xml'), 'utf8')
 const listed = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => match[1])
-assert.deepEqual(listed.sort(), pages.map(page => siteUrl + page.path).sort())
+assert.deepEqual(listed.sort(), pages.filter(page => !page.noindex).map(page => siteUrl + page.path).sort())
 for (const project of projects) {
   const entry = sitemap.split('</url>').find(xml => xml.includes('<loc>' + siteUrl + '/projects/' + project.slug + '/</loc>'))
   const images = Array.from(entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g), match => match[1])
@@ -195,7 +196,7 @@ assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pr
 
 const personalHome = documents.get('/')
 assert(personalHome.ids.has('welcome-title'), 'Home must include the personal welcome')
-assert(!personalHome.nodes.some(node => node.tagName === 'article' && attr(node, 'class')?.includes('work-card')), 'Home must not display project cards')
+assert.deepEqual(personalHome.links.filter(link => attr(link.parentNode, 'class') === 'card-title').map(link => attr(link, 'href')), ['aiela', 'open-arms', 'carefinder'].map(slug => '/projects/' + slug + '/'))
 assert(personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'alt')?.includes('Anthony Aiello')), 'Home must include a portrait')
 const selectedWork = documents.get('/consulting/')
 assert(selectedWork.ids.has('technical-skills'), 'Consulting must showcase technical skills')
@@ -213,7 +214,7 @@ for (const route of ['/teaching/', '/research/']) {
 }
 for (const [route, doc] of documents) {
   if (route === '/biography/') continue
-  assert(!/\b(?:teach(?:es|ing|er)?|lecturer|faculty|advising)\b/i.test(content(doc.main)), 'Academic employment copy on ' + route)
+  assert(!doc.hrefs.includes('/biography/'), 'Professional page links to personal biography on ' + route)
 }
 assert(fs.existsSync(fileFor('/.htaccess')))
 process.stdout.write('Verified static pages, links, screenshots, metadata, sitemap and retired routes.\n')

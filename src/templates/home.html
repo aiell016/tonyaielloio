@@ -1,13 +1,21 @@
 <section class="wrap personal-welcome" aria-labelledby="welcome-title">
   <div class="welcome-copy">
-    <h1 id="welcome-title">Hello, I’m Tony.</h1>
-    <p class="welcome-intro">Welcome to my little corner of the web.</p>
-    <p>I’ve spent my life bringing technology, creativity, and people together — from building software to making music and exploring new ideas.</p>
-    <p>I’m glad you’re here. Take a look around and get to know me.</p>
-    <div class="actions"><a href="/about/">A little more about me →</a></div>
+    <p class="eyebrow">Anthony “Tony” Aiello</p>
+    <h1 id="welcome-title">Technology that solves problems. Knowledge that empowers people.</h1>
+    <p class="welcome-intro">Applied AI · Software &amp; Systems · Cybersecurity · Technical Training</p>
+    <p>I bring practical technology experience and a background in computer science education to real-world challenges. I analyze requirements, develop solutions, automate processes, and help people build the skills to use technology with confidence.</p>
+    <p>From developing applications and managing infrastructure to designing hands-on technical instruction, my work connects technology, people, and business needs.</p>
+    <div class="actions"><a class="button primary" href="/projects/">Explore my work</a><a href="/skills/">Technical skills</a><a href="<%= profile.linkedInUrl %>">LinkedIn</a></div>
   </div>
   <figure class="welcome-portrait">
-    <img src="/media/tony-welcome.webp" width="800" height="800" alt="Anthony Aiello waving in front of a roller coaster" decoding="async" fetchpriority="high">
-    
+    <img src="/media/tony-welcome.webp" width="800" height="800" alt="Anthony Aiello" decoding="async" fetchpriority="high">
   </figure>
+</section>
+<section class="wrap home-work" aria-labelledby="featured">
+  <div class="section-head"><h2 id="featured">Selected projects</h2><a href="/projects/">All projects →</a></div>
+  <div class="cards">
+    <% for (const slug of ['aiela', 'open-arms', 'carefinder']) { const project = projects.find(item => item.slug === slug) %>
+      <%- include('card.html', { project }) %>
+    <% } %>
+  </div>
 </section>

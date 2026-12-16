@@ -6,8 +6,8 @@ const projectIndex = projects
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
-  ['/', 'Home'], ['/skills/', 'Skills'], ['/projects/', 'Projects'],
-  ['/biography/', 'Biography'], ['/about/', 'About'], ['/consulting/', 'Consulting'], [profile.contactUrl, profile.contactLabel]
+  ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
+  ['/about/', 'About'], ['/consulting/', 'Consulting'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
@@ -19,17 +19,17 @@ const categories = [
 const pages = [
   { path: '/contact/', template: 'contact', title: 'Contact Anthony Aiello | Software Consulting',
     description: 'Contact Anthony Aiello about software consulting and collaboration, or connect with him on LinkedIn.' },
-  { path: '/', template: 'home', title: 'Welcome | Anthony “Tony” Aiello',
-    description: 'Welcome to Tony Aiello’s personal corner of the web. Get to know his background, creative interests, and journey through technology and music.' },
+  { path: '/', template: 'home', title: 'Anthony Aiello | Technology, Applied AI & Technical Training',
+    description: 'Anthony Aiello brings practical experience in software development, applied AI, cybersecurity, systems administration, and technical education to real-world challenges.' },
   { path: '/consulting/', template: 'consulting', title: 'Technology Consulting | Anthony Aiello',
     description: 'Explore Tony Aiello’s consulting work in applied AI, software development, cloud deployment, and automation. Your first consultation is free and confidential.' },
-  { path: '/biography/', template: 'biography', title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
+  { path: '/biography/', template: 'biography', noindex: true, title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
     description: 'Meet Anthony “Tony” Aiello, UW–Parkside computer science lecturer and Milwaukee’s DJ Tonya. Explore his AI research, software projects, and years at La Cage.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
   { path: '/projects/', template: 'projects', title: 'Software, AI Research & Web Projects | Anthony Aiello', heading: 'Software, Research & Web Projects', projects: projectIndex,
     description: 'Explore the Artificial Intelligence Enhanced Learning Assistant (AIELA), our Vue course planner, and websites for clients and community organizations.' },
   { path: '/about/', template: 'about', title: 'About Anthony Aiello | Software, Systems & Consulting',
-    description: 'Anthony M. Aiello graduated from William Horlick High School in Racine in June 1980. He studied computer science at UW–Parkside and works in software and consulting.' },
+    description: 'Meet Anthony Aiello, a computer science lecturer, technical educator, software developer, and technology consultant with a graduate concentration in cybersecurity and secure software development.' },
   { path: '/skills/', template: 'skills', title: 'AI Research, Technical Skills & Tools | Anthony Aiello',
     description: 'Read our IEEE studies of the Artificial Intelligence Enhanced Learning Assistant (AIELA) and explore Tony Aiello’s work with full-stack software and Linux.',
     papers: [
