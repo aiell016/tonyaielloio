@@ -222,11 +222,11 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 
 
 /* Compact desktop landing page: keep details on the individual project pages. */
-.home-page .consulting-hero { padding-block: clamp(1.1rem, 3vh, 2rem); }
+.home-page .consulting-hero { padding-block: clamp(1.1rem, 3vh, 2rem) .45rem; }
 .home-page .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.6rem); margin-block: .3rem .5rem; letter-spacing: -.035em; }
 .home-page .hero-summary { max-width: none; font-size: 1rem; line-height: 1.45; }
 .home-page .actions { margin-top: .75rem; gap: .85rem; }
-.home-page .home-work { padding-block: 1rem; }
+.home-page .home-work { padding-block: .35rem 1rem; }
 .home-page .home-work .cards { gap: 1rem; margin-top: .65rem; }
 .home-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; }
 .home-page .work-card { background: rgb(20 35 56 / 28%); border-color: rgb(99 145 170 / 55%); }
@@ -249,13 +249,13 @@ body:has(.archive-screen[open]) { overflow: hidden; }
   .home-page .home-work .card-visual img { aspect-ratio: 2 / 1; object-position: center top; }
 }
 @media (min-width: 53.001rem) and (max-height: 760px) {
-  .home-page .consulting-hero { padding-block: 1rem; }
+  .home-page .consulting-hero { padding-block: 1rem .4rem; }
   .home-page .hero h1 { font-size: clamp(1.65rem, 3.2vw, 2.4rem); }
-  .home-page .home-work { padding-block: .8rem; }
+  .home-page .home-work { padding-block: .3rem .8rem; }
   .home-page .home-work .card-visual img { aspect-ratio: 2.35 / 1; }
 }
 @media (max-width: 53rem) {
-  .home-page .consulting-hero { padding-block: 1.4rem; }
+  .home-page .consulting-hero { padding-block: 1.4rem .55rem; }
   .home-page .footer-inner { gap: .6rem; }
 }
 
