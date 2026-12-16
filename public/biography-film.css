@@ -52,3 +52,9 @@
 @media (max-width: 32rem) { .education-photo-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .education-photo-grid img { transition: none; } }
 
+/* Archival photographs are displayed without cropping or reconstructing the originals. */
+.biography-archive-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; margin: 1rem 0; }
+.biography-archive-photos figure { min-width: 0; margin: 0; padding: .5rem; border: 1px solid rgb(178 255 229 / 22%); background: rgb(20 35 56 / 36%); border-radius: .6rem; }
+.biography-archive-photos img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.biography-archive-photos figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.4; color: var(--muted); }
+@media (max-width: 32rem) { .biography-archive-photos { grid-template-columns: 1fr; } }
