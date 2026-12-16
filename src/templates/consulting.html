@@ -10,7 +10,7 @@
 <section class="wrap home-work" aria-labelledby="featured">
   <div class="section-head"><h2 id="featured">Selected work</h2><div class="home-section-links"><a id="technical-skills" href="/skills/">Technical skills →</a><a href="/projects/">All projects →</a></div></div>
   <div class="cards">
-    <% for (const slug of ['still-matter-games','aiela','uw-parkside-app-factory']) { %>
+    <% for (const slug of ['still-matter-games','aiela','open-arms']) { %>
       <% const project = projects.find(item => item.slug === slug) %>
       <%- include('card.html', { project, cardImage: project.images[0] }) %>
     <% } %>
