@@ -95,7 +95,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then break; fi
             sleep 1
           done
-          npm exec --yes --package=playwright@1.65.2 -- playwright screenshot --browser chromium --viewport-size "1200,630" --wait-for-timeout 1500 --reduced-motion reduce http://127.0.0.1:8080/ "$RUNNER_TEMP/portfolio-home-social.jpg"
+          npm exec --yes --package=playwright@1.65.2 -- playwright screenshot --browser chromium --viewport-size "1200,630" --wait-for-timeout 1500 http://127.0.0.1:8080/ "$RUNNER_TEMP/portfolio-home-social.jpg"
           digest="$(sha256sum "$RUNNER_TEMP/portfolio-home-social.jpg" | cut -c1-12)"
           rm -f public/media/portfolio-home-social-*.jpg
           cp "$RUNNER_TEMP/portfolio-home-social.jpg" "public/media/portfolio-home-social-$digest.jpg"
