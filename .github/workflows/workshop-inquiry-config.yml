@@ -1,0 +1,153 @@
+name: Install private workshop inquiry configuration
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/workshop-inquiry-config.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workshop-inquiry-private-config
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment:
+      name: InterServerPreviewTonyAielloio
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the inquiry PHP syntax
+        run: php -l public/workshop-inquiry.php
+      - name: Configure the private workshop inquiry endpoint via authenticated FTPS
+        env:
+          FTPS_USER: ${{ secrets.INTERSERVER_FTPS_USER }}
+          FTPS_PASSWORD: ${{ secrets.INTERSERVER_FTPS_PASSWORD }}
+          WORKSHOP_PRIVATE_CONFIG: ${{ secrets.WORKSHOP_INQUIRY_PRIVATE_CONFIG }}
+        run: |
+          python3 - <<'PY_WORKSHOP'
+          import base64, hashlib, hmac, io, json, os, posixpath, re, secrets, ssl, time
+          from ftplib import FTP_TLS, error_perm
+          from http.cookiejar import CookieJar
+          from urllib.error import HTTPError
+          from urllib.request import Request, build_opener, HTTPCookieProcessor
+          
+          hostname = "tony.aiello.io"
+          raw = os.environ.get("WORKSHOP_PRIVATE_CONFIG", "")
+          try:
+              config = json.loads(raw)
+              assert set(config) == {"site_key", "secret_key", "recipient", "sender"}
+              assert all(isinstance(v, str) for v in config.values())
+              assert re.fullmatch(r"[A-Za-z0-9_-]{10,300}", config["site_key"])
+              assert re.fullmatch(r"[A-Za-z0-9_-]{20,300}", config["secret_key"])
+              for key in ("recipient", "sender"):
+                  assert re.fullmatch(r"[^@\s\r\n]+@[^@\s\r\n]+", config[key]) and len(config[key]) <= 254
+          except (ValueError, TypeError, AssertionError, KeyError):
+              raise SystemExit("Missing or invalid encrypted workshop configuration")
+          payload = base64.b64encode(json.dumps(config, separators=(",", ":")).encode()).decode()
+          php = ("<?php\n"
+                 "$config = json_decode(base64_decode('" + payload + "'), true);\n"
+                 "$config['enabled'] = true;\n"
+                 "$config['state_dir'] = __DIR__ . '/workshop-inquiry-state';\n"
+                 "return $config;\n").encode()
+          expected = hashlib.sha256(php).digest()
+          
+          with FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
+              for attempt in range(1, 4):
+                  try:
+                      ftp.connect("ftp.stillmatter3d.com", 21)
+                      break
+                  except OSError:
+                      ftp.close()
+                      if attempt == 3:
+                          raise SystemExit("InterServer FTPS connection timed out")
+                      time.sleep(attempt * 5)
+              ftp.host = "vda8700.is.cc"
+              ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
+              ftp.prot_p()
+              for target in (f"/{hostname}/public_html", f"/domains/{hostname}/public_html"):
+                  try:
+                      ftp.cwd(target)
+                  except error_perm:
+                      continue
+                  if ftp.pwd().rstrip("/") == target:
+                      break
+                  raise SystemExit("Unexpected public document root")
+              else:
+                  raise SystemExit("Cannot access the verified portfolio document root")
+              parent = posixpath.dirname(ftp.pwd().rstrip("/"))
+              if parent not in (f"/{hostname}", f"/domains/{hostname}"):
+                  raise SystemExit("Refusing to install credentials outside the expected private directory")
+              ftp.cwd(parent)
+              if ftp.pwd().rstrip("/") != parent:
+                  raise SystemExit("Unexpected private destination")
+              names = {posixpath.basename(item.rstrip("/")) for item in ftp.nlst()}
+              state = "workshop-inquiry-state"
+              target = "workshop-inquiry-config.php"
+              if state not in names:
+                  ftp.mkd(state)
+              ftp.sendcmd("SITE CHMOD 700 " + state)
+              # Never overwrite a configuration that was changed independently.
+              if target in names:
+                  actual = hashlib.sha256()
+                  ftp.retrbinary("RETR " + target, actual.update)
+                  if not hmac.compare_digest(actual.digest(), expected):
+                      raise SystemExit("Private configuration already exists and differs; it was not overwritten")
+                  ftp.sendcmd("SITE CHMOD 600 " + target)
+                  print("Private workshop configuration already installed and verified.")
+              else:
+                  temp = ".workshop-inquiry-" + secrets.token_hex(12) + ".tmp"
+                  try:
+                      ftp.storbinary("STOR " + temp, io.BytesIO(b""))
+                      ftp.sendcmd("SITE CHMOD 600 " + temp)
+                      ftp.storbinary("STOR " + temp, io.BytesIO(php))
+                      ftp.sendcmd("SITE CHMOD 600 " + temp)
+                      actual = hashlib.sha256()
+                      ftp.retrbinary("RETR " + temp, actual.update)
+                      if not hmac.compare_digest(actual.digest(), expected):
+                          raise SystemExit("Private configuration transfer verification failed")
+                      ftp.rename(temp, target)
+                      ftp.sendcmd("SITE CHMOD 600 " + target)
+                  finally:
+                      try:
+                          ftp.delete(temp)
+                      except error_perm:
+                          pass
+                  print("Installed and verified the owner-only configuration outside the public document root.")
+          
+          endpoint = f"https://{hostname}/workshop-inquiry.php"
+          opener = build_opener(HTTPCookieProcessor(CookieJar()))
+          def get_ready():
+              request = Request(endpoint, headers={"Accept": "application/json", "Cache-Control": "no-cache"})
+              with opener.open(request, timeout=30) as response:
+                  return json.load(response)
+          try:
+              ready = get_ready()
+          except (HTTPError, ValueError, OSError):
+              raise SystemExit("Private configuration was installed, but the live endpoint did not confirm readiness")
+          if ready.get("ready") is not True or not isinstance(ready.get("csrf"), str) or not hmac.compare_digest(ready.get("siteKey", ""), config["site_key"]):
+              raise SystemExit("Live endpoint did not confirm the expected configuration")
+          print("Live workshop endpoint reports ready; public widget key matches.")
+          # Verify a synthetic request without a valid Turnstile token is rejected before email.
+          probe = {"csrf": ready["csrf"], "website": "", "consent": True, "name": "Security probe", "company": "Test",
+                   "email": "test@example.invalid", "package": "One-week program", "participants": "1",
+                   "delivery": "Remote", "topics": [], "objectives": "Synthetic anti-spam test; no email should be sent.",
+                   "token": ""}
+          request = Request(endpoint, headers={"Content-Type": "application/json", "Origin": f"https://{hostname}"},
+                            data=json.dumps(probe).encode(), method="POST")
+          try:
+              with opener.open(request, timeout=30):
+                  raise SystemExit("Security probe unexpectedly succeeded; investigate before accepting inquiries")
+          except HTTPError as error:
+              result = json.load(error)
+              if error.code != 422 or result.get("message") != "Please complete bot verification.":
+                  raise SystemExit("Security probe did not receive the expected bot-verification rejection")
+          print("Security probe passed: an inquiry lacking valid bot verification was rejected before email.")
+          PY_WORKSHOP
