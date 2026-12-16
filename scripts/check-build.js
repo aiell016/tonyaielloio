@@ -61,6 +61,12 @@ for (const page of [...pages, notFound]) {
   titles.add(page.title)
   descriptions.add(page.description)
   assert(all('meta').some(tag => attr(tag, 'name') === 'description' && attr(tag, 'content') === page.description))
+  for (const [name, expected] of [['og:title', page.title], ['og:description', page.description]]) {
+    assert(all('meta').some(tag => attr(tag, 'property') === name && attr(tag, 'content') === expected), 'Missing social metadata on ' + page.path)
+  }
+  for (const [name, expected] of [['twitter:title', page.title], ['twitter:description', page.description]]) {
+    assert(all('meta').some(tag => attr(tag, 'name') === name && attr(tag, 'content') === expected), 'Missing social metadata on ' + page.path)
+  }
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
   for (const [label, route] of [['Home', '/'], ['Projects', '/projects/'], ['Skills', '/skills/'], ['About', '/about/'], ['Consulting', '/consulting/']]) {
     const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
@@ -97,6 +103,12 @@ for (const page of [...pages, notFound]) {
     const pageNode = schema['@graph'].find(item => item['@id'] === siteUrl + page.path + '#webpage')
     assert.equal(pageNode.url, siteUrl + page.path)
     assert.equal(pageNode.description, page.description)
+    assert.equal(pageNode.inLanguage, 'en-US')
+    if (page.template === 'home') {
+      const subject = schema['@graph'].find(item => item['@id'] === pageNode.about['@id'])
+      assert.equal(subject['@type'], 'Person')
+      for (const skill of ['Linux systems administration', 'Cloud computing', 'Applied artificial intelligence', 'Cybersecurity', 'Technical training']) assert(subject.knowsAbout.includes(skill))
+    }
     if (page.path === '/biography/') {
       assert.equal(pageNode['@type'], 'ProfilePage')
       const subject = schema['@graph'].find(item => item['@id'] === pageNode.mainEntity['@id'])

@@ -16,6 +16,8 @@ const person = {
   alternateName: [profile.name, 'Tony Aiello'], url: siteUrl + '/about/',
   sameAs: [profile.linkedInUrl, profile.facultyUrl],
   jobTitle: 'Computer Science Lecturer',
+  description: 'Computer science lecturer, technology professional and technical educator with practical software development, Linux, cloud computing, cybersecurity and applied AI experience.',
+  knowsAbout: ['Linux systems administration', 'Bash scripting', 'Cloud computing', 'Applied artificial intelligence', 'Cybersecurity', 'Secure software development', 'Database systems', 'Technical training'],
   worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Wisconsin–Parkside', url: 'https://www.uwp.edu/' },
   alumniOf: [
     { '@type': 'HighSchool', name: 'William Horlick High School', url: 'https://www.rusd.org/o/hhs',
@@ -48,9 +50,10 @@ function projectBreadcrumbs(page) {
 function metadata(page, canonical, breadcrumbs) {
   if (!canonical) return null
   const item = { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical,
-    name: page.title, description: page.description, isPartOf: { '@id': website['@id'] } }
+    name: page.title, description: page.description, inLanguage: 'en-US', isPartOf: { '@id': website['@id'] } }
   const graph = [item, website, person]
-  if (page.image) item.image = siteUrl + '/media/' + page.image.file
+  if (page.image) item.primaryImageOfPage = { '@type': 'ImageObject', url: siteUrl + '/media/' + page.image.file, caption: page.image.alt }
+  if (page.template === 'home' || page.template === 'skills') item.about = { '@id': person['@id'] }
   if (page.template === 'biography' || page.template === 'about') {
     item['@type'] = 'ProfilePage'
     item.mainEntity = { '@id': person['@id'] }
