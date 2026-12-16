@@ -1,0 +1,69 @@
+<section class="wrap inner-page workshops-page">
+  <header class="page-intro">
+    <p class="eyebrow">Aiello IO · Summer 2027</p>
+    <h1>Corporate workshops &amp; rates</h1>
+    <p>Hands-on instruction tailored to the technology, people and outcomes that matter to your organization. Develop practical skills, work through real business challenges and leave with a plan your team can use.</p>
+    <p><strong>Proposed summer availability:</strong> May 22–August 22, 2027, subject to final availability and applicable approvals. All workshops run from 9 a.m. to 5 p.m. local time, including lunch and breaks.</p>
+  </header>
+  <section aria-labelledby="packages" class="workshop-section">
+    <h2 id="packages">Choose a program</h2>
+    <p>Starting rates per engagement, in USD. The full-week program is the standard; the weekend retreat is an accelerated alternative.</p>
+    <div class="workshop-rates">
+      <article class="workshop-card">
+        <h3>Weekend retreat</h3><p class="workshop-duration">3 days · Up to 20 participants</p>
+        <p class="workshop-price"><span>Starting at</span>$25,000</p>
+        <ul><li>24 scheduled hours</li><li>Focused guided labs and team activities</li><li>Resource guide and one-hour follow-up</li></ul>
+        <a class="button secondary workshop-cta" data-package="Weekend retreat" href="#inquiry">Inquire about retreat</a>
+      </article>
+      <article class="workshop-card workshop-featured">
+        <h3>One-week program</h3><p class="workshop-duration">5 days · Up to 20 participants</p>
+        <p class="workshop-price"><span>Starting at</span>$35,000</p>
+        <ul><li>40 scheduled hours</li><li>Customized lessons, hands-on labs and team project</li><li>Action plan and one-hour follow-up</li></ul>
+        <a class="button primary workshop-cta" data-package="One-week program" href="#inquiry">Inquire about one week</a>
+      </article>
+      <article class="workshop-card">
+        <h3>Two-week intensive</h3><p class="workshop-duration">10 days · Up to 25 participants</p>
+        <p class="workshop-price"><span>Starting at</span>$65,000</p>
+        <ul><li>80 scheduled hours</li><li>Advanced labs and team project</li><li>Implementation roadmap and two one-hour follow-ups</li></ul>
+        <a class="button secondary workshop-cta" data-package="Two-week intensive" href="#inquiry">Inquire about two weeks</a>
+      </article>
+    </div>
+    <p class="workshop-note">Advanced customization starts at $30,000, $40,000 and $75,000 respectively. Added participants, extended support, implementation, recordings, travel, lodging, venue, approved tools and applicable taxes are separately quoted when relevant.</p>
+  </section>
+  <section class="workshop-section" aria-labelledby="topics">
+    <h2 id="topics">Training built around your team</h2>
+    <div class="workshop-topics"><span>Applied AI &amp; generative AI</span><span>AI workflow automation</span><span>Responsible AI use</span><span>Linux systems administration</span><span>Cloud computing</span><span>Cybersecurity fundamentals</span><span>Secure software development</span></div>
+    <p>Start with a complimentary 20-minute discovery consultation. Follow-on implementation work is separately scoped; no university involvement or endorsement is implied.</p>
+  </section>
+  <section class="workshop-section workshop-inquiry" id="inquiry" aria-labelledby="inquiry-title">
+    <h2 id="inquiry-title">Tell me what your team needs</h2>
+    <p>Submit an inquiry for a tailored proposal. This is not a reservation, agreement or payment request. Please do not include credentials, confidential datasets, protected personal information or proprietary source code.</p>
+    <p id="workshop-status" role="status" aria-live="polite">Online inquiries are being configured. You can still <a href="/contact/">contact me</a> about future availability.</p>
+    <form id="workshop-form" method="post" action="/workshop-inquiry.php" hidden>
+      <div class="workshop-fields">
+        <label>Full name <span>(required)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Organization <span>(required)</span><input name="company" autocomplete="organization" required maxlength="160"></label>
+        <label>Business email <span>(required)</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Workshop format <span>(required)</span><select name="package" required><option value="">Choose a format</option><option>Weekend retreat</option><option>One-week program</option><option>Two-week intensive</option><option>Not sure yet</option></select></label>
+        <label>Estimated participant count <span>(required)</span><input name="participants" type="number" inputmode="numeric" min="1" max="250" required></label>
+        <label>Preferred delivery <span>(required)</span><select name="delivery" required><option value="">Choose delivery</option><option>On-site</option><option>Remote</option><option>Hybrid / discuss</option></select></label>
+        <label>Location / time zone <span>(optional)</span><input name="location" maxlength="180" placeholder="City, state or time zone"></label>
+        <label>Preferred dates <span>(optional)</span><input name="dates" maxlength="180" placeholder="Summer 2027 dates or flexibility"></label>
+        <label>Budget range <span>(optional)</span><select name="budget"><option value="">Select or leave blank</option><option>$25,000–$34,999</option><option>$35,000–$64,999</option><option>$65,000–$99,999</option><option>$100,000+</option><option>Discuss during consultation</option></select></label>
+      </div>
+      <fieldset class="workshop-interest"><legend>Areas of interest (select all that apply)</legend>
+        <% for (const topic of ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Linux systems administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
+      </fieldset>
+      <label>Objectives and expected outcomes <span>(required)</span><textarea name="objectives" required maxlength="2400" rows="5" placeholder="What should participants be able to accomplish when the workshop ends?"></textarea></label>
+      <label>Current skill level and technical environment <span>(optional)</span><textarea name="environment" maxlength="1600" rows="4" placeholder="Experience level, software, platforms, existing workflows or training constraints. Please keep this non-confidential."></textarea></label>
+      <label>Other requirements <span>(optional)</span><textarea name="requirements" maxlength="1200" rows="3" placeholder="Scheduling, custom curriculum, follow-up or other considerations"></textarea></label>
+      <div class="workshop-trap" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="workshop-consent"><input type="checkbox" name="consent" required> I agree that Aiello IO may email or call me about this inquiry. The information I provide will be used to respond to my request.</label>
+      <div id="workshop-captcha"></div>
+      <button class="button primary" id="workshop-submit" type="submit" disabled>Send workshop inquiry</button>
+      <noscript><p>JavaScript is required for the verification-protected form. <a href="/contact/">Contact me directly</a> instead.</p></noscript>
+    </form>
+  </section>
+  <p class="workshop-note"><a href="/consulting/">Back to consulting</a></p>
+</section>

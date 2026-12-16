@@ -295,3 +295,29 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 @media (max-width: 26rem) {
   .skills-grid > section { padding-inline: .85rem; }
 }
+
+/* Dedicated summer workshop and inquiry page. */
+.workshops-page .page-intro{max-width:78ch}
+.workshop-section{margin:2.5rem 0;scroll-margin-top:calc(var(--header-height, 80px) + 1rem)}
+.workshop-section>p,.workshop-note{color:var(--muted)}
+.workshop-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.workshop-card,.workshop-inquiry{border:1px solid var(--line);border-radius:.85rem;background:var(--card-background);padding:clamp(1rem,2.5vw,1.65rem)}
+.workshop-card{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.workshop-card h3,.workshop-card p{margin:0}.workshop-featured{border-color:var(--accent)}
+.workshop-duration{font-size:.92rem;color:var(--muted)}
+.workshop-price{font-size:clamp(2.1rem,4vw,3rem);font-weight:800;line-height:1.08;color:var(--accent);letter-spacing:-.04em}
+.workshop-price span{display:block;font-size:.82rem;letter-spacing:0;color:var(--muted);font-weight:600;margin-bottom:.35rem}
+.workshop-card ul{margin:.3rem 0 1rem;padding-left:1.2rem;color:var(--muted)}.workshop-card li+li{margin-top:.35rem}.workshop-card .button{margin-top:auto}
+.workshop-topics{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}.workshop-topics span{border:1px solid var(--line);border-radius:.5rem;padding:.45rem .75rem;background:var(--card-background)}
+#workshop-form[hidden]{display:none}#workshop-form{margin-top:1.5rem;display:grid;gap:1.25rem}
+.workshop-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#workshop-form label{display:grid;gap:.4rem;font-weight:650}#workshop-form label span{font-size:.82rem;color:var(--muted);font-weight:400}
+#workshop-form input:not([type=checkbox]),#workshop-form select,#workshop-form textarea{font:inherit;color:var(--ink);background:#0b1422;border:1px solid var(--line);border-radius:.4rem;padding:.68rem;width:100%;min-width:0}
+#workshop-form textarea{resize:vertical}#workshop-form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#workshop-form fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width:0}#workshop-form .workshop-interest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+#workshop-form .workshop-interest label,#workshop-form .workshop-consent{display:flex;align-items:flex-start;gap:.55rem;font-weight:400}
+#workshop-form input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--accent);flex:0 0 auto;margin:.25rem 0 0}
+#workshop-form .workshop-trap{position:absolute;left:-10000px;overflow:hidden;width:1px;height:1px}
+#workshop-submit{justify-self:start;cursor:pointer}#workshop-submit:disabled{opacity:.5;cursor:not-allowed}
+#workshop-status{padding:.75rem 1rem;background:rgba(163,245,213,.06);border:1px solid var(--line);border-radius:.5rem}
+@media(max-width:760px){.workshop-rates,.workshop-fields,#workshop-form .workshop-interest{grid-template-columns:1fr}}

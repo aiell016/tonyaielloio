@@ -31,6 +31,8 @@ const pages = [
     image: homePreview ? { ...portfolioCard, file: homePreview } : portfolioCard },
   { path: '/consulting/', template: 'consulting', title: 'Technology Consulting & Technical Training | Anthony Aiello',
     description: 'Explore technical training and technology consulting in Linux, cloud computing, cybersecurity, applied AI, software development, and automation.' },
+  { path: '/consulting/workshops/', template: 'workshops', title: 'Summer 2027 Corporate Workshops & Rates | Aiello IO',
+    description: 'Explore customized three-day, one-week and two-week corporate workshops in AI, automation, Linux, cloud and cybersecurity for summer 2027.' },
   { path: '/biography/', template: 'biography', noindex: true, title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
     description: 'Meet Anthony “Tony” Aiello, UW–Parkside computer science lecturer and Milwaukee’s DJ Tonya. Explore his AI research, software projects, and years at La Cage.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
