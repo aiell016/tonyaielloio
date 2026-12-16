@@ -7,7 +7,7 @@ const projectIndex = projects
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
   ['/', 'Home'], ['/skills/', 'Skills'], ['/projects/', 'Projects'],
-  ['/biography/', 'Biography'], ['/about/', 'About'], [profile.contactUrl, profile.contactLabel]
+  ['/biography/', 'Biography'], ['/about/', 'About'], ['/consulting/', 'Consulting'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
@@ -19,8 +19,10 @@ const categories = [
 const pages = [
   { path: '/contact/', template: 'contact', title: 'Contact Anthony Aiello | Software Consulting',
     description: 'Contact Anthony Aiello about software consulting and collaboration, or connect with him on LinkedIn.' },
-  { path: '/', template: 'home', title: 'Anthony M. Aiello | Applied AI, Software Development & Cybersecurity',
-    description: 'Explore Tony Aiello’s work in applied AI, full-stack development, cloud deployment, and cybersecurity, from classroom research to software for assisted living.' },
+  { path: '/', template: 'home', title: 'Welcome | Anthony “Tony” Aiello',
+    description: 'Welcome to Tony Aiello’s personal corner of the web. Get to know his background, creative interests, and journey through technology and music.' },
+  { path: '/consulting/', template: 'consulting', title: 'Technology Consulting | Anthony Aiello',
+    description: 'Explore Tony Aiello’s consulting work in applied AI, software development, cloud deployment, and automation. Your first consultation is free and confidential.' },
   { path: '/biography/', template: 'biography', title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
     description: 'Meet Anthony “Tony” Aiello, UW–Parkside computer science lecturer and Milwaukee’s DJ Tonya. Explore his AI research, software projects, and years at La Cage.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },

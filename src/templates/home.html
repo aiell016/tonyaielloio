@@ -1,18 +1,13 @@
-<div class="hero">
-  <div class="wrap consulting-hero">
-    <p class="eyebrow">Anthony “Tony” Aiello</p>
-    <h1>You have big ideas. We have smart solutions.</h1>
-    <p class="hero-summary">Let’s make technology work for you.</p>
-    <p class="hero-summary"><strong>First consultation free.</strong> Always confidential. Nothing shared without your permission.</p>
-    <div class="actions"><a class="button primary" href="<%= profile.contactUrl %>" target="_blank" rel="noopener"><%= profile.contactLabel %></a><a href="/projects/">Explore my projects →</a></div>
+<section class="wrap personal-welcome" aria-labelledby="welcome-title">
+  <div class="welcome-copy">
+    <h1 id="welcome-title">Hello, I’m Tony.</h1>
+    <p class="welcome-intro">Welcome to my little corner of the web.</p>
+    <p>I’ve spent my life bringing technology, creativity, and people together — from building software to making music and exploring new ideas.</p>
+    <p>I’m glad you’re here. Take a look around and get to know me.</p>
+    <div class="actions"><a class="button primary" href="/biography/">Get to know me</a><a href="/about/">A little more about me →</a></div>
   </div>
-</div>
-<section class="wrap home-work" aria-labelledby="featured">
-  <div class="section-head"><h2 id="featured">Selected work</h2><div class="home-section-links"><a id="technical-skills" href="/skills/">Technical skills →</a><a href="/projects/">All projects →</a></div></div>
-  <div class="cards">
-    <% for (const slug of ['still-matter-games','aiela','uw-parkside-app-factory']) { %>
-      <% const project = projects.find(item => item.slug === slug) %>
-      <%- include('card.html', { project, cardImage: project.images[0] }) %>
-    <% } %>
-  </div>
+  <figure class="welcome-portrait">
+    <img src="https://appfactory.stillmatter3d.com/wp-content/uploads/2017/12/20171025an_36485.jpg" width="3204" height="4800" alt="Anthony Aiello in his App Factory profile portrait" decoding="async" fetchpriority="high">
+    <figcaption>App Factory portrait, 2017</figcaption>
+  </figure>
 </section>

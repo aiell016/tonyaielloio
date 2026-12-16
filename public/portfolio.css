@@ -226,43 +226,64 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 
 
 /* Compact desktop landing page: keep details on the individual project pages. */
-.home-page .consulting-hero { padding-block: clamp(1.1rem, 3vh, 2rem) .45rem; }
-.home-page .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.6rem); margin-block: .3rem .5rem; letter-spacing: -.035em; }
-.home-page .hero-summary { max-width: none; font-size: 1rem; line-height: 1.45; }
-.home-page .actions { margin-top: .75rem; gap: .85rem; }
-.home-page .home-work { padding-block: .35rem 1rem; }
-.home-page .home-work .cards { gap: 1rem; margin-top: .65rem; }
+.consulting-page .consulting-hero { padding-block: clamp(1.1rem, 3vh, 2rem) .45rem; }
+.consulting-page .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.6rem); margin-block: .3rem .5rem; letter-spacing: -.035em; }
+.consulting-page .hero-summary { max-width: none; font-size: 1rem; line-height: 1.45; }
+.consulting-page .actions { margin-top: .75rem; gap: .85rem; }
+.consulting-page .home-work { padding-block: .35rem 1rem; }
+.consulting-page .home-work .cards { gap: 1rem; margin-top: .65rem; }
 .home-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; }
-.home-page .work-card, .archive-cards .work-card, .skills-grid section, .about-grid .credential { background: rgb(20 35 56 / 28%); border-color: rgb(99 145 170 / 55%); }
-.home-page .work-card .card-copy { padding: .75rem .9rem; background: transparent; }
-:is(.home-page, .archive-cards) .work-card .card-visual { background: transparent; }
-:is(.home-page, .archive-cards) .work-card .card-visual img { opacity: .68; transition: opacity .18s ease; }
-:is(.home-page, .archive-cards) .work-card .card-visual:hover img,
-:is(.home-page, .archive-cards) .work-card .card-visual:focus-visible img { opacity: 1; }
+.consulting-page .work-card, .archive-cards .work-card, .skills-grid section, .about-grid .credential { background: rgb(20 35 56 / 28%); border-color: rgb(99 145 170 / 55%); }
+.consulting-page .work-card .card-copy { padding: .75rem .9rem; background: transparent; }
+:is(.consulting-page, .archive-cards) .work-card .card-visual { background: transparent; }
+:is(.consulting-page, .archive-cards) .work-card .card-visual img { opacity: .68; transition: opacity .18s ease; }
+:is(.consulting-page, .archive-cards) .work-card .card-visual:hover img,
+:is(.consulting-page, .archive-cards) .work-card .card-visual:focus-visible img { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.home-page, .archive-cards) .work-card .card-visual img { transition: none; }
+  :is(.consulting-page, .archive-cards) .work-card .card-visual img { transition: none; }
 }
-.home-page .card-title { margin-top: 0; font-size: 1.15rem; line-height: 1.23; }
-.home-page .card-description { margin-top: .35rem; font-size: 1rem; line-height: 1.4; }
-.home-page .card-visit { margin-top: .4rem; font-size: .95rem; }
-.home-page .closed-banner, .home-page .migration-banner { padding-block: .2rem; font-size: .85rem; letter-spacing: .03em; }
-.home-page .footer-inner { padding-block: .7rem; }
+.consulting-page .card-title { margin-top: 0; font-size: 1.15rem; line-height: 1.23; }
+.consulting-page .card-description { margin-top: .35rem; font-size: 1rem; line-height: 1.4; }
+.consulting-page .card-visit { margin-top: .4rem; font-size: .95rem; }
+.consulting-page .closed-banner, .consulting-page .migration-banner { padding-block: .2rem; font-size: .85rem; letter-spacing: .03em; }
+.consulting-page .footer-inner { padding-block: .7rem; }
 @media (min-width: 53.001rem) {
-  .home-page main { min-height: 0; }
-  .home-page .header-inner { padding-block: .55rem; }
-  .home-page .home-work .card-visual img { aspect-ratio: 2 / 1; object-position: center top; }
+  .consulting-page main { min-height: 0; }
+  .consulting-page .header-inner { padding-block: .55rem; }
+  .consulting-page .home-work .card-visual img { aspect-ratio: 2 / 1; object-position: center top; }
 }
 @media (min-width: 53.001rem) and (max-height: 760px) {
-  .home-page .consulting-hero { padding-block: 1rem .4rem; }
-  .home-page .hero h1 { font-size: clamp(1.65rem, 3.2vw, 2.4rem); }
-  .home-page .home-work { padding-block: .3rem .8rem; }
-  .home-page .home-work .card-visual img { aspect-ratio: 2.35 / 1; }
+  .consulting-page .consulting-hero { padding-block: 1rem .4rem; }
+  .consulting-page .hero h1 { font-size: clamp(1.65rem, 3.2vw, 2.4rem); }
+  .consulting-page .home-work { padding-block: .3rem .8rem; }
+  .consulting-page .home-work .card-visual img { aspect-ratio: 2.35 / 1; }
 }
 @media (max-width: 53rem) {
-  .home-page .consulting-hero { padding-block: 1.4rem .55rem; }
-  .home-page .footer-inner { gap: .6rem; }
+  .consulting-page .consulting-hero { padding-block: 1.4rem .55rem; }
+  .consulting-page .footer-inner { gap: .6rem; }
 }
 
 .home-card-tech { margin-top: .35rem; font-size: .875rem; line-height: 1.4; color: var(--muted); }
 .home-card-tech summary { cursor: pointer; }
 .home-card-tech .card-technology { margin-top: .25rem; }
+
+/* A personal welcome, distinct from the consulting portfolio. */
+.personal-welcome {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center; gap: clamp(1.75rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 7vh, 4rem);
+  min-height: min(60vh, 520px);
+}
+.welcome-copy h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.05em; }
+.welcome-copy p { max-width: 50ch; margin-top: .75rem; }
+.welcome-copy .welcome-intro { color: var(--ink); font-size: clamp(1.15rem, 2.5vw, 1.45rem); }
+.welcome-portrait { width: min(100%, 280px); justify-self: center; text-align: center; }
+.welcome-portrait img {
+  width: 100%; height: auto; aspect-ratio: 3204 / 4800; object-fit: cover;
+  opacity: .76; border: 1px solid rgb(99 145 170 / 70%); border-radius: .8rem;
+}
+.welcome-portrait figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+@media (max-width: 53rem) {
+  .personal-welcome { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 1.6rem 2rem; }
+  .welcome-portrait { width: min(58vw, 240px); }
+}

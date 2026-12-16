@@ -38,7 +38,7 @@
   <% if (structuredData) { %><script type="application/ld+json"><%- structuredData %></script><% } %>
   <script src="<%= portfolioScript %>" defer></script>
 </head>
-<body<% if (page.template === 'home') { %> class="home-page"<% } %>>
+<body<% if (page.template === 'home' || page.template === 'consulting') { %> class="<%= page.template === 'home' ? 'personal-home' : 'consulting-page' %>"<% } %>>
   <div class="ambient-grid" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">

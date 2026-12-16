@@ -62,7 +62,7 @@ for (const page of [...pages, notFound]) {
   descriptions.add(page.description)
   assert(all('meta').some(tag => attr(tag, 'name') === 'description' && attr(tag, 'content') === page.description))
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
-  for (const [label, route] of [['Home', '/'], ['Biography', '/biography/']]) {
+  for (const [label, route] of [['Home', '/'], ['Biography', '/biography/'], ['Consulting', '/consulting/']]) {
     const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
     assert(link, 'Missing ' + label + ' menu link on ' + page.path)
     assert.equal(attr(link, 'href'), route)
@@ -77,7 +77,7 @@ for (const page of [...pages, notFound]) {
   assert(footerNodes.some(node => node.tagName === 'a' && attr(node, 'href') === profile.contactUrl), 'Missing footer contact link on ' + page.path)
   assert(!hrefs.some(href => /^mailto:/i.test(href)), 'Email link on ' + page.path)
   const contactLinks = links.filter(link => attr(link, 'href') === profile.contactUrl)
-  const expectedContactLinks = ['home', 'about', 'contact'].includes(page.template) ? 3 : 2
+  const expectedContactLinks = ['consulting', 'about', 'contact'].includes(page.template) ? 3 : 2
   assert.equal(contactLinks.length, expectedContactLinks, 'Missing contact link on ' + page.path)
   for (const link of contactLinks) {
     assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
@@ -193,9 +193,13 @@ for (const name of ['autoplay', 'muted', 'loop', 'playsinline']) assert.equal(at
 const filmSources = film.childNodes.filter(node => node.tagName === 'source')
 assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pride.mp4', '/media/la-cage-pride.webm'])
 
-const selectedWork = documents.get('/')
-assert(selectedWork.ids.has('technical-skills'), 'The homepage must showcase technical skills')
-assert(projectIndex.hrefs.includes('/#featured'), 'Projects must link to selected work')
+const personalHome = documents.get('/')
+assert(personalHome.ids.has('welcome-title'), 'Home must include the personal welcome')
+assert(!personalHome.nodes.some(node => node.tagName === 'article' && attr(node, 'class')?.includes('work-card')), 'Home must not display project cards')
+assert(personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'alt')?.includes('Anthony Aiello')), 'Home must include a portrait')
+const selectedWork = documents.get('/consulting/')
+assert(selectedWork.ids.has('technical-skills'), 'Consulting must showcase technical skills')
+assert(projectIndex.hrefs.includes('/consulting/#featured'), 'Projects must link to selected work')
 const featuredSlugs = ['still-matter-games','aiela','uw-parkside-app-factory']
 const featuredLinks = selectedWork.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))

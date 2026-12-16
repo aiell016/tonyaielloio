@@ -1,0 +1,18 @@
+<div class="hero">
+  <div class="wrap consulting-hero">
+    <p class="eyebrow">Anthony “Tony” Aiello</p>
+    <h1>You have big ideas. We have smart solutions.</h1>
+    <p class="hero-summary">Let’s make technology work for you.</p>
+    <p class="hero-summary"><strong>First consultation free.</strong> Always confidential. Nothing shared without your permission.</p>
+    <div class="actions"><a class="button primary" href="<%= profile.contactUrl %>" target="_blank" rel="noopener"><%= profile.contactLabel %></a><a href="/projects/">Explore my projects →</a></div>
+  </div>
+</div>
+<section class="wrap home-work" aria-labelledby="featured">
+  <div class="section-head"><h2 id="featured">Selected work</h2><div class="home-section-links"><a id="technical-skills" href="/skills/">Technical skills →</a><a href="/projects/">All projects →</a></div></div>
+  <div class="cards">
+    <% for (const slug of ['still-matter-games','aiela','uw-parkside-app-factory']) { %>
+      <% const project = projects.find(item => item.slug === slug) %>
+      <%- include('card.html', { project, cardImage: project.images[0] }) %>
+    <% } %>
+  </div>
+</section>
