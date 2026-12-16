@@ -2,7 +2,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { createHash } = require('node:crypto')
 const ejs = require('ejs')
-const { pages, notFound, categories, navigation, siteUrl } = require('../src/data/pages')
+const { pages, portfolioCard, notFound, categories, navigation, siteUrl } = require('../src/data/pages')
 const projects = require('../src/data/projects.json')
 const profile = require('../src/data/profile')
 
@@ -105,12 +105,23 @@ for (const [packageName, files] of Object.entries(fonts)) {
 for (const page of [...pages, notFound]) {
   const canonical = page === notFound ? null : siteUrl + page.path
   const breadcrumbs = projectBreadcrumbs(page)
-  const html = render({ page, canonical, breadcrumbs, categories, navigation, siteUrl, projects, profile,
-    websiteFor, portfolioScript, portfolioStylesheet, shareImage: page.image || defaultImage,
-    structuredData: metadata(page, canonical, breadcrumbs) })
+  const renderPage = current => render({
+    page: current, canonical, breadcrumbs, categories, navigation, siteUrl, projects, profile,
+    websiteFor, portfolioScript, portfolioStylesheet, shareImage: current.image || defaultImage,
+    structuredData: metadata(current, canonical, breadcrumbs)
+  })
+  const html = renderPage(page)
   const output = path.join(dist, page === notFound ? '404.html' : page.path.slice(1) + 'index.html')
   fs.mkdirSync(path.dirname(output), { recursive: true })
   fs.writeFileSync(output, html)
+  if (page.path === '/') {
+    // A separate Open Graph URL gives new shares a fresh preview. The rendered
+    // homepage and its search canonical stay the same at both addresses.
+    const share = { ...page, noindex: true, socialUrl: siteUrl + '/portfolio/', image: portfolioCard }
+    const folder = path.join(dist, 'portfolio')
+    fs.mkdirSync(folder, { recursive: true })
+    fs.writeFileSync(path.join(folder, 'index.html'), renderPage(share))
+  }
 }
 const urls = pages.filter(page => !page.noindex).map(page => {
   const images = (page.project?.images || []).map(image =>

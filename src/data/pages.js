@@ -3,6 +3,8 @@ const profile = require('./profile')
 const fs = require('node:fs')
 const path = require('node:path')
 
+// Keep the approved, inset screenshot for Facebook shares and for local builds.
+const portfolioCard = { file: 'portfolio-share-7b94180f37d0.jpg', alt: 'Anthony Aiello’s portfolio homepage showing his introduction and selected projects.', width: 1200, height: 630 }
 // CI captures the current rendered homepage and names it by content hash.
 const homePreview = fs.readdirSync(path.join(__dirname, '../../public/media')).find(file => /^portfolio-home-social-[a-f0-9]{12}\.jpg$/.test(file))
 
@@ -26,7 +28,7 @@ const pages = [
     description: 'Connect with Anthony Aiello about technical training, cybersecurity, cloud computing, applied AI, software development, and consulting.' },
   { path: '/', template: 'home', title: 'Anthony Aiello | Linux, Cloud, AI & Technical Training',
     description: 'Computer science lecturer and technology professional with hands-on experience in Linux systems administration, cloud computing, AI, cybersecurity, and training.',
-    image: homePreview ? { file: homePreview, alt: 'Anthony Aiello’s portfolio homepage showing his introduction and selected projects.', width: 1200, height: 630 } : projects.find(project => project.slug === 'open-arms').images[0] },
+    image: homePreview ? { ...portfolioCard, file: homePreview } : portfolioCard },
   { path: '/consulting/', template: 'consulting', title: 'Technology Consulting & Technical Training | Anthony Aiello',
     description: 'Explore technical training and technology consulting in Linux, cloud computing, cybersecurity, applied AI, software development, and automation.' },
   { path: '/biography/', template: 'biography', noindex: true, title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
@@ -71,4 +73,4 @@ const notFound = {
   path: '/404.html', template: 'not-found', title: 'Page Not Found | Tony Aiello',
   description: 'Find a project or return to Anthony Aiello’s portfolio.'
 }
-module.exports = { siteUrl, pages, notFound, categories, navigation }
+module.exports = { siteUrl, portfolioCard, pages, notFound, categories, navigation }

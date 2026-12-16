@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { parse } = require('parse5')
-const { pages, notFound, siteUrl, categories } = require('../src/data/pages')
+const { pages, portfolioCard, notFound, siteUrl, categories } = require('../src/data/pages')
 const profile = require('../src/data/profile')
 const projects = require('../src/data/projects.json')
 const dist = path.resolve(__dirname, '../dist')
@@ -23,6 +23,28 @@ function content(node) {
 function fileFor(urlPath) {
   return path.join(dist, urlPath.endsWith('/') ? urlPath + 'index.html' : urlPath)
 }
+for (const route of ['/', '/portfolio/']) {
+  const html = fs.readFileSync(fileFor(route), 'utf8')
+  const nodes = elements(parse(html))
+  const meta = key => nodes.filter(n => n.tagName === 'meta' &&
+    (attr(n, 'property') || attr(n, 'name')) === key).map(n => attr(n, 'content'))
+  const image = siteUrl + '/media/' + (route === '/' ? pages.find(p => p.path === '/').image : portfolioCard).file
+  assert.deepEqual(meta('og:url'), [siteUrl + route])
+  assert.deepEqual(meta('og:image'), [image])
+  assert.deepEqual(meta('og:image:secure_url'), [image])
+  assert.deepEqual(meta('twitter:image'), [image])
+  assert.deepEqual(meta('og:image:type'), ['image/jpeg'])
+  assert.deepEqual(meta('og:image:width'), ['1200'])
+  assert.deepEqual(meta('og:image:height'), ['630'])
+  assert.match(image, /\/media\/portfolio-(home-social|share)-[a-f0-9]{12}\.jpg$/)
+  assert(fs.existsSync(fileFor(new URL(image).pathname)))
+  assert.equal(attr(nodes.find(n => attr(n, 'rel') === 'canonical'), 'href'), siteUrl + '/')
+  if (route === '/portfolio/') {
+    assert.deepEqual(meta('robots'), ['noindex, follow'])
+    assert.equal(html.split('</head>')[1], fs.readFileSync(fileFor('/'), 'utf8').split('</head>')[1])
+  }
+}
+
 function enclosingLink(node) {
   for (let parent = node.parentNode; parent; parent = parent.parentNode) {
     if (parent.tagName === 'a') return parent
