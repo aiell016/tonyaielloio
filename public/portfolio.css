@@ -8,6 +8,7 @@
   color-scheme: dark;
   --bg: #0b1422;
   --panel: #142338;
+  --card-background: rgb(20 35 56 / 85%);
   --ink: #f5f8ff;
   --muted: #b8c8da;
   --accent: #a3f5d5;
@@ -136,7 +137,7 @@ main { min-height: 65vh; }
 .primary:hover, .filters .selected:hover { background: rgb(163 245 213 / 26%); color: var(--ink); }
 
 .hero-skills, .credential, .skills-grid section {
-  border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); padding: clamp(1.15rem, 4vw, 2rem);
+  border: 1px solid var(--line); border-radius: .85rem; background: var(--card-background); padding: clamp(1.15rem, 4vw, 2rem);
 }
 .hero-skills dl { margin: 1rem 0 0; }
 .hero-skills dt { font-weight: 750; line-height: 1.35; }
@@ -153,7 +154,7 @@ main { min-height: 65vh; }
 .tools-section { margin-top: clamp(2.5rem, 6vw, 4rem); }
 .tools-section > h2 { margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
 .bio p, .credential p, .skills-grid p, .detail-notes p, .project-context p { margin-top: .75rem; }
-.work-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
+.work-card { overflow: hidden; background: var(--card-background); border: 1px solid var(--line); border-radius: .85rem; }
 .card-visual { display: block; background: #23364d; }
 .card-visual:focus-visible { outline-offset: -4px; }
 .card-visual img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
@@ -238,7 +239,7 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 .consulting-page .home-work { padding-block: .35rem 1rem; }
 .consulting-page .home-work .cards { gap: 1rem; margin-top: .65rem; }
 .home-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; }
-.consulting-page .work-card, .archive-cards .work-card, .skills-grid section, .about-grid .credential { background: rgb(20 35 56 / 28%); border-color: rgb(99 145 170 / 55%); }
+.consulting-page .work-card, .archive-cards .work-card, .skills-grid section, .about-grid .credential { border-color: rgb(99 145 170 / 55%); }
 .consulting-page .work-card .card-copy { padding: .75rem .9rem; background: transparent; }
 :is(.consulting-page, .archive-cards) .work-card .card-visual { background: transparent; }
 :is(.consulting-page, .archive-cards) .work-card .card-visual img { opacity: .68; transition: opacity .18s ease; }
