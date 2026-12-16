@@ -200,7 +200,7 @@ assert(personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'alt
 const selectedWork = documents.get('/consulting/')
 assert(selectedWork.ids.has('technical-skills'), 'Consulting must showcase technical skills')
 assert(projectIndex.hrefs.includes('/consulting/#featured'), 'Projects must link to selected work')
-const featuredSlugs = ['still-matter-games','aiela','open-arms']
+const featuredSlugs = ['still-matter-games','aiela','uw-parkside-app-factory']
 const featuredLinks = selectedWork.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
 assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
 for (const slug of featuredSlugs) {

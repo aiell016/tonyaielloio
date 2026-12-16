@@ -33,35 +33,41 @@
     "searchDescription": "Explore Tony Aiello’s browser arcade, from the Goose on Glass preview to Mahjong, vector tunnels, slots, and Blackjack."
   },
   {
-    "slug": "dj-tonya",
-    "title": "DJ Tonya",
+    "slug": "mission-got-your-six",
+    "title": "Mission Got Your Six",
     "group": "Web",
-    "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
-    "technology": "WordPress with a Poseidon child theme and MetaSlider for slideshows.",
-    "story": "We built DJTonya.net so listeners can revisit DJ Tonya’s mixes, from the music videos to the numbered CD volumes and mixtapes.",
+    "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
+    "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
+    "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
     "links": [
       {
-        "label": "Explore the music archive",
-        "url": "https://djtonya.net/"
+        "label": "Visit Mission Got Your Six",
+        "url": "https://missiongotyoursix.org/"
       }
     ],
     "images": [
       {
-        "file": "dj-tonya-homepage.jpg",
-        "caption": "The DJ Tonya music archive, from the opening photo to the latest posts.",
-        "alt": "DJ Tonya’s homepage with a PrideFest crowd, the Mix Archive, music collections and recent posts.",
-        "width": 1348,
-        "height": 3530
+        "file": "mission-home.webp",
+        "caption": "Original homepage",
+        "alt": "Mission Got Your Six homepage featuring the organization’s name and a parachutist in flight.",
+        "width": 1582,
+        "height": 735
+      },
+      {
+        "file": "mission-programs.webp",
+        "caption": "Original site design",
+        "alt": "An interior view of the early site with its navigation and military imagery.",
+        "width": 1584,
+        "height": 735
       }
     ],
-    "galleryTitle": "Featured Image",
     "detail": {
-      "title": "Finding Music In The Archive",
-      "body": "Listeners can browse individual mixes and mixtapes or explore playlists organized around favorites and Hall of Fame selections.",
-      "related": "gear-blabs"
+      "title": "Keeping A Community Project Online",
+      "body": "Nick and Tony met during Tony’s student internship. Nick’s events brought veterans and first responders together, and we wanted people to be able to find that work. Former classmates built the first version. More people joined in 2021, and continued hosting has kept the site available across teams.",
+      "related": "ccsc-midwest"
     },
-    "searchTitle": "DJ Tonya Music Archive",
-    "searchDescription": "Explore Tony Aiello’s DJ Tonya website, a music archive for video mixes, mixtapes, and curated playlists."
+    "searchTitle": "Mission Got Your Six: Veterans’ Nonprofit Website",
+    "searchDescription": "Mission Got Your Six launched in 2019 to support veterans and first responders. Tony Aiello documents the volunteer team, site launch, and donated hosting."
   },
   {
     "slug": "still-matter",
@@ -191,42 +197,42 @@
     "galleryTitle": "A conversation with the prototype"
   },
   {
-    "slug": "open-arms",
-    "title": "OA Project",
-    "group": "Applications",
-    "intro": "The facility requires staff to complete and sign every resident’s checklists by the end of each day for compliance. We digitized the checklists so managers can see what’s still open across the facility and focus their follow-up where it’s needed.",
-    "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
-    "story": "Tracking sign-offs for every resident was a daily burden for managers. We grouped residents by location on one dashboard. During daily rounds, staff complete Home and Fire, Home Repairs Needed, and Body Check for each resident. They sign each review separately. A resident’s row turns green when all checklists are signed, and staff can still flag individual issues for follow-up.",
+    "slug": "uw-parkside-app-factory",
+    "title": "UW–Parkside App Factory",
+    "group": "Web",
+    "intro": "At UW–Parkside’s App Factory, student teams built apps for community organizations. I built the website that showcased their work and coordinated the team photo shoot with A. Nepper Photography.",
+    "technology": "WordPress with the Colibri theme.",
+    "story": "The App Factory brought community organizations and student developers together. Its website showcased completed apps and invited organizations to propose projects for student teams. The original homepage dates to December 2017, and I continued working on it through graduate school. The App Factory closed in December 2025 when Tim Knautz, who co-directed the program, retired. The university did not plan to appoint a successor. At the time, the plan was to rebrand the program as an AI center.",
     "links": [
       {
-        "id": "dashboard",
-        "label": "Open the dashboard",
-        "url": "https://oadev.aiello.io/dashboard"
+        "id": "website",
+        "label": "Visit my App Factory portfolio",
+        "url": "https://appfactory.stillmatter3d.com/"
       },
       {
-        "id": "login",
-        "label": "Staff login",
-        "url": "https://oadev.aiello.io/login"
+        "id": "team",
+        "label": "View the 2017 App Factory team photo",
+        "url": "/media/app-factory-team.webp"
       }
     ],
     "images": [
       {
-        "file": "open-arms-dashboard.webp",
-        "caption": "Signed and unsigned daily checklists and manager contacts, shown with fictional records",
-        "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
-        "width": 1440,
-        "height": 900,
-        "site": "dashboard"
+        "file": "app-factory-team.webp",
+        "caption": "App Factory team at UW–Parkside, October 25, 2017. Photo by A. Nepper Photography.",
+        "alt": "App Factory team members gather around two laptops in the UW–Parkside lab.",
+        "width": 1280,
+        "height": 556,
+        "site": "website"
       }
     ],
-    "galleryTitle": "Inside OA Project",
+    "galleryTitle": "Team photography",
     "detail": {
-      "title": "A Record Of Each Day’s Checks",
-      "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
+      "title": "Bringing the team together",
+      "body": "We coordinated schedules so the students could gather in the lab for one session. Tony arranged the shoot with the campus photographer. A. Nepper Photography took the photographs.",
       "related": "on-the-radar"
     },
-    "searchTitle": "OA Project Resident Checklist App",
-    "searchDescription": "Tony Aiello’s Vue application helps staff track daily resident checklists by location, sign reviews, and look up completed checklists in a searchable archive."
+    "searchTitle": "UW–Parkside App Factory Website",
+    "searchDescription": "Tony Aiello built the UW–Parkside App Factory website as a student and organized the team photo shoot with A. Nepper Photography in 2017."
   },
   {
     "slug": "ccsc-midwest",
@@ -324,41 +330,35 @@
     "searchDescription": "Explore Tony Aiello’s nationwide CareFinder directory. Search 6,213 hospital listings by ZIP code or current location using Vue, Express, and MongoDB Atlas."
   },
   {
-    "slug": "mission-got-your-six",
-    "title": "Mission Got Your Six",
+    "slug": "dj-tonya",
+    "title": "DJ Tonya",
     "group": "Web",
-    "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
-    "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
-    "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
+    "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
+    "technology": "WordPress with a Poseidon child theme and MetaSlider for slideshows.",
+    "story": "We built DJTonya.net so listeners can revisit DJ Tonya’s mixes, from the music videos to the numbered CD volumes and mixtapes.",
     "links": [
       {
-        "label": "Visit Mission Got Your Six",
-        "url": "https://missiongotyoursix.org/"
+        "label": "Explore the music archive",
+        "url": "https://djtonya.net/"
       }
     ],
     "images": [
       {
-        "file": "mission-home.webp",
-        "caption": "Original homepage",
-        "alt": "Mission Got Your Six homepage featuring the organization’s name and a parachutist in flight.",
-        "width": 1582,
-        "height": 735
-      },
-      {
-        "file": "mission-programs.webp",
-        "caption": "Original site design",
-        "alt": "An interior view of the early site with its navigation and military imagery.",
-        "width": 1584,
-        "height": 735
+        "file": "dj-tonya-homepage.jpg",
+        "caption": "The DJ Tonya music archive, from the opening photo to the latest posts.",
+        "alt": "DJ Tonya’s homepage with a PrideFest crowd, the Mix Archive, music collections and recent posts.",
+        "width": 1348,
+        "height": 3530
       }
     ],
+    "galleryTitle": "Featured Image",
     "detail": {
-      "title": "Keeping A Community Project Online",
-      "body": "Nick and Tony met during Tony’s student internship. Nick’s events brought veterans and first responders together, and we wanted people to be able to find that work. Former classmates built the first version. More people joined in 2021, and continued hosting has kept the site available across teams.",
-      "related": "ccsc-midwest"
+      "title": "Finding Music In The Archive",
+      "body": "Listeners can browse individual mixes and mixtapes or explore playlists organized around favorites and Hall of Fame selections.",
+      "related": "gear-blabs"
     },
-    "searchTitle": "Mission Got Your Six: Veterans’ Nonprofit Website",
-    "searchDescription": "Mission Got Your Six launched in 2019 to support veterans and first responders. Tony Aiello documents the volunteer team, site launch, and donated hosting."
+    "searchTitle": "DJ Tonya Music Archive",
+    "searchDescription": "Explore Tony Aiello’s DJ Tonya website, a music archive for video mixes, mixtapes, and curated playlists."
   },
   {
     "slug": "amediaplayer",
@@ -496,42 +496,42 @@
     "searchDescription": "On the Radar maps course choices to degree requirements with a radar chart. Tony Aiello built the Vue site for his team’s course-planning prototype."
   },
   {
-    "slug": "uw-parkside-app-factory",
-    "title": "UW–Parkside App Factory",
-    "group": "Web",
-    "intro": "At UW–Parkside’s App Factory, student teams built apps for community organizations. I built the website that showcased their work and coordinated the team photo shoot with A. Nepper Photography.",
-    "technology": "WordPress with the Colibri theme.",
-    "story": "The App Factory brought community organizations and student developers together. Its website showcased completed apps and invited organizations to propose projects for student teams. The original homepage dates to December 2017, and I continued working on it through graduate school. The App Factory closed in December 2025 when Tim Knautz, who co-directed the program, retired. The university did not plan to appoint a successor. At the time, the plan was to rebrand the program as an AI center.",
+    "slug": "open-arms",
+    "title": "OA Project",
+    "group": "Applications",
+    "intro": "The facility requires staff to complete and sign every resident’s checklists by the end of each day for compliance. We digitized the checklists so managers can see what’s still open across the facility and focus their follow-up where it’s needed.",
+    "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
+    "story": "Tracking sign-offs for every resident was a daily burden for managers. We grouped residents by location on one dashboard. During daily rounds, staff complete Home and Fire, Home Repairs Needed, and Body Check for each resident. They sign each review separately. A resident’s row turns green when all checklists are signed, and staff can still flag individual issues for follow-up.",
     "links": [
       {
-        "id": "website",
-        "label": "Visit my App Factory portfolio",
-        "url": "https://appfactory.stillmatter3d.com/"
+        "id": "dashboard",
+        "label": "Open the dashboard",
+        "url": "https://oadev.aiello.io/dashboard"
       },
       {
-        "id": "team",
-        "label": "View the 2017 App Factory team photo",
-        "url": "/media/app-factory-team.webp"
+        "id": "login",
+        "label": "Staff login",
+        "url": "https://oadev.aiello.io/login"
       }
     ],
     "images": [
       {
-        "file": "app-factory-team.webp",
-        "caption": "App Factory team at UW–Parkside, October 25, 2017. Photo by A. Nepper Photography.",
-        "alt": "App Factory team members gather around two laptops in the UW–Parkside lab.",
-        "width": 1280,
-        "height": 556,
-        "site": "website"
+        "file": "open-arms-dashboard.webp",
+        "caption": "Signed and unsigned daily checklists and manager contacts, shown with fictional records",
+        "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
+        "width": 1440,
+        "height": 900,
+        "site": "dashboard"
       }
     ],
-    "galleryTitle": "Team photography",
+    "galleryTitle": "Inside OA Project",
     "detail": {
-      "title": "Bringing the team together",
-      "body": "We coordinated schedules so the students could gather in the lab for one session. Tony arranged the shoot with the campus photographer. A. Nepper Photography took the photographs.",
+      "title": "A Record Of Each Day’s Checks",
+      "body": "The PHP API stores the resident, reviewer, and date in a relational database. It saves the answers as JSON so a form like Body Check can group observations by body area. Each sign-off preserves the answers as entered, even if the template changes later. Staff can filter the archive by resident or date and export CSV or JSON.",
       "related": "on-the-radar"
     },
-    "searchTitle": "UW–Parkside App Factory Website",
-    "searchDescription": "Tony Aiello built the UW–Parkside App Factory website as a student and organized the team photo shoot with A. Nepper Photography in 2017."
+    "searchTitle": "OA Project Resident Checklist App",
+    "searchDescription": "Tony Aiello’s Vue application helps staff track daily resident checklists by location, sign reviews, and look up completed checklists in a searchable archive."
   },
   {
     "slug": "anne-morse-hambrock",
