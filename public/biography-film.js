@@ -40,6 +40,6 @@ filmToggle.addEventListener('click', () => {
 motionPreference.addEventListener('change', applyMotionPreference)
 
 filmToggle.hidden = false
-filmLink.hidden = true
+filmLink.hidden = false
 if (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showFilmLink()
 else applyMotionPreference()
