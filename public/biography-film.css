@@ -38,3 +38,16 @@
   .biography-screen, .biography .playback-toggle, .biography .film-link { display: none; }
   .biography, .biography p, .biography a { color: black; }
 }
+
+/* Personal education photographs: archival originals with gentle display-only tonal correction. */
+.education-photo-grid { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: start; }
+.education-photo-grid li { min-width: 0; }
+.education-photo-grid figure { margin: 0; padding: .55rem; border: 1px solid rgb(178 255 229 / 22%); border-radius: .65rem; background: rgb(20 35 56 / 36%); }
+.education-photo-grid a { display: block; }
+.education-photo-grid img { display: block; width: 100%; height: auto; border-radius: .35rem; opacity: .92; filter: brightness(1.035) contrast(1.065) saturate(1.05); transition: opacity .2s ease; }
+.education-photo-grid li:nth-child(3) img { filter: brightness(.98) contrast(.98) saturate(1.03); }
+.education-photo-grid li:first-child, .education-photo-grid li:nth-child(4) { grid-column: 1 / -1; }
+.education-photo-grid a:hover img, .education-photo-grid a:focus-visible img { opacity: 1; }
+.education-photo-grid figcaption { margin-top: .55rem; font-size: .92rem; line-height: 1.4; color: var(--muted); }
+@media (max-width: 32rem) { .education-photo-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .education-photo-grid img { transition: none; } }
