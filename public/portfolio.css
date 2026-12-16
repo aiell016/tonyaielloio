@@ -27,28 +27,33 @@ body {
 body::before {
   content: "";
   position: fixed;
-  z-index: -2;
+  z-index: -3;
   inset: 0;
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 18%, #12304b 0%, #0a1b2d 42%, #071321 78%);
 }
-.ambient-grid {
+/* Keep static grid paint independent of the animated particle compositor. */
+body::after, .ambient-grid {
   position: fixed;
-  z-index: -1;
   pointer-events: none;
   inset: 38% -100% auto;
   height: 65vh;
   transform-origin: 50% 0;
   transform: perspective(75vh) rotateX(55deg);
   --grid-step: 64px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
+}
+body::after {
+  content: "";
+  z-index: -2;
   background-image:
     linear-gradient(rgba(86, 205, 237, .20) 1px, transparent 1px),
     linear-gradient(90deg, rgba(86, 205, 237, .20) 1px, transparent 1px);
   background-size: var(--grid-step) var(--grid-step);
   background-position: 0 0, calc(50% + var(--grid-step) / 2) 0;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
 }
+.ambient-grid { z-index: -1; }
 .grid-particle {
   position: absolute;
   top: .5px;
@@ -60,7 +65,7 @@ body::before {
   will-change: transform;
 }
 @media (max-width: 760px) {
-  .ambient-grid {
+  body::after, .ambient-grid {
     inset: 45% -160% auto;
     --grid-step: 48px;
     opacity: .8;
@@ -70,7 +75,7 @@ body::before {
   .grid-particle { display: none; }
 }
 @media print {
-  body::before, .ambient-grid { display: none; }
+  body::before, body::after, .ambient-grid { display: none; }
 }
 
 a { color: var(--accent); text-underline-offset: .2em; }
