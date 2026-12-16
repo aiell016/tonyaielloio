@@ -53,6 +53,7 @@
         <% for (const [path, label] of navigation) { %>
         <a href="<%= path %>"<% if (path === profile.contactUrl) { %> target="_blank" rel="noopener"<% } else if (page.path === path) { %> aria-current="page"<% } else if (path !== '/' && page.path.startsWith(path)) { %> aria-current="location"<% } %>><%= label %></a>
         <% } %>
+        <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
       </nav>
     </div>
   </header>
