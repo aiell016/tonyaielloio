@@ -170,7 +170,7 @@ jobs:
               if not (dist / required).is_file():
                   raise SystemExit(f"Missing required portfolio file: {required}")
           with FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
-              ftp.connect("stillmatter3d.com", 21)
+              ftp.connect("vda8700.is.cc", 21)
               ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
               ftp.prot_p()
               hostname = os.environ["PORTFOLIO_HOST"]

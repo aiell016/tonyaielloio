@@ -32,6 +32,10 @@ body::before {
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 18%, #12304b 0%, #0a1b2d 42%, #071321 78%);
 }
+@property --grid-dot-1 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
+@property --grid-dot-2 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
+@property --grid-dot-3 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
+@property --grid-dot-4 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
 body::after {
   content: "";
   position: fixed;
@@ -41,26 +45,42 @@ body::after {
   height: 65vh;
   transform-origin: 50% 0;
   transform: perspective(75vh) rotateX(55deg);
+  --grid-step: 64px;
   background-image:
-    linear-gradient(to bottom, transparent 0%, rgba(86, 205, 237, .04) 30%, rgba(86, 205, 237, .17) 46%, rgba(171, 250, 255, .55) 50%, rgba(86, 205, 237, .14) 54%, transparent 100%),
+    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
+    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
+    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
+    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
     linear-gradient(rgba(86, 205, 237, .20) 1px, transparent 1px),
     linear-gradient(90deg, rgba(86, 205, 237, .20) 1px, transparent 1px);
-  background-size: 100% 112px, 64px 64px, 64px 64px;
-  background-repeat: no-repeat, repeat, repeat;
-  background-position: 0 -112px, 0 0, 0 0;
-  animation: grid-light-sweep 9s linear infinite;
+  background-size:
+    12px 12px, 12px 12px, 12px 12px, 12px 12px,
+    var(--grid-step) var(--grid-step), var(--grid-step) var(--grid-step);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  /* Dot centers share the exact x coordinates of the centered vertical grid lines. */
+  background-position:
+    calc(50% - var(--grid-step) * 3) var(--grid-dot-1),
+    calc(50% - var(--grid-step)) var(--grid-dot-2),
+    calc(50% + var(--grid-step)) var(--grid-dot-3),
+    calc(50% + var(--grid-step) * 3) var(--grid-dot-4),
+    0 0, calc(50% + var(--grid-step) / 2) 0;
+  animation:
+    grid-dot-1 8s -2s linear infinite alternate,
+    grid-dot-2 13s -7s linear infinite alternate-reverse,
+    grid-dot-3 10s -4s linear infinite alternate,
+    grid-dot-4 16s -11s linear infinite alternate-reverse;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
 }
-/* Only the light moves; the perspective grid stays fixed. */
-@keyframes grid-light-sweep {
-  0%, 12% { background-position: 0 -112px, 0 0, 0 0; }
-  85%, 100% { background-position: 0 65vh, 0 0, 0 0; }
-}
+/* Each particle travels independently along a fixed grid line, reversing direction at either end. */
+@keyframes grid-dot-1 { from { --grid-dot-1: 0%; } to { --grid-dot-1: 100%; } }
+@keyframes grid-dot-2 { from { --grid-dot-2: 0%; } to { --grid-dot-2: 100%; } }
+@keyframes grid-dot-3 { from { --grid-dot-3: 0%; } to { --grid-dot-3: 100%; } }
+@keyframes grid-dot-4 { from { --grid-dot-4: 0%; } to { --grid-dot-4: 100%; } }
 @media (max-width: 760px) {
   body::after {
     inset: 45% -160% auto;
-    background-size: 100% 112px, 48px 48px, 48px 48px;
+    --grid-step: 48px;
     opacity: .8;
   }
 }
