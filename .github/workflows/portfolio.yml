@@ -200,6 +200,8 @@ jobs:
                       print(f"InterServer connection attempt {attempt} failed: {error}; retrying.", flush=True)
                       ftp.close()
                       time.sleep(attempt * 5)
+              # Connect through the FTP alias, then authenticate the provider certificate.
+              ftp.host = "vda8700.is.cc"
               ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
               ftp.prot_p()
               hostname = os.environ["PORTFOLIO_HOST"]
