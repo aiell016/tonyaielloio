@@ -3,9 +3,9 @@
     "slug": "still-matter-games",
     "title": "Still Matter Games",
     "group": "Web",
-    "intro": "A browser arcade with Goose on Glass, Mahjong Solitaire, Rimshift, Cherry Voltage, and Blackjack.",
-    "technology": "HTML, CSS, JavaScript, Canvas and Web Audio, with a PHP backend for arcade accounts.",
-    "story": "Match traditional Mahjong tiles, skate the rim of a neon tunnel, or pull the lever on Cherry Voltage. Each game runs in the browser and can be played as a guest.",
+    "intro": "A browser arcade featuring original games and AI-assisted modernization of legacy 16-bit arcade software with OpenAI ChatGPT.",
+    "technology": "HTML, CSS, JavaScript, Canvas, Web Audio and Java desktop implementations, with a PHP backend for arcade accounts. AI-assisted development: OpenAI ChatGPT.",
+    "story": "Match traditional Mahjong tiles, skate the rim of a neon tunnel, or pull the lever on Cherry Voltage. The browser arcade supports guest play. For the Teaching Edition, we used AI-assisted decompilation and analysis of legacy 16-bit executables to inform reconstructed source and modern Java desktop and JavaScript browser implementations, with development assistance from OpenAI ChatGPT.",
     "links": [
       {
         "id": "arcade",
