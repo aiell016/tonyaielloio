@@ -42,18 +42,30 @@ body::after {
   transform-origin: 50% 0;
   transform: perspective(75vh) rotateX(55deg);
   background-image:
+    linear-gradient(to bottom, transparent 0%, rgba(86, 205, 237, .04) 30%, rgba(86, 205, 237, .17) 46%, rgba(171, 250, 255, .55) 50%, rgba(86, 205, 237, .14) 54%, transparent 100%),
     linear-gradient(rgba(86, 205, 237, .20) 1px, transparent 1px),
     linear-gradient(90deg, rgba(86, 205, 237, .20) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 100% 112px, 64px 64px, 64px 64px;
+  background-repeat: no-repeat, repeat, repeat;
+  background-position: 0 -112px, 0 0, 0 0;
+  animation: grid-light-sweep 9s linear infinite;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
+}
+/* Only the light moves; the perspective grid stays fixed. */
+@keyframes grid-light-sweep {
+  0%, 12% { background-position: 0 -112px, 0 0, 0 0; }
+  85%, 100% { background-position: 0 65vh, 0 0, 0 0; }
 }
 @media (max-width: 760px) {
   body::after {
     inset: 45% -160% auto;
-    background-size: 48px 48px;
+    background-size: 100% 112px, 48px 48px, 48px 48px;
     opacity: .8;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
 }
 @media print {
   body::before, body::after { display: none; }
