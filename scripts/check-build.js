@@ -251,4 +251,11 @@ for (const [route, doc] of documents) {
   assert(!doc.hrefs.includes('/biography/'), 'Professional page links to personal biography on ' + route)
 }
 assert(fs.existsSync(fileFor('/.htaccess')))
+const workshops = documents.get('/consulting/workshops/')
+assert(workshops, 'Missing workshop rates page')
+for (const price of ['$25,000', '$35,000', '$65,000']) assert(content(workshops.main).includes(price), 'Missing workshop rate ' + price)
+assert(selectedWork.hrefs.includes('/consulting/workshops/'), 'Consulting must link to workshop rates')
+const inquiry = workshops.nodes.find(node => node.tagName === 'form' && attr(node, 'id') === 'workshop-form')
+assert(inquiry && attr(inquiry, 'method') === 'post' && attr(inquiry, 'action') === '/workshop-inquiry.php' && attr(inquiry, 'hidden') !== undefined, 'Workshop form must fail closed until configured')
+assert(fs.existsSync(fileFor('/workshop-inquiry.php')), 'Missing workshop inquiry endpoint')
 process.stdout.write('Verified static pages, links, screenshots, metadata, sitemap and retired routes.\n')

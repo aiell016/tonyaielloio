@@ -35,3 +35,23 @@ Edit project descriptions, links, and screenshot descriptions in `src/data/proje
 Native apps can list one or more `mobileDownloads` in their project entry. Give each a platform-specific button label and the actual public TestFlight, store, or signed APK URL. While an invitation is pending, use a null URL and a short `pending` message. Cards and project pages share this setting.
 
 The public contact address is in `src/data/profile.js`.
+
+## Corporate workshop inquiry (summer 2027)
+
+The rates page is `/consulting/workshops/`. It presents non-binding starting rates; no dates are reserved and no payments are collected. Delivery remains subject to confirmed availability and applicable approvals.
+
+The new form requires PHP 7.4+ with session support, cURL and a configured local mail transport. Cloudflare Turnstile is verified server-side against the widget hostname `tony.aiello.io` and action `workshop_inquiry`. Create a widget for that hostname. Install a private `workshop-inquiry-config.php` **one directory above the portfolio document root**, never in Git or the public web directory, with owner-only permissions. Create an owner-only writable state directory alongside it. Example structure (placeholders only):
+
+```php
+<?php
+return [
+    'enabled' => false, // Enable only after confirmed recipient, mail transport and widget setup.
+    'site_key' => 'PUBLIC_WIDGET_SITE_KEY',
+    'secret_key' => 'PRIVATE_WIDGET_SECRET',
+    'recipient' => 'CONFIRMED_RECEIVING_MAILBOX',
+    'sender' => 'AUTHORIZED_LOCAL_FROM_MAILBOX',
+    'state_dir' => __DIR__ . '/workshop-inquiry-state'
+];
+```
+
+The form stays hidden when the private configuration or required services are missing. The endpoint limits input size and attempts, validates fields, binds requests to a same-origin session, verifies Turnstile, and prevents user-specified mail recipients. Set enabled to true for a controlled synthetic test, then verify mail transport and deliverability to the confirmed mailbox with a synthetic inquiry before opening for business; consider a Cloudflare rate-limiting rule for `/workshop-inquiry.php`. No actual form data is needed in the repository. Do not collect payment information, credentials, confidential datasets or source code.
