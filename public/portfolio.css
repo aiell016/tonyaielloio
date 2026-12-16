@@ -229,8 +229,15 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 .home-page .home-work { padding-block: 1rem; }
 .home-page .home-work .cards { gap: 1rem; margin-top: .65rem; }
 .home-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; }
-.home-page .work-card { background: rgb(20 35 56 / 76%); border-color: rgb(99 145 170 / 46%); }
-.home-page .work-card .card-copy { padding: .75rem .9rem; }
+.home-page .work-card { background: rgb(20 35 56 / 28%); border-color: rgb(99 145 170 / 55%); }
+.home-page .work-card .card-copy { padding: .75rem .9rem; background: transparent; }
+.home-page .work-card .card-visual { background: transparent; }
+.home-page .work-card .card-visual img { opacity: .68; transition: opacity .18s ease; }
+.home-page .work-card .card-visual:hover img,
+.home-page .work-card .card-visual:focus-visible img { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .home-page .work-card .card-visual img { transition: none; }
+}
 .home-page .card-title { margin-top: 0; font-size: 1.15rem; line-height: 1.23; }
 .home-page .card-description { margin-top: .35rem; font-size: 1rem; line-height: 1.4; }
 .home-page .card-visit { margin-top: .4rem; font-size: .95rem; }

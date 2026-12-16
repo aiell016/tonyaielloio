@@ -158,6 +158,7 @@ jobs:
           import hashlib
           import os
           import ssl
+          import time
           import re
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
@@ -170,7 +171,16 @@ jobs:
               if not (dist / required).is_file():
                   raise SystemExit(f"Missing required portfolio file: {required}")
           with FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
-              ftp.connect("vda8700.is.cc", 21)
+              for attempt in range(1, 4):
+                  try:
+                      ftp.connect("vda8700.is.cc", 21)
+                      break
+                  except OSError as error:
+                      if attempt == 3:
+                          raise
+                      print(f"InterServer connection attempt {attempt} failed: {error}; retrying.", flush=True)
+                      ftp.close()
+                      time.sleep(attempt * 5)
               ftp.login(os.environ["FTPS_USER"], os.environ["FTPS_PASSWORD"])
               ftp.prot_p()
               hostname = os.environ["PORTFOLIO_HOST"]
