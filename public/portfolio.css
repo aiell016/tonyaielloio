@@ -281,3 +281,16 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 .welcome-copy .actions { justify-content: center; }
 .personal-home .home-work { padding-top: 1rem; }
 @media (max-width: 53rem) { .personal-welcome { padding-block: 1.6rem 2rem; } }
+
+/* Keep each Skills subsection title intact; size against its own card. */
+.skills-grid > section { container-type: inline-size; }
+.skills-grid > section > h2 {
+  white-space: nowrap;
+  font-size: min(1.65rem, 4.75cqi);
+}
+@media (max-width: 58rem) {
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 26rem) {
+  .skills-grid > section { padding-inline: .85rem; }
+}
