@@ -3,7 +3,10 @@
     <header class="page-intro">
       <h1><%= page.heading %></h1>
       <p><%= page.description %></p>
-      <% if (page.path === '/projects/') { %><a href="/consulting/#featured">View selected work</a><% } %>
+      <% if (page.path === '/projects/') { %>
+      <p>Select a project title to read its case study. Select the preview image or the link at the bottom of the card to open the project’s website or resource in a new tab. On live sites, you can explore the features for yourself.</p>
+      <a href="/consulting/#featured">View selected work</a>
+      <% } %>
     </header>
     <nav aria-label="Filter projects" class="filters">
       <% for (const category of categories) { %>
