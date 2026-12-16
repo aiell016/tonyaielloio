@@ -516,11 +516,11 @@
     ],
     "images": [
       {
-        "file": "open-arms-dashboard.webp",
+        "file": "oa-dashboard-20261216.webp",
         "caption": "Signed and unsigned daily checklists and manager contacts, shown with fictional records",
-        "alt": "Each building lists its address, manager, and phone number. Under each resident, green checklist links open signed reports and red links open unsigned reviews.",
-        "width": 1440,
-        "height": 900,
+        "alt": "The OA guest dashboard shows fictional building and resident records, with green signed checklists and red unsigned checklists.",
+        "width": 1348,
+        "height": 926,
         "site": "dashboard"
       }
     ],
