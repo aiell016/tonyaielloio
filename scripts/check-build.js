@@ -66,7 +66,7 @@ for (const page of [...pages, notFound]) {
     const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
     assert(link, 'Missing ' + label + ' menu link on ' + page.path)
     assert.equal(attr(link, 'href'), route)
-    assert.equal(attr(link, 'aria-current'), route === page.path ? 'page' : undefined)
+    assert.equal(attr(link, 'aria-current'), route === page.path ? 'page' : route !== '/' && page.path.startsWith(route) ? 'location' : undefined)
   }
   assert(!elements(mainNav).some(node => node.tagName === 'a' && attr(node, 'href') === '/biography/'), 'Biography must be unlisted')
   const footer = all('footer')[0]
