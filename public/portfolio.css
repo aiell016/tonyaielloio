@@ -32,12 +32,7 @@ body::before {
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 18%, #12304b 0%, #0a1b2d 42%, #071321 78%);
 }
-@property --grid-dot-1 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
-@property --grid-dot-2 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
-@property --grid-dot-3 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
-@property --grid-dot-4 { syntax: "<length-percentage>"; inherits: false; initial-value: -16px; }
-body::after {
-  content: "";
+.ambient-grid {
   position: fixed;
   z-index: -1;
   pointer-events: none;
@@ -47,49 +42,37 @@ body::after {
   transform: perspective(75vh) rotateX(55deg);
   --grid-step: 64px;
   background-image:
-    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
-    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
-    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
-    radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%),
     linear-gradient(rgba(86, 205, 237, .20) 1px, transparent 1px),
     linear-gradient(90deg, rgba(86, 205, 237, .20) 1px, transparent 1px);
-  background-size:
-    12px 12px, 12px 12px, 12px 12px, 12px 12px,
-    var(--grid-step) var(--grid-step), var(--grid-step) var(--grid-step);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
-  /* Dot centers share the exact x coordinates of the centered vertical grid lines. */
-  background-position:
-    calc(50% - var(--grid-step) * 3) var(--grid-dot-1),
-    calc(50% - var(--grid-step)) var(--grid-dot-2),
-    calc(50% + var(--grid-step)) var(--grid-dot-3),
-    calc(50% + var(--grid-step) * 3) var(--grid-dot-4),
-    0 0, calc(50% + var(--grid-step) / 2) 0;
-  animation:
-    grid-dot-1 8s -2s linear infinite alternate,
-    grid-dot-2 13s -7s linear infinite alternate-reverse,
-    grid-dot-3 10s -4s linear infinite alternate,
-    grid-dot-4 16s -11s linear infinite alternate-reverse;
+  background-size: var(--grid-step) var(--grid-step);
+  background-position: 0 0, calc(50% + var(--grid-step) / 2) 0;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
 }
-/* Each particle travels independently along a fixed grid line, reversing direction at either end. */
-@keyframes grid-dot-1 { from { --grid-dot-1: 0%; } to { --grid-dot-1: 100%; } }
-@keyframes grid-dot-2 { from { --grid-dot-2: 0%; } to { --grid-dot-2: 100%; } }
-@keyframes grid-dot-3 { from { --grid-dot-3: 0%; } to { --grid-dot-3: 100%; } }
-@keyframes grid-dot-4 { from { --grid-dot-4: 0%; } to { --grid-dot-4: 100%; } }
+.grid-particle {
+  position: absolute;
+  top: .5px;
+  left: calc(50% + .5px);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%);
+  will-change: transform;
+}
 @media (max-width: 760px) {
-  body::after {
+  .ambient-grid {
     inset: 45% -160% auto;
     --grid-step: 48px;
     opacity: .8;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::after { animation: none; }
+  .grid-particle { display: none; }
 }
 @media print {
-  body::before, body::after { display: none; }
+  body::before, .ambient-grid { display: none; }
 }
+
 a { color: var(--accent); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .14em; }
 :focus-visible { outline: 3px solid #f9cd7c; outline-offset: 4px; }
