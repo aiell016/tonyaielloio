@@ -197,7 +197,7 @@ assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pr
 const personalHome = documents.get('/')
 assert(personalHome.ids.has('welcome-title'), 'Home must include the personal welcome')
 assert.deepEqual(personalHome.links.filter(link => attr(link.parentNode, 'class') === 'card-title').map(link => attr(link, 'href')), ['aiela', 'open-arms', 'carefinder'].map(slug => '/projects/' + slug + '/'))
-assert(personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'alt')?.includes('Anthony Aiello')), 'Home must include a portrait')
+assert(!personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'src') === '/media/tony-welcome.webp'), 'Home must not include the portrait')
 const selectedWork = documents.get('/consulting/')
 assert(selectedWork.ids.has('technical-skills'), 'Consulting must showcase technical skills')
 assert(projectIndex.hrefs.includes('/consulting/#featured'), 'Projects must link to selected work')
