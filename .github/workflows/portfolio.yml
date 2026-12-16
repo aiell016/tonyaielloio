@@ -84,7 +84,26 @@ jobs:
           fs.writeFileSync(source, JSON.stringify(projects, null, 2) + '\n')
           NODE
       - run: npm run lint
+      - name: Capture the current homepage for social previews
+        run: |
+          npm run build
+          npm exec --yes --package=playwright@1.65.2 -- playwright install --with-deps chromium
+          ./node_modules/.bin/http-server dist -a 127.0.0.1 -p 8080 -c-1 >"$RUNNER_TEMP/portfolio-preview-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm exec --yes --package=playwright@1.65.2 -- playwright screenshot --browser chromium --viewport-size "1200,630" --wait-for-timeout 1500 --reduced-motion reduce http://127.0.0.1:8080/ "$RUNNER_TEMP/portfolio-home-social.jpg"
+          digest="$(sha256sum "$RUNNER_TEMP/portfolio-home-social.jpg" | cut -c1-12)"
+          rm -f public/media/portfolio-home-social-*.jpg
+          cp "$RUNNER_TEMP/portfolio-home-social.jpg" "public/media/portfolio-home-social-$digest.jpg"
       - run: npm test
+      - name: Verify homepage share preview
+        run: |
+          grep -Eq 'property="og:image" content="https://tony.aiello.io/media/portfolio-home-social-[a-f0-9]{12}\.jpg"' dist/index.html
+          grep -Eq 'name="twitter:image" content="https://tony.aiello.io/media/portfolio-home-social-[a-f0-9]{12}\.jpg"' dist/index.html
       - name: Check the build for links to the retired portfolio hostname
         run: |
           if grep -rilF --include='*.html' --include='*.xml' --include='*.txt' --include='*.js' --include='*.json' --include='*.css' 'tony.stillmatter3d.com' dist; then

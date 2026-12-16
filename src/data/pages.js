@@ -1,5 +1,10 @@
 const projects = require('./projects.json')
 const profile = require('./profile')
+const fs = require('node:fs')
+const path = require('node:path')
+
+// CI captures the current rendered homepage and names it by content hash.
+const homePreview = fs.readdirSync(path.join(__dirname, '../../public/media')).find(file => /^portfolio-home-social-[a-f0-9]{12}\.jpg$/.test(file))
 
 // The editorial sequence in projects.json runs from recent projects to early work.
 const projectIndex = projects
@@ -21,7 +26,7 @@ const pages = [
     description: 'Connect with Anthony Aiello about technical training, cybersecurity, cloud computing, applied AI, software development, and consulting.' },
   { path: '/', template: 'home', title: 'Anthony Aiello | Linux, Cloud, AI & Technical Training',
     description: 'Computer science lecturer and technology professional with hands-on experience in Linux systems administration, cloud computing, AI, cybersecurity, and training.',
-    image: projects.find(project => project.slug === 'open-arms').images[0] },
+    image: homePreview ? { file: homePreview, alt: 'Anthony Aiello’s portfolio homepage showing his introduction and selected projects.', width: 1200, height: 630 } : projects.find(project => project.slug === 'open-arms').images[0] },
   { path: '/consulting/', template: 'consulting', title: 'Technology Consulting & Technical Training | Anthony Aiello',
     description: 'Explore technical training and technology consulting in Linux, cloud computing, cybersecurity, applied AI, software development, and automation.' },
   { path: '/biography/', template: 'biography', noindex: true, title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
