@@ -96,6 +96,33 @@ jobs:
             sleep 1
           done
           npm exec --yes --package=playwright@1.65.2 -- playwright screenshot --browser chromium --viewport-size "1200,630" --wait-for-timeout 1500 http://127.0.0.1:8080/ "$RUNNER_TEMP/portfolio-home-social.jpg"
+          npm exec --yes --package=playwright@1.65.2 -- sh -c 'export NODE_PATH="$(dirname "$(dirname "$(command -v playwright)")")"; exec node' <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              const page = await browser.newPage();
+              for (const width of [320, 375, 390, 430, 768, 1280]) {
+                await page.setViewportSize({ width, height: 800 });
+                await page.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle' });
+                await page.evaluate(() => document.fonts.ready);
+                const lines = await page.locator('.welcome-copy p:not(.welcome-intro)').evaluateAll(
+                  paragraphs => paragraphs.map(p => {
+                    const range = document.createRange();
+                    range.selectNodeContents(p);
+                    return new Set([...range.getClientRects()].map(rect => rect.top)).size;
+                  })
+                );
+                console.log(width + 'px intro line counts: ' + lines.join(', '));
+                if (!lines.length || lines.some(count => count !== 1)) {
+                  throw new Error('Homepage sentence wraps at ' + width + 'px');
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
           digest="$(sha256sum "$RUNNER_TEMP/portfolio-home-social.jpg" | cut -c1-12)"
           rm -f public/media/portfolio-home-social-*.jpg
           cp "$RUNNER_TEMP/portfolio-home-social.jpg" "public/media/portfolio-home-social-$digest.jpg"
