@@ -13,13 +13,8 @@
 <section class="wrap home-work" aria-labelledby="featured">
   <div class="section-head"><h2 id="featured">Selected projects</h2><a href="/projects/">All projects →</a></div>
   <div class="cards">
-    <% const summaries = {
-      'aiela': ['Students ask AI for help with code.', 'We tested two prototypes.'],
-      'open-arms': ['Staff track daily resident care.', 'Vue works with PHP.'],
-      'carefinder': ['Find hospitals by ZIP code.', 'We use MongoDB.']
-    }; %>
     <% for (const slug of ['aiela', 'open-arms', 'carefinder']) { const project = projects.find(item => item.slug === slug) %>
-      <%- include('card.html', { project: { ...project, intro: summaries[slug][0], technology: summaries[slug][1] } }) %>
+      <%- include('card.html', { project }) %>
     <% } %>
   </div>
 </section>
