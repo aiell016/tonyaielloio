@@ -81,28 +81,49 @@ document.querySelectorAll('img[src="/media/dj-tonya-homepage.jpg"]').forEach(pho
 })
 
 
-// Four independent walkers travel only between adjacent intersections of the perspective grid.
+// Four independent walkers follow adjacent intersections across the full visible perspective grid.
 const ambientGrid = document.querySelector('.ambient-grid')
 if (ambientGrid) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]
   const random = values => values[Math.floor(Math.random() * values.length)]
-  let walkers = [], step = 64, columns = 3, firstRow = 1, lastRow = 4
-  let frame = 0, previousTime = 0
+  let walkers = [], step = 64, bottomRow = 1
+  let projection = null, frame = 0, previousTime = 0
+
+  function edgeColumn(row) {
+    // Perspective makes the same cell wider nearer the bottom of the viewport.
+    const w = Math.max(.01, 1 + (projection ? projection.m24 * row * step : 0))
+    return Math.max(1, Math.ceil((window.innerWidth / 2 + 6) * w / step))
+  }
 
   function nextIntersection(walker, preferredAxis) {
-    // The path consists exclusively of one-cell horizontal or vertical segments.
-    const allowed = directions.filter(([dx, dy]) => {
-      const x = walker.x + dx, y = walker.y + dy
-      return Math.abs(x) <= columns && y >= firstRow && y <= lastRow
-    })
-    const forward = allowed.filter(([dx, dy]) => dx !== -walker.dx || dy !== -walker.dy)
-    const pool = forward.length ? forward : allowed
-    const preferred = preferredAxis === 'horizontal' ? pool.filter(([dx]) => dx !== 0)
-      : preferredAxis === 'vertical' ? pool.filter(([, dy]) => dy !== 0) : []
-    const [dx, dy] = random(preferred.length ? preferred : pool)
+    const forward = directions.filter(([dx, dy]) => dx !== -walker.dx || dy !== -walker.dy)
+    const preferred = preferredAxis === 'horizontal' ? forward.filter(([dx]) => dx !== 0)
+      : preferredAxis === 'vertical' ? forward.filter(([, dy]) => dy !== 0) : []
+    const [dx, dy] = random(preferred.length ? preferred : forward)
     walker.dx = dx
     walker.dy = dy
+  }
+
+  function wrapAtEdge(walker) {
+    // Wrap on intersections just outside the viewport; never cut diagonally across a cell.
+    let wrapped = false
+    if (walker.y >= bottomRow && walker.dy > 0) {
+      walker.y = 0
+      wrapped = true
+    } else if (walker.y < 0) {
+      walker.y = bottomRow
+      wrapped = true
+    }
+    const edge = edgeColumn(walker.y)
+    if (walker.x >= edge && (walker.dx > 0 || walker.x > edge)) {
+      walker.x = -edge
+      wrapped = true
+    } else if (walker.x <= -edge && (walker.dx < 0 || walker.x < -edge)) {
+      walker.x = edge
+      wrapped = true
+    }
+    return wrapped
   }
 
   function positionWalker(walker) {
@@ -120,7 +141,8 @@ if (ambientGrid) {
         walker.progress -= 1
         walker.x += walker.dx
         walker.y += walker.dy
-        nextIntersection(walker)
+        // Keep moving in the same direction immediately after crossing an edge.
+        if (!wrapAtEdge(walker)) nextIntersection(walker)
       }
       positionWalker(walker)
     }
@@ -134,21 +156,24 @@ if (ambientGrid) {
     ambientGrid.replaceChildren()
     walkers = []
     if (motion.matches) return
-    step = parseFloat(getComputedStyle(ambientGrid).getPropertyValue('--grid-step')) || 64
-    columns = Math.max(1, Math.min(6, Math.floor(window.innerWidth * .35 / step)))
-    firstRow = Math.max(0, Math.floor(ambientGrid.clientHeight * .15 / step))
-    lastRow = Math.max(firstRow + 1, Math.floor(ambientGrid.clientHeight * .88 / step))
+    const gridStyle = getComputedStyle(ambientGrid)
+    step = parseFloat(gridStyle.getPropertyValue('--grid-step')) || 64
+    projection = typeof DOMMatrixReadOnly === 'function' ? new DOMMatrixReadOnly(gridStyle.transform) : null
+    const remaining = Math.max(0, window.innerHeight - ambientGrid.offsetTop)
+    const denominator = projection ? projection.m22 - remaining * projection.m24 : 1
+    const visibleDepth = denominator > 0 ? remaining / denominator : ambientGrid.clientHeight
+    bottomRow = Math.max(1, Math.min(Math.floor(ambientGrid.clientHeight / step), Math.ceil(visibleDepth / step)))
     for (let i = 0; i < 4; i++) {
       const element = document.createElement('span')
       element.className = 'grid-particle'
       ambientGrid.append(element)
+      const y = Math.min(bottomRow - 1, Math.floor((i + Math.random()) * bottomRow / 4))
+      const edge = edgeColumn(y)
       const walker = {
-        element, x: Math.round(-columns + (2 * columns * i / 3)),
-        y: firstRow + Math.floor(Math.random() * (lastRow - firstRow + 1)),
-        dx: 0, dy: 0, progress: Math.random(),
+        element, x: Math.round(-edge + 1 + (2 * (edge - 1) * i / 3)),
+        y, dx: 0, dy: 0, progress: Math.random(),
         speed: .75 + Math.random() * .65
       }
-      // Start some horizontally and others vertically; subsequent turns are independent.
       nextIntersection(walker, i % 2 === 0 ? 'horizontal' : 'vertical')
       positionWalker(walker)
       walkers.push(walker)
