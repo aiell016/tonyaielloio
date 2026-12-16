@@ -36,7 +36,7 @@ jobs:
           import base64, hashlib, hmac, io, json, os, posixpath, re, secrets, ssl, time
           from ftplib import FTP_TLS, error_perm
           from http.cookiejar import CookieJar
-          from urllib.error import HTTPError
+          from urllib.error import HTTPError, URLError
           from urllib.request import Request, build_opener, HTTPCookieProcessor
           
           hostname = "tony.aiello.io"
@@ -124,14 +124,25 @@ jobs:
           
           endpoint = f"https://{hostname}/workshop-inquiry.php"
           opener = build_opener(HTTPCookieProcessor(CookieJar()))
+          release_headers = {
+              "User-Agent": "TonyAiello-ReleaseCheck/1.0 (+https://tony.aiello.io/)",
+              "Accept": "application/json",
+              "Cache-Control": "no-cache"
+          }
           def get_ready():
-              request = Request(endpoint, headers={"Accept": "application/json", "Cache-Control": "no-cache"})
+              request = Request(endpoint, headers=release_headers)
               with opener.open(request, timeout=30) as response:
                   return json.load(response)
           try:
               ready = get_ready()
-          except (HTTPError, ValueError, OSError):
-              raise SystemExit("Private configuration was installed, but the live endpoint did not confirm readiness")
+          except HTTPError as error:
+              raise SystemExit(f"Live readiness request received HTTP {error.code}; configuration was installed")
+          except URLError as error:
+              raise SystemExit(f"Live readiness request could not connect: {type(error.reason).__name__}")
+          except ValueError:
+              raise SystemExit("Live readiness response was not valid JSON; check the host response")
+          except OSError as error:
+              raise SystemExit(f"Live readiness transport error: {type(error).__name__}")
           if ready.get("ready") is not True or not isinstance(ready.get("csrf"), str) or not hmac.compare_digest(ready.get("siteKey", ""), config["site_key"]):
               raise SystemExit("Live endpoint did not confirm the expected configuration")
           print("Live workshop endpoint reports ready; public widget key matches.")
@@ -140,14 +151,17 @@ jobs:
                    "email": "test@example.invalid", "package": "One-week program", "participants": "1",
                    "delivery": "Remote", "topics": [], "objectives": "Synthetic anti-spam test; no email should be sent.",
                    "token": ""}
-          request = Request(endpoint, headers={"Content-Type": "application/json", "Origin": f"https://{hostname}"},
+          request = Request(endpoint, headers={**release_headers, "Content-Type": "application/json", "Origin": f"https://{hostname}"},
                             data=json.dumps(probe).encode(), method="POST")
           try:
               with opener.open(request, timeout=30):
                   raise SystemExit("Security probe unexpectedly succeeded; investigate before accepting inquiries")
           except HTTPError as error:
-              result = json.load(error)
+              try:
+                  result = json.load(error)
+              except ValueError:
+                  raise SystemExit(f"Security probe received HTTP {error.code} without JSON")
               if error.code != 422 or result.get("message") != "Please complete bot verification.":
-                  raise SystemExit("Security probe did not receive the expected bot-verification rejection")
+                  raise SystemExit(f"Security probe did not receive the expected bot-verification rejection (HTTP {error.code})")
           print("Security probe passed: an inquiry lacking valid bot verification was rejected before email.")
           PY_WORKSHOP
