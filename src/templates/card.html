@@ -1,4 +1,4 @@
-<% const homeCard = page.template === 'consulting'; const homeHighlights = { 'still-matter-games': ['Still Matter Games', 'Legacy 16-bit arcade modernization: AI-assisted decompilation and Java/web redevelopment with OpenAI ChatGPT.'], 'aiela': ['AIELA', 'An AI-powered learning assistant for computer science students.'], 'uw-parkside-app-factory': ['UW–Parkside App Factory', 'A showcase of student-built apps for community organizations.'] }; const highlight = homeCard && homeHighlights[project.slug]; const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'consulting' ? 'h3' : 'h2' %>
+<% const homeCard = page.template === 'consulting'; const homeHighlights = { 'open-arms': ['OA Project', 'Digital resident checklists and a compliance dashboard for assisted living facilities.'], 'ccsc-midwest': ['CCSC Midwest 2020', 'The 2020 computing conference website featuring conference information, calls for papers and registration.'], 'mission-got-your-six': ['Mission Got Your Six', 'A community website supporting veterans and first responders.'] }; const highlight = homeCard && homeHighlights[project.slug]; const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = page.template === 'consulting' ? 'h3' : 'h2' %>
 <article class="work-card<%= image ? '' : ' text-card' %>">
   <% if (project.slug === 'uw-parkside-app-factory') { %>
   <p class="closed-banner">Closed December 2025</p>
@@ -19,7 +19,7 @@
     <details class="home-card-tech"><summary>Technologies</summary><p class="card-technology"><%= project.technology %></p></details>
     <% } else { %><p class="card-technology"><strong>Technologies</strong> <%= project.technology %></p><% } %>
     <%- include('mobile-downloads.html', { project }) %>
-    <% if (project.slug === 'ccsc-midwest') { %>
+    <% if (project.slug === 'ccsc-midwest' && !homeCard) { %>
     <nav aria-label="CCSC Midwest conference archives" class="conference-years">
       <% for (const image of project.images) { const archive = websiteFor(project, image); %>
       <a class="text-link" href="<%= archive.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= image.site %> CCSC Midwest conference archive"><%= image.site %></a>
