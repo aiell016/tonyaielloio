@@ -3,7 +3,7 @@
     <p class="eyebrow">Aiello IO · Summer 2027</p>
     <h1>Corporate Workshops &amp; Rates</h1>
     <p>Hands-on instruction tailored to the technology, people and outcomes that matter to your organization. Develop practical skills, work through real business challenges and leave with a plan your team can use.</p>
-    <p><strong>Proposed summer availability:</strong> May 22–August 22, 2027, subject to final availability and applicable approvals. All workshops run from 9 a.m. to 5 p.m. local time, including lunch and breaks.</p>
+    <p><strong>Proposed summer availability:</strong> May 21–August 22, 2027, subject to final availability and applicable approvals. All workshops run from 9 a.m. to 5 p.m. Central time, including lunch and breaks.</p>
   </header>
   <section aria-labelledby="packages" class="workshop-section">
     <h2 id="packages">Choose a program</h2>
@@ -38,8 +38,40 @@
   </section>
   <section class="workshop-section" aria-labelledby="topics">
     <h2 id="topics">Training built around your team</h2>
-    <div class="workshop-topics"><span>Applied AI &amp; generative AI</span><span>AI workflow automation</span><span>Responsible AI use</span><span>Linux systems administration</span><span>Cloud computing</span><span>Cybersecurity fundamentals</span><span>Secure software development</span></div>
+    <div class="workshop-topics"><span>Applied AI &amp; generative AI</span><span>AI workflow automation</span><span>Responsible AI use</span><span>Cloud administration</span><span>Cloud computing</span><span>Cybersecurity fundamentals</span><span>Secure software development</span></div>
     <p>Start with a complimentary 20-minute discovery consultation. Follow-on implementation work is separately scoped; no university involvement or endorsement is implied.</p>
+  </section>
+  <section id="manage" class="workshop-section workshop-inquiry" hidden aria-labelledby="admin-title">
+    <h2 id="admin-title">Workshop calendar administration</h2>
+    <p id="admin-status" role="status" aria-live="polite"></p>
+    <div id="admin-login">
+      <p>Request an eight-digit code at the workshop inbox. Enter it here in this browser within 10 minutes.</p>
+      <div id="admin-captcha"></div>
+      <button type="button" class="button secondary" id="email-code" disabled>Email me a code</button>
+      <form id="admin-verify" hidden method="post" action="/workshop-inquiry.php">
+        <label>One-time code <input type="text" inputmode="numeric" pattern="[0-9]{8}" required maxlength="8" autocomplete="one-time-code" id="admin-code"></label>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="admin-tools" hidden>
+      <button class="button secondary" id="admin-reload" type="button">Refresh</button>
+      <button class="button secondary" id="admin-logout" type="button">Sign out</button>
+      <p><span class="summer-label Open">Open</span> <span class="summer-label Booked">Held or booked</span> <span class="summer-label Partial">Partial block</span> <span class="summer-label Reserved">Unavailable</span></p>
+      <p>Select a day or enter a range. The hours apply to each day in Central time. Any overlap with training hours reserves that day on the public calendar.</p>
+      <div id="admin-grid"></div>
+      <form id="admin-block" method="post" action="/workshop-inquiry.php">
+        <div class="workshop-fields">
+          <label>First day <input name="first" type="date" min="2027-05-21" max="2027-08-22" required></label>
+          <label>Last day <input name="last" type="date" min="2027-05-21" max="2027-08-22"></label>
+          <label>From <input name="from" type="time" required value="09:00"></label>
+          <label>To <input name="to" type="time" required value="17:00"></label>
+        </div>
+        <button class="button primary" type="submit">Block time</button>
+      </form>
+      <h3>Blocks and reservations</h3>
+      <div id="admin-rows"></div>
+    </div>
+    <a href="/consulting/workshops/">Back to workshops</a>
   </section>
   <section class="workshop-section workshop-inquiry" id="inquiry" aria-labelledby="inquiry-title">
     <h2 id="inquiry-title">Tell me what your team needs</h2>
@@ -59,12 +91,12 @@
         <label>Budget range <span>(optional)</span><select name="budget"><option value="">Select or leave blank</option><option>$10,000–$24,999</option><option>$25,000–$34,999</option><option>$35,000–$64,999</option><option>$65,000–$99,999</option><option>$100,000+</option><option>Discuss during consultation</option></select></label>
       </div>
       <h3>Summer 2027 availability</h3>
-      <p>Mint · Open &nbsp; Slate · Reserved &nbsp; Gold · Your selection</p>
-      <p>9 AM–5 PM Central. Retreats run Friday–Sunday. Weeklong programs start Monday and meet on weekdays.</p>
+      <p><span class="summer-label Open">Open</span> <span class="summer-label Reserved">Reserved</span> <span class="summer-label Chosen">Your selection</span></p>
+      <p>Choose a format, then select an outlined start date to highlight the whole program. Retreats run Friday through Sunday. One- and two-week programs start Monday and meet on weekdays.</p>
       <div id="summer"></div><p aria-live="polite" id="selection"></p>
       <button class="button secondary" id="clearDates" type="button">Clear dates</button>
       <fieldset class="workshop-interest"><legend>Areas of interest (select all that apply)</legend>
-        <% for (const topic of ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Linux systems administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
+        <% for (const topic of ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Cloud administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
       </fieldset>
       <label>Objectives and expected outcomes <span>(required)</span><textarea name="objectives" required maxlength="2400" rows="5" placeholder="What should participants be able to accomplish when the workshop ends?"></textarea></label>
       <label>Current skill level and technical environment <span>(optional)</span><textarea name="environment" maxlength="1600" rows="4" placeholder="Experience level, software, platforms, existing workflows or training constraints. Please keep this non-confidential."></textarea></label>
