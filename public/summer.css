@@ -10,3 +10,23 @@
 #summer button:focus-visible{outline:3px solid #f06446}
 
 .workshop-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:1rem}
+
+.summer-label {display:inline-flex;align-items:center;gap:.45em;margin:.3rem .85rem .3rem 0;font-weight:600}
+.summer-label::before {content:"";width:1em;height:1em;background:#31394b;border:1px solid #8992a6;border-radius:.28em}
+.summer-label.Open::before {background:#abefda}
+.summer-label.Chosen::before {background:#ffe394}
+.summer-label.Booked::before {background:#bfb3ff}
+.summer-label.Partial::before {background:#ffc68b}
+#summer button.Reserved,#summer button.Unavailable{background:repeating-linear-gradient(135deg,#31394b 0 5px,#394358 5px 8px);color:#dae0eb}
+#summer button:enabled:hover {outline:3px solid #008970;outline-offset:-3px;filter:brightness(1.08)}
+#summer button.Open:enabled {text-decoration:underline;text-underline-offset:3px}
+#manage, #inquiry {scroll-margin-top:7rem}
+#manage [hidden],#manage[hidden],#inquiry[hidden]{display:none!important}
+#manage .button{margin:.4rem .5rem .4rem 0}
+#manage form{display:grid;gap:1rem;margin:1rem 0;justify-items:start}
+#manage label{display:grid;gap:.35rem}
+#manage input{font:inherit;padding:.6rem;border-radius:.5rem;color:#172238;background:#f5f9ff;max-width:100%;min-width:0}
+#admin-rows p{padding:.85rem 0;border-top:1px solid #8192a880;overflow-wrap:anywhere}
+#manage #summer button:enabled{outline:none;text-decoration:none}
+#manage #summer button:enabled:is(:hover,:focus-visible){outline:3px solid #f06446}
+#admin-code{letter-spacing:.15em}
