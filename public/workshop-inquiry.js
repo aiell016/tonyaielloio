@@ -111,6 +111,8 @@
     if (!box) return
     calendar = data
     const format = form.elements.package.value
+    const customNote = document.getElementById('custom-program-note')
+    if (customNote) customNote.hidden = format !== 'Custom program'
     const ranges = data.starts[format] || {}
     if (!ranges[selected]) selected = ''
     form.elements.dates.value = selected
