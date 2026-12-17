@@ -328,8 +328,8 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 #workshop-status{padding:.75rem 1rem;background:rgba(163,245,213,.06);border:1px solid var(--line);border-radius:.5rem}
 @media(max-width:760px){.workshop-rates,.workshop-fields,#workshop-form .workshop-interest{grid-template-columns:1fr}}
 
-/* The custom program link sits directly between two paragraphs, outside the flex cards. */
-.workshop-section > .button.workshop-cta[data-package="Custom program"] {
+/* Keep inquiry actions on their own line inside each disclosure. */
+.program-details > .button.workshop-cta {
   display: block;
   width: fit-content;
   max-width: 100%;
@@ -340,6 +340,7 @@ body:has(.archive-screen[open]) { overflow: hidden; }
   white-space: normal;
 }
 
+.workshop-card .program-details > .button.workshop-cta{margin-block:1.25rem .25rem}
 .program-details{width:100%;margin-block:.4rem 1rem}
 .program-details summary{color:var(--accent);cursor:pointer;font-weight:650;padding-block:.5rem;width:fit-content}
 .program-details summary:focus-visible,.topic-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
