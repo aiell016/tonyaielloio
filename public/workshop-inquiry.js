@@ -187,7 +187,11 @@
   }
   if(box) {
     form.elements.package.onchange=()=>{if(!calendar?.starts[form.elements.package.value]?.[selected]) selected=''; if(calendar) draw(calendar)}
-    document.querySelector('#clearDates').onclick=()=>{selected=''; if(calendar) draw(calendar)}
+    document.querySelector('#clearDates').onclick=()=>{
+      selected=''
+      form.elements.package.value=''
+      if(calendar) draw(calendar)
+    }
     setInterval(async()=>{if(!document.hidden && !sending && !form.hidden && !selected) try {const c=await getConfig();csrf=c.csrf;draw(c.calendar)} catch {}},60000)
   }
   async function adminPage() {
