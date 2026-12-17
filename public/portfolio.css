@@ -33,33 +33,21 @@ body::before {
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 18%, #12304b 0%, #0a1b2d 42%, #071321 78%);
 }
-/* Keep static grid paint independent of the animated particle compositor. */
-body::after, .ambient-grid {
+/* Static grid and animated dots share viewport coordinates, never a 3D transform. */
+.grid-lines, .ambient-grid {
   position: fixed;
   pointer-events: none;
-  inset: 38% -100% auto;
-  height: 65vh;
-  transform-origin: 50% 0;
-  transform: perspective(75vh) rotateX(55deg);
+  inset: 38% 0 0;
+  width: 100%;
+  height: 62%;
   --grid-step: 64px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
 }
-body::after {
-  content: "";
-  z-index: -2;
-  /* Paint continuous lines across the plane without resampling one-pixel tile edges. */
-  will-change: transform;
-  background-image:
-    repeating-linear-gradient(to bottom, rgba(86, 205, 237, .20) 0 1px, transparent 1px var(--grid-step)),
-    repeating-linear-gradient(to right, rgba(86, 205, 237, .20) 50% calc(50% + 1px),
-      transparent calc(50% + 1px) calc(50% + var(--grid-step)));
-}
-.ambient-grid { z-index: -1; }
+.grid-lines { z-index: -2; }
+.ambient-grid { z-index: -1; overflow: hidden; }
 .grid-particle {
   position: absolute;
-  top: .5px;
-  left: calc(50% + .5px);
+  top: 0;
+  left: 50%;
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
@@ -67,8 +55,9 @@ body::after {
   will-change: transform;
 }
 @media (max-width: 760px) {
-  body::after, .ambient-grid {
-    inset: 45% -160% auto;
+  .grid-lines, .ambient-grid {
+    top: 45%;
+    height: 55%;
     --grid-step: 48px;
     opacity: .8;
   }
@@ -77,7 +66,7 @@ body::after {
   .grid-particle { display: none; }
 }
 @media print {
-  body::before, body::after, .ambient-grid { display: none; }
+  body::before, .grid-lines, .ambient-grid { display: none; }
 }
 
 a { color: var(--accent); text-underline-offset: .2em; }

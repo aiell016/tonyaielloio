@@ -88,12 +88,57 @@ if (ambientGrid) {
   const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]
   const random = values => values[Math.floor(Math.random() * values.length)]
   let walkers = [], step = 64, bottomRow = 1
-  let projection = null, frame = 0, previousTime = 0
+  const lines = document.createElement('canvas')
+  lines.className = 'grid-lines'
+  lines.setAttribute('aria-hidden', 'true')
+  ambientGrid.before(lines)
+  const ink = lines.getContext('2d')
+  const tilt = 55 * Math.PI / 180
+  const cosine = Math.cos(tilt)
+  let width, height, slope, frame = 0, previousTime = 0
+
+  // Project the original 55-degree plane into ordinary screen coordinates.
+  // At screen depth y, columns spread by a factor of 1 + y * slope.
+  function drawLines() {
+    width = ambientGrid.clientWidth
+    height = ambientGrid.clientHeight
+    if (!ink || !width || !height) return false
+    slope = Math.tan(tilt) / (window.innerHeight * .75)
+    const ratio = Math.min(2, window.devicePixelRatio || 1)
+    lines.width = Math.round(width * ratio)
+    lines.height = Math.round(height * ratio)
+    ink.setTransform(lines.width / width, 0, 0, lines.height / height, 0, 0)
+    const fade = ink.createLinearGradient(0, 0, 0, height)
+    fade.addColorStop(0, 'rgba(86,205,237,0)')
+    fade.addColorStop(.16, 'rgba(86,205,237,.22)')
+    fade.addColorStop(1, 'rgba(86,205,237,.26)')
+    ink.strokeStyle = fade
+    ink.lineWidth = 1.4
+    ink.beginPath()
+    const spread = 1 + height * slope
+    const count = Math.ceil(width / (2 * step))
+    for (let col = -count; col <= count; col++) {
+      ink.moveTo(width / 2 + col * step, 0)
+      ink.lineTo(width / 2 + col * step * spread, height)
+    }
+    bottomRow = Math.ceil(height / (cosine * spread * step))
+    for (let row = 1; row < bottomRow; row++) {
+      const y = screenY(row * step)
+      ink.moveTo(0, y)
+      ink.lineTo(width, y)
+    }
+    ink.stroke()
+    return true
+  }
+
+  function screenY(depth) {
+    return depth * cosine / Math.max(.01, 1 - depth * cosine * slope)
+  }
 
   function edgeColumn(row) {
     // Perspective makes the same cell wider nearer the bottom of the viewport.
-    const w = Math.max(.01, 1 + (projection ? projection.m24 * row * step : 0))
-    return Math.max(1, Math.ceil((window.innerWidth / 2 + 6) * w / step))
+    const spread = 1 + screenY(row * step) * slope
+    return Math.max(1, Math.ceil((width / 2 + 6) / (step * spread)))
   }
 
   function nextIntersection(walker, preferredAxis) {
@@ -129,7 +174,9 @@ if (ambientGrid) {
   function positionWalker(walker) {
     const x = (walker.x + walker.dx * walker.progress) * step
     const y = (walker.y + walker.dy * walker.progress) * step
-    walker.element.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'
+    const top = screenY(y)
+    walker.element.style.transform = 'translate(' + x * (1 + top * slope) + 'px,' + top + 'px)'
+    walker.element.style.opacity = Math.min(1, Math.max(0, top / (height * .16)))
   }
 
   function tick(time) {
@@ -155,14 +202,9 @@ if (ambientGrid) {
     previousTime = 0
     ambientGrid.replaceChildren()
     walkers = []
-    if (motion.matches) return
     const gridStyle = getComputedStyle(ambientGrid)
     step = parseFloat(gridStyle.getPropertyValue('--grid-step')) || 64
-    projection = typeof DOMMatrixReadOnly === 'function' ? new DOMMatrixReadOnly(gridStyle.transform) : null
-    const remaining = Math.max(0, window.innerHeight - ambientGrid.offsetTop)
-    const denominator = projection ? projection.m22 - remaining * projection.m24 : 1
-    const visibleDepth = denominator > 0 ? remaining / denominator : ambientGrid.clientHeight
-    bottomRow = Math.max(1, Math.min(Math.floor(ambientGrid.clientHeight / step), Math.ceil(visibleDepth / step)))
+    if (!drawLines() || motion.matches) return
     for (let i = 0; i < 4; i++) {
       const element = document.createElement('span')
       element.className = 'grid-particle'
@@ -181,6 +223,7 @@ if (ambientGrid) {
     frame = window.requestAnimationFrame(tick)
   }
 
+  lines.addEventListener('contextrestored', restartWalkers)
   restartWalkers()
   window.addEventListener('resize', restartWalkers)
   motion.addEventListener('change', restartWalkers)
