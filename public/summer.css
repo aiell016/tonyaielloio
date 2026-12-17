@@ -8,3 +8,5 @@
 #summer .Partial{background:#ffc68b;color:#412509}
 #summer button:enabled{cursor:pointer;outline:2px solid #098a78;outline-offset:-3px;font-weight:800}
 #summer button:focus-visible{outline:3px solid #f06446}
+
+.workshop-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:1rem}
