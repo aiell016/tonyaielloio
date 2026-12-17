@@ -10,38 +10,59 @@
   </header>
   <section aria-labelledby="packages" class="workshop-section">
     <h2 id="packages">Choose a program</h2>
-    <p>Starting rates per engagement, in USD. The full-week program is the standard; the weekend retreat is an accelerated alternative.</p>
+    <p>Choose a weekend retreat, a full week or a two-week intensive. Open a program for details and rates.</p>
     <div class="workshop-rates">
       <article class="workshop-card">
         <img class="workshop-photo" src="/workshop-1.svg" alt="Colleagues working together around a laptop" width="848" height="566">
         <h3>Weekend retreat</h3><p class="workshop-duration">3 days · Up to 20 participants</p>
-        <p class="workshop-price"><span>Starting at</span>$25,000</p>
+        <details class="program-details">
+          <summary>View details and rates</summary>
+          <p class="workshop-price"><span>Starting at</span>$25,000</p>
         <ul><li>24 scheduled hours</li><li>Focused guided labs and team activities</li><li>Resource guide and one-hour follow-up</li></ul>
+        </details>
         <a class="button primary workshop-cta" data-package="Weekend retreat" href="#inquiry">Inquire about retreat</a>
       </article>
       <article class="workshop-card workshop-featured">
         <img class="workshop-photo" src="/workshop-2.svg" alt="Workshop attendees listening to an instructor" width="848" height="566">
         <h3>One-week program</h3><p class="workshop-duration">5 days · Up to 20 participants</p>
-        <p class="workshop-price"><span>Starting at</span>$35,000</p>
+        <details class="program-details">
+          <summary>View details and rates</summary>
+          <p class="workshop-price"><span>Starting at</span>$35,000</p>
         <ul><li>40 scheduled hours</li><li>Customized lessons, hands-on labs and team project</li><li>Action plan and one-hour follow-up</li></ul>
+        </details>
         <a class="button primary workshop-cta" data-package="One-week program" href="#inquiry">Inquire about one week</a>
       </article>
       <article class="workshop-card">
         <img class="workshop-photo" src="/workshop-3.svg" alt="A large audience facing presenters on stage" width="848" height="566">
         <h3>Two-week intensive</h3><p class="workshop-duration">10 days · Up to 25 participants</p>
-        <p class="workshop-price"><span>Starting at</span>$65,000</p>
+        <details class="program-details">
+          <summary>View details and rates</summary>
+          <p class="workshop-price"><span>Starting at</span>$65,000</p>
         <ul><li>80 scheduled hours</li><li>Advanced labs and team projects</li><li>Implementation roadmap and two one-hour follow-ups</li></ul>
+        </details>
         <a class="button primary workshop-cta" data-package="Two-week intensive" href="#inquiry">Inquire about two weeks</a>
       </article>
     </div>
-    <h3>Custom programs start at $10,000</h3>
+    <h3>Custom programs</h3>
     <p>We can build a package around your team’s goals, skill level and schedule. Tell us what you’d like to accomplish and suggest dates in the inquiry form.</p>
+    <details class="program-details">
+      <summary>View details and rates</summary>
+      <p class="workshop-price"><span>Starting at</span>$10,000</p>
+      <p>We’ll agree on the topics, schedule and scope with you before preparing a proposal.</p>
+    </details>
     <a class="button secondary workshop-cta" data-package="Custom program" href="#inquiry">Request a custom program</a>
-    <p class="workshop-note">Advanced customization of the three standard packages starts at $30,000, $40,000 and $75,000 respectively. Added participants, extended support, implementation, recordings, travel, lodging, venue, approved tools and applicable taxes are separately quoted when relevant.</p>
   </section>
   <section class="workshop-section" aria-labelledby="topics">
     <h2 id="topics">Training built around your team</h2>
-    <div class="workshop-topics"><span>Generative AI</span><span>Introduction to AI tools</span><span>Cloud Systems Engineering and Cloud Computing</span><span>Cybersecurity fundamentals</span><span>Software development with AI tools</span></div>
+    <p>Choose a topic to open a sample workshop in a new tab.</p>
+    <div class="workshop-topics">
+      <% for (const topic of page.topics) { %>
+        <div class="topic-item">
+          <a class="topic-link" href="/consulting/workshops/<%= topic.slug %>/" target="_blank" rel="noopener noreferrer" aria-describedby="tip-<%= topic.slug %>"><%= topic.name %><span aria-hidden="true"> ↗</span></a>
+          <div class="topic-tip" role="tooltip" id="tip-<%= topic.slug %>"><%= topic.tip %></div>
+        </div>
+      <% } %>
+    </div>
     <p>Start with a complimentary 20-minute discovery consultation. Follow-on implementation work is separately scoped; no university involvement or endorsement is implied.</p>
   </section>
   <section id="manage" class="workshop-section workshop-inquiry" hidden aria-labelledby="admin-title">
@@ -116,7 +137,7 @@
       <div id="summer"></div><p aria-live="polite" id="selection"></p>
       <button class="button secondary" id="clearDates" type="button">Clear dates</button>
       <fieldset class="workshop-interest"><legend>Areas of interest (select all that apply)</legend>
-        <% for (const topic of ['Generative AI','Introduction to AI tools','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Software development with AI tools','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
+        <% for (const topic of [...page.topics.map(item => item.name),'Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
       </fieldset>
       <label>Objectives and expected outcomes <span>(required)</span><textarea name="objectives" required maxlength="2400" rows="5" placeholder="What should participants be able to accomplish when the workshop ends?"></textarea></label>
       <label>Current skill level and technical environment <span>(optional)</span><textarea name="environment" maxlength="1600" rows="4" placeholder="Experience level, software, platforms, existing workflows or training constraints. Please keep this non-confidential."></textarea></label>
