@@ -2,7 +2,41 @@ const header = document.querySelector('.site-header')
 const button = header.querySelector('.menu-toggle')
 const navigation = document.getElementById(button.getAttribute('aria-controls'))
 
+const consultingNav = navigation.querySelector('.consulting-nav')
+const consultingToggle = consultingNav.querySelector('.consulting-toggle')
+const consultingMenu = document.getElementById('consulting-submenu')
+function showWorkshops(open) {
+  consultingMenu.hidden = !open
+  consultingToggle.setAttribute('aria-expanded', String(open))
+  if (open) {
+    consultingMenu.style.removeProperty('left')
+    const edge = consultingMenu.getBoundingClientRect()
+    const shift = Math.max(10 - edge.left, Math.min(0, document.documentElement.clientWidth - edge.right - 10))
+    consultingMenu.style.left = shift + 'px'
+  }
+}
+consultingNav.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') showWorkshops(true)
+})
+consultingNav.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && !consultingMenu.contains(document.activeElement)) showWorkshops(false)
+})
+consultingToggle.addEventListener('click', () => showWorkshops(consultingMenu.hidden))
+consultingNav.addEventListener('focusout', event => {
+  if (!consultingNav.contains(event.relatedTarget)) showWorkshops(false)
+})
+document.addEventListener('pointerdown', event => {
+  if (!consultingNav.contains(event.target)) showWorkshops(false)
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !consultingMenu.hidden) {
+    if (consultingNav.contains(document.activeElement)) consultingToggle.focus()
+    showWorkshops(false)
+    event.stopPropagation()
+  }
+},true)
 function setMenu(open) {
+  if(!open) showWorkshops(false)
   navigation.classList.toggle('open', open)
   button.setAttribute('aria-expanded', String(open))
   button.textContent = open ? 'Close menu' : 'Menu'
