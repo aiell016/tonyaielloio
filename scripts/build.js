@@ -130,7 +130,7 @@ const requestHtml = ejs.render(fs.readFileSync(requestTemplate, 'utf8'),
   { page: { topics: workshopTopics }, portfolioStylesheet }, { filename: requestTemplate })
 fs.writeFileSync(path.join(dist, 'workshop-request/index.html'), requestHtml)
 
-const modified = { '/contact/': '2026-12-16' }
+const modified = { '/contact/': '2026-12-17' }
 const urls = pages.filter(page => !page.noindex).map(page => {
   const images = (page.project?.images || []).map(image =>
     '    <image:image><image:loc>' + siteUrl + '/media/' + encodeURIComponent(image.file) + '</image:loc></image:image>')

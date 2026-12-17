@@ -278,7 +278,7 @@ const workshopTopics = [
 ]
 const pages = [
   { path: '/contact/', template: 'contact', title: 'Contact Anthony Aiello | Technology & Training',
-    description: 'Send Anthony Aiello a message about AI, software development, cybersecurity or technical training. Your first consulting conversation is free.' },
+    description: 'Send Anthony Aiello a message about AI, software development, cybersecurity or technical training. Your first 30-minute consultation is free.' },
   { path: '/', template: 'home', title: 'Anthony Aiello | Linux, Cloud, AI & Technical Training',
     description: 'Computer science lecturer and technology professional with hands-on experience in Linux systems administration, cloud computing, AI, cybersecurity, and training.',
     image: homePreview ? { ...portfolioCard, file: homePreview } : portfolioCard },
