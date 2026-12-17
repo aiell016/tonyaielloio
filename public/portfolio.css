@@ -338,17 +338,4 @@ body:has(.archive-screen[open]) { overflow: hidden; }
   line-height: 1.4;
   text-align: center;
   white-space: normal;
-  background: #ff987a;
-  color: #071321;
-  border-color: #ff987a;
-  font-weight: 700;
-}
-.workshop-section > .button.workshop-cta[data-package="Custom program"]:is(:hover,:focus-visible) {
-  background: #ffb197;
-  border-color: #ffb197;
-  color: #071321;
-}
-.workshop-section > .button.workshop-cta[data-package="Custom program"]:focus-visible {
-  outline: 3px solid #f5f8ff;
-  outline-offset: 4px;
 }
