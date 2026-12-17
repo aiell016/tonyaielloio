@@ -281,6 +281,12 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 .welcome-copy .welcome-intro { color: var(--ink); font-size: clamp(1.15rem, 2.5vw, 1.45rem); }
 .welcome-copy .actions { justify-content: center; }
 .personal-home .home-work { padding-top: 1rem; }
+.personal-home .home-work .card-visual { background: transparent; }
+.personal-home .home-work .card-visual img { opacity: .84; }
+.personal-home .home-work .card-visual:is(:hover, :focus-visible) img { opacity: .94; }
+@media (prefers-reduced-motion: no-preference) {
+  .personal-home .home-work .card-visual img { transition: opacity .18s ease; }
+}
 @media (max-width: 53rem) { .personal-welcome { padding-block: 1.6rem 2rem; } }
 
 /* Keep each Skills subsection title intact; size against its own card. */
