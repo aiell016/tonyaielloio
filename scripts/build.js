@@ -123,10 +123,11 @@ for (const page of [...pages, notFound]) {
     fs.writeFileSync(path.join(folder, 'index.html'), renderPage(share))
   }
 }
+const modified = { '/contact/': '2026-12-16', '/consulting/workshops/': '2026-12-16' }
 const urls = pages.filter(page => !page.noindex).map(page => {
   const images = (page.project?.images || []).map(image =>
     '    <image:image><image:loc>' + siteUrl + '/media/' + encodeURIComponent(image.file) + '</image:loc></image:image>')
-  return ['  <url>', '    <loc>' + siteUrl + page.path + '</loc>', ...images, '  </url>'].join('\n')
+  return ['  <url>', '    <loc>' + siteUrl + page.path + '</loc>', ...(modified[page.path] ? ['    <lastmod>' + modified[page.path] + '</lastmod>'] : []), ...images, '  </url>'].join('\n')
 }).join('\n')
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls + '\n</urlset>\n')
 fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + siteUrl + '/sitemap.xml\n')
