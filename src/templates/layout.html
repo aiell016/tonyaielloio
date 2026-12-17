@@ -59,7 +59,15 @@
       <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>Menu</button>
       <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
         <% for (const [path, label] of navigation) { %>
+        <% if (path === "/consulting/") { %><div class="consulting-nav"><% } %>
         <a href="<%= path %>"<% if (page.path === path) { %> aria-current="page"<% } else if (path !== '/' && page.path.startsWith(path)) { %> aria-current="location"<% } %>><%= label %></a>
+        <% if (path === "/consulting/") { %>
+          <button class="consulting-toggle" aria-label="Consulting submenu" aria-expanded="false" aria-controls="consulting-submenu" type="button"><span aria-hidden="true">⌄</span></button>
+          <div id="consulting-submenu" hidden>
+            <a href="/consulting/workshops/"<% if (page.path === '/consulting/workshops/') { %> aria-current="page"<% } %>>Corporate Workshops &amp; Rates</a>
+          </div>
+        </div>
+        <% } %>
         <% } %>
         <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
       </nav>
