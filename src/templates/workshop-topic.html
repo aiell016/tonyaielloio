@@ -1,0 +1,29 @@
+<% const topic = page.topic %>
+<article class="wrap inner-page workshop-guide">
+  <a class="guide-back" href="/consulting/workshops/#topics">← All workshop topics</a>
+  <header class="page-intro">
+    <p class="eyebrow">Aiello IO · Corporate workshops</p>
+    <h1><%= topic.name %></h1>
+    <p><%= topic.intro %></p>
+  </header>
+  <section class="guide-audience">
+    <h2>Who it’s for</h2>
+    <p><%= topic.audience %></p>
+  </section>
+  <section class="guide-exercise">
+    <p class="eyebrow">Sample exercise</p>
+    <h2><%= topic.lab %></h2>
+    <ol>
+      <% for (const step of topic.steps) { %><li><%= step %></li><% } %>
+    </ol>
+  </section>
+  <section>
+    <h2>What your team takes away</h2>
+    <p><%= topic.takeaway %></p>
+    <p>Tell me about your team’s experience, the tools you use and a task you’d like to practice. I’ll tailor the workshop to your goals.</p>
+    <div class="guide-actions">
+      <a class="button primary" href="/consulting/workshops/?topic=<%= topic.slug %>#inquiry">Inquire about this topic</a>
+      <a href="/consulting/workshops/#packages">Compare workshop formats</a>
+    </div>
+  </section>
+</article>
