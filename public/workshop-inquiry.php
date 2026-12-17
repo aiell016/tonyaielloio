@@ -361,7 +361,7 @@ $location = field($payload, 'location', 180);
 $dates = field($payload, 'dates', 180);
 $budget = one_of(field($payload, 'budget', 50), ['','$10,000–$24,999','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
 $topics = $payload['topics'] ?? [];
-$allowedTopics = ['Applied AI & generative AI','Introduction to AI tools','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Software development with AI tools','Other / not sure'];
+$allowedTopics = ['Generative AI','Introduction to AI tools','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Software development with AI tools','Other / not sure'];
 if (!is_array($topics) || count($topics) > count($allowedTopics)) fail(422, 'Please choose valid topics.');
 foreach ($topics as $topic) if (!is_string($topic) || !in_array($topic, $allowedTopics, true)) fail(422, 'Please choose valid topics.');
 $environment = field($payload, 'environment', 1600);
