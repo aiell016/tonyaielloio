@@ -13,6 +13,31 @@
     form.elements.package.value = link.dataset.package
     form.elements.package.onchange?.()
   }))
+  if (!contact) {
+    const links=Array.from(document.querySelectorAll('.topic-link'))
+    const requested=new URLSearchParams(location.search).get('topic')
+    const index=links.findIndex(a=>a.pathname==='/consulting/workshops/'+requested+'/')
+    if(index>=0) {
+      const inputs=form.querySelectorAll('input[name="topics"]')
+      if(inputs[index]) inputs[index].checked=true
+    }
+    for (const link of links) {
+      const item=link.parentElement
+      const tip=item.querySelector('[role="tooltip"]')
+      function positionTip() {
+        item.classList.remove('dismissed')
+        tip.style.left='0px'
+        tip.classList.remove('above')
+        const rect=tip.getBoundingClientRect()
+        const shift=Math.max(12-rect.left,Math.min(0,window.innerWidth-rect.right-12))
+        tip.style.left=shift+'px'
+        if (rect.bottom>window.innerHeight-12 && link.getBoundingClientRect().top>rect.height+12) tip.classList.add('above')
+      }
+      item.addEventListener('mouseenter',positionTip)
+      link.addEventListener('focus',positionTip)
+      document.addEventListener('keydown',event=>{if(event.key==='Escape') item.classList.add('dismissed')})
+    }
+  }
   async function getConfig(view=false) {
     const headers={Accept:'application/json'}
     if (view) {
