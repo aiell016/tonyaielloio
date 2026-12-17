@@ -14,8 +14,14 @@
       <button class="button secondary" id="admin-reload" type="button">Refresh</button>
       <button class="button secondary" id="admin-logout" type="button">Sign out</button>
       <p><span class="summer-label Open">Open</span> <span class="summer-label Booked">Held or booked</span> <span class="summer-label Partial">Partial block</span> <span class="summer-label Reserved">Unavailable</span></p>
-      <p>Select a day or enter a range. The hours apply to each day in Central time. Any overlap with training hours reserves that day on the public calendar.</p>
+      <p>Click dates to block or reopen them. Click again to undo. Changes apply from 9 AM to 5 PM Central only after you save. Held and booked dates are protected.</p>
       <div id="admin-grid"></div>
+      <div id="day-actions" hidden>
+        <p id="day-summary" role="status"></p>
+        <button type="button" class="button primary" id="save-days" disabled>Save Changes</button>
+        <button type="button" class="button secondary" id="undo-days" disabled>Discard Changes</button>
+      </div>
+      <details><summary>Optional hours or date range</summary>
       <form id="admin-block" method="post" action="/workshop-inquiry.php">
         <div class="workshop-fields">
           <label>First day <input name="first" type="date" min="2027-05-21" max="2027-08-22" required></label>
@@ -25,6 +31,7 @@
         </div>
         <button class="button primary" type="submit">Block time</button>
       </form>
+      </details>
       <h3>Blocks and reservations</h3>
       <div id="admin-rows"></div>
       <h3>Workshop page visits</h3>
@@ -38,7 +45,8 @@
           </select>
         </label>
         <button type="button" id="save-policy" class="button secondary">Save retention</button>
-        <p>Visits marked Keep are exempt from automatic deletion. Cleanup runs on the next visit or log access.</p>
+        <p>Visits previously marked Keep are exempt from automatic deletion. Cleanup runs on the next visit or log access.</p>
+        <button type="button" class="button secondary" id="clear-visits" disabled>Delete All Logs</button>
         <p id="visit-count" role="status"></p>
         <div id="visit-list"></div>
         <button type="button" id="newer" class="button secondary">Newer</button>
