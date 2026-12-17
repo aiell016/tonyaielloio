@@ -327,3 +327,15 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 #workshop-submit{justify-self:start;cursor:pointer}#workshop-submit:disabled{opacity:.5;cursor:not-allowed}
 #workshop-status{padding:.75rem 1rem;background:rgba(163,245,213,.06);border:1px solid var(--line);border-radius:.5rem}
 @media(max-width:760px){.workshop-rates,.workshop-fields,#workshop-form .workshop-interest{grid-template-columns:1fr}}
+
+/* The custom program link sits directly between two paragraphs, outside the flex cards. */
+.workshop-section > .button.workshop-cta[data-package="Custom program"] {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-block: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+}
