@@ -260,3 +260,43 @@ const inquiry = workshops.nodes.find(node => node.tagName === 'form' && attr(nod
 assert(inquiry && attr(inquiry, 'method') === 'post' && attr(inquiry, 'action') === '/workshop-inquiry.php' && attr(inquiry, 'hidden') !== undefined, 'Workshop form must fail closed until configured')
 assert(fs.existsSync(fileFor('/workshop-inquiry.php')), 'Missing workshop inquiry endpoint')
 process.stdout.write('Verified static pages, links, screenshots, metadata, sitemap and retired routes.\n')
+
+// Check the PHP endpoint and run its date and storage helpers in isolation, without mail or credentials.
+{
+  const { spawnSync, execFileSync } = require('node:child_process')
+  const os = require('node:os')
+  const endpoint = fileFor('/workshop-inquiry.php')
+  const code = fs.readFileSync(endpoint, 'utf8')
+  for (const topic of workshops.nodes.filter(n => n.tagName==='input' && attr(n,'name')==='topics')) {
+    assert(code.includes("'" + attr(topic,'value') + "'"), 'Unsupported workshop topic ' + attr(topic,'value'))
+  }
+  if (spawnSync('php',['-v']).status===0) {
+    execFileSync('php',['-l',endpoint],{stdio:'inherit'})
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'workshop-check-'))
+    try {
+      const helpers = code.slice(code.indexOf('function field('),code.indexOf('/* The hosting administrator')) +
+        code.slice(code.indexOf('function workshopAddress('),code.indexOf('function verifyChallenge('))
+      const test = helpers.replace("new DateTimeImmutable('now'", "new DateTimeImmutable('2027-04-01'") + `
+        $a=schedule27([]);
+        assert(count(array_keys($a['days'],'Open',true))===94);
+        assert($a['days']['2027-05-20']==='Reserved' && $a['days']['2027-08-23']==='Reserved');
+        assert(count($a['starts']['Weekend retreat'])===14 && count($a['starts']['One-week program'])===13 && count($a['starts']['Two-week intensive'])===12);
+        $blocked=schedule27([['type'=>'block','days'=>['2027-05-21'],'from'=>'09:15','to'=>'10:00']]);
+        assert($blocked['days']['2027-05-21']==='Reserved' && !isset($blocked['starts']['Weekend retreat']['2027-05-21']));
+        $_SERVER['REMOTE_ADDR']='192.0.2.1';
+        visitStore('.','record');
+        $log=visitStore('.','visits');
+        assert($log['days']===0 && count($log['visits'])===1);
+        $id=array_key_first($log['visits']);
+        $kept=visitStore('.','protect',['id'=>$id]);
+        assert($kept['visits'][$id]['keep']===true);
+        $policy=visitStore('.','retention',['days'=>'30']);
+        assert($policy['days']===30);
+        $empty=visitStore('.','deleteVisit',['id'=>$id]);
+        assert(count($empty['visits'])===0);
+        echo "Verified workshop dates, privacy, conflicts and visit controls.\\n";
+      `
+      execFileSync('php',['-d','zend.assertions=1','-d','assert.exception=1','-r',test],{cwd:tmp,stdio:'inherit'})
+    } finally { fs.rmSync(tmp,{force:true,recursive:true}) }
+  }
+}
