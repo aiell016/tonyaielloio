@@ -10,12 +10,20 @@
     <h2>Who it’s for</h2>
     <p><%= topic.audience %></p>
   </section>
+  <section>
+    <h2>What you’ll practice</h2>
+    <div class="guide-units">
+      <% for (const [title, body] of topic.units) { %>
+        <div><h3><%= title %></h3><p><%= body %></p></div>
+      <% } %>
+    </div>
+  </section>
   <section class="guide-exercise">
-    <p class="eyebrow">Sample exercise</p>
+    <p class="eyebrow">Sample team project</p>
     <h2><%= topic.lab %></h2>
-    <ol>
-      <% for (const step of topic.steps) { %><li><%= step %></li><% } %>
-    </ol>
+    <% for (const [format, example] of topic.formats) { %>
+      <h3><%= format %></h3><p><%= example %></p>
+    <% } %>
   </section>
   <section>
     <h2>What your team takes away</h2>
@@ -25,5 +33,10 @@
       <a class="button primary" href="/consulting/workshops/?topic=<%= topic.slug %>#inquiry">Inquire about this topic</a>
       <a href="/consulting/workshops/#packages">Compare workshop formats</a>
     </div>
+  </section>
+  <section class="guide-sources">
+    <h2>Curriculum references</h2>
+    <p>Aiello IO independently designs and teaches this workshop. These references inform the topics covered. The workshop does not confer a vendor certification.</p>
+    <ul><% for (const [name, url] of topic.sources) { %><li><a href="<%= url %>" target="_blank" rel="noopener noreferrer"><%= name %></a></li><% } %></ul>
   </section>
 </article>
