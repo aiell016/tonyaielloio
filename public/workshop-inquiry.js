@@ -118,7 +118,7 @@
       }
     }
     const help=Array.from(form.querySelectorAll('p')).find(p=>p.textContent.includes('Choose a format, then select'))
-    if(help) help.textContent='Click an open day to select its full program. Friday through Sunday defaults to a weekend retreat. Choose a week first to include Friday. Click the following Monday to extend one week to two. Only submitting the form places a hold.'
+    if(help) help.textContent='Click an open day to select its full program. Friday through Sunday defaults to a weekend retreat. Click an available weekend to switch to a retreat, or Monday through Thursday to switch back to a week. Click the following Monday to extend one week to two. Only submitting the form places a hold.'
   }
   // Only offer complete ranges returned by the reservation service.
   function programForDay(data, format, date, selected) {
@@ -126,7 +126,9 @@
     const one = 'One-week program', two = 'Two-week intensive', weekend = 'Weekend retreat'
     if (format === one && selected && data.starts[two]?.[selected]?.[5] === date)
       return { format: two, start: selected, extend: true }
-    const choices = [one, weekend, two].includes(format) ? [format] : [weekend, one]
+    // Once a range is selected, let an open weekend or weekday change the format.
+    const choices = selected ? [weekend, format === two ? two : one]
+      : [one, weekend, two].includes(format) ? [format] : [weekend, one]
     for (const key of choices) {
       const ranges = data.starts[key] || {}
       if (ranges[date]) return { format: key, start: date }
@@ -160,10 +162,11 @@
         const highlighted=chosen.includes(date)
         b.className=highlighted?'Chosen':data.days[date]
         const choice=programForDay(data,format,date,selected)
+        const clear=highlighted && (!choice || choice.format===format)
         b.disabled=data.days[date]!=='Open'
         const hint=format==='Custom program' ? 'Suggest this date under Other requirements.' :
           'No complete program fits this date with the current format. Try another format or include your preferred date under Other requirements.'
-        b.title=name+' '+i+', '+b.className+(highlighted?', clear selection':choice?.extend?', extend to two weeks':choice?', '+choice.format+' starting '+choice.start:b.disabled?'':', '+hint)
+        b.title=name+' '+i+', '+b.className+(clear?', clear selection':choice?.extend?', extend to two weeks':choice?', '+choice.format+' starting '+choice.start:b.disabled?'':', '+hint)
         b.setAttribute('aria-label',b.title)
         if(!b.disabled) b.setAttribute('aria-pressed',String(highlighted))
         b.onclick=()=>{
@@ -173,8 +176,8 @@
             return
           }
           const focusDate=date
-          if(!highlighted) form.elements.package.value=choice.format
-          selected=highlighted?'':choice.start
+          if(!clear) form.elements.package.value=choice.format
+          selected=clear?'':choice.start
           draw(data)
           box.querySelector('[data-date="'+focusDate+'"]')?.focus({preventScroll:true})
         }
@@ -182,7 +185,7 @@
       }
       box.append(grid)
     }
-    document.querySelector('#selection').textContent=!Object.values(data.days).includes('Open') ? 'No dates are open for reservation yet. You can still send an inquiry with your preferred dates under Other requirements.' : format==='Custom program' ? 'Suggest your preferred dates under Other requirements. Custom schedules are arranged by consultation.' : selected ? format+' • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ')+'. Click any highlighted day to clear these dates.' : 'Select an open day for your program, or send an inquiry without dates.'
+    document.querySelector('#selection').textContent=!Object.values(data.days).includes('Open') ? 'No dates are open for reservation yet. You can still send an inquiry with your preferred dates under Other requirements.' : format==='Custom program' ? 'Suggest your preferred dates under Other requirements. Custom schedules are arranged by consultation.' : selected ? format+' • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ')+'. Use Clear dates to reset the dates and workshop format.' : 'Select an open day for your program, or send an inquiry without dates.'
     submit.textContent=selected?'Submit and hold dates':'Send workshop inquiry'
   }
   if(box) {
