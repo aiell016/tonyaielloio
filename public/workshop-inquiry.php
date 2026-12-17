@@ -78,12 +78,11 @@ function calendarSave($rows) {
     if (file_put_contents($calendarPath.'.tmp',$data) !== strlen($data) || !rename($calendarPath.'.tmp',$calendarPath)) fail(503,'Calendar unavailable.');
 }
 function schedule27($rows, $private=false) {
-    global $config;
     $today = (new DateTimeImmutable('now',new DateTimeZone('America/Chicago')))->format('Y-m-d');
     $days = []; $starts = [];
     for ($i=0;$i<123;$i++) {
         $d = gmdate('Y-m-d',gmmktime(12,0,0,5,1+$i,2027));
-        $days[$d] = $d > $today && $d >= ($config['summer_start'] ?? '9999') && $d <= ($config['summer_end'] ?? '0000') ? 'Open' : 'Unavailable';
+        $days[$d] = $d > $today && $d >= '2027-05-21' && $d <= '2027-08-22' ? 'Open' : 'Unavailable';
     }
     foreach ($rows as $r) foreach ($r['days'] as $d) {
         if ($r['type'] !== 'block') $days[$d]='Booked';
@@ -99,6 +98,49 @@ function schedule27($rows, $private=false) {
     }
     if (!$private) foreach ($days as $day=>$state) if ($state!=='Open') $days[$day]='Reserved';
     return compact('days','starts');
+}
+
+function verifyChallenge(array $payload, array $config, string $action): void {
+    $token = $payload['token'] ?? '';
+    if (!is_string($token) || strlen($token) < 10 || strlen($token) > 2048) fail(422, 'Please complete bot verification.');
+    
+    $curl = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($curl, [CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query(['secret' => $config['secret_key'], 'response' => $token]),
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8,
+        CURLOPT_FOLLOWLOCATION => false, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2]);
+    $verified = curl_exec($curl);
+    $http = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    curl_close($curl);
+    $verification = is_string($verified) ? json_decode($verified, true) : null;
+    if ($http !== 200 || !is_array($verification) || ($verification['success'] ?? false) !== true ||
+        ($verification['hostname'] ?? '') !== WORKSHOP_HOST || ($verification['action'] ?? '') !== $action) {
+        fail(422, 'Bot verification could not be confirmed. Please try again.');
+    }
+}
+
+function requestCalendarCode(array $payload, array $config, string $stateDir): void {
+    verifyChallenge($payload,$config,'calendar_login');
+    // One fixed destination. Limit sends across browsers as well as per session.
+    $stream = fopen($stateDir.'/calendar-mail.json','c+');
+    if (!$stream || !flock($stream, LOCK_EX)) fail(503,'Sign-in unavailable.');
+    $now = time();
+    $sent = json_decode(stream_get_contents($stream,2048) ?: '[]',true);
+    if (!is_array($sent)) fail(503,'Sign-in unavailable.');
+    $sent = array_values(array_filter($sent, static function($at) use ($now) {
+        return is_int($at) && $at > $now-3600;
+    }));
+    if (count($sent)>=6 || ($sent && end($sent)>$now-60)) fail(429,'Please wait before requesting another code. Up to six codes per hour are available.');
+    $sent[] = $now;
+    $json = json_encode($sent,JSON_THROW_ON_ERROR);
+    rewind($stream);
+    if (!ftruncate($stream,0) || fwrite($stream,$json)!==strlen($json) || !fflush($stream)) fail(503,'Sign-in unavailable.');
+    fclose($stream);
+    $code = (string)random_int(10000000,99999999);
+    $message = "Your Aiello IO workshop calendar code is ".$code.".\n\nIt expires in 10 minutes. Enter it only in the browser where you requested it at tony.aiello.io. If you did not request this, ignore this email. Never share the code.";
+    if (!mail($config['recipient'],'Workshop calendar sign-in code',$message,['From'=>$config['sender']])) fail(503,'Unable to send a code right now.');
+    $_SESSION['owner_challenge'] = ['hash'=>password_hash($code,PASSWORD_DEFAULT),'expires'=>$now+600,'tries'=>5];
+    reply(200,['ok'=>true]);
 }
 
 session_name('__Host-workshop-inquiry');
@@ -129,10 +171,30 @@ if (!is_array($payload) || !is_string($payload['csrf'] ?? null) ||
     !is_string($_SESSION['csrf'] ?? null) || ($_SESSION['csrf_until'] ?? 0) < time() ||
     !hash_equals($_SESSION['csrf'], $payload['csrf'])) fail(403, 'Your verification session expired. Please refresh the page.');
 if (isset($payload['manage'])) {
-    $key=$config['calendar_key'] ?? '';
-    if (strlen($key)<32 || !is_string($payload['key'] ?? null) || !hash_equals($key,$payload['key'])) fail(403,'Calendar access denied.');
+    $action=field($payload,'manage',16,true);
+    if ($action==='send') requestCalendarCode($payload,$config,$stateDir);
+    if ($action==='logout') {
+        $_SESSION=[];
+        session_destroy();
+        reply(200,['ok'=>true]);
+    }
+    if ($action==='verify') {
+        $check=$_SESSION['owner_challenge'] ?? [];
+        if (($check['expires'] ?? 0)<=time() || ($check['tries'] ?? 0)<1) {
+            unset($_SESSION['owner_challenge']);
+            fail(403,'Request a new sign-in code.');
+        }
+        --$_SESSION['owner_challenge']['tries'];
+        $code=field($payload,'code',8,true);
+        if (!password_verify($code,$check['hash'])) fail(403,'Invalid code. Try again or request a new code.');
+        unset($_SESSION['owner_challenge']);
+        if (!session_regenerate_id(true)) fail(503,'Please sign in again.');
+        $_SESSION['calendar_until']=time()+1800;
+        unset($_SESSION['csrf'],$_SESSION['csrf_until']);
+        $action='list';
+    }
+    if (($_SESSION['calendar_until'] ?? 0)<=time()) fail(401,'Sign in to manage the calendar.');
     $rows=calendarRead();
-    $action=$payload['manage'];
     $id=field($payload,'id',32);
     if ($action==='block') {
         $days=array_keys(schedule27($rows)['days']);
@@ -140,15 +202,15 @@ if (isset($payload['manage'])) {
         $b=array_search($payload['last']??null,$days,true);
         $from=field($payload,'from',5,true); $to=field($payload,'to',5,true);
         foreach ([$from,$to] as $t) if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D',$t)) fail(422,'Invalid time.');
-        if ($a===false || $b===false || $a>$b || $from >= $to) fail(422,'Check date and time order.');
+        if ($a===false || $b===false || $days[$a]<'2027-05-21' || $days[$b]>'2027-08-22' || $a>$b || $from >= $to) fail(422,'Check date and time order.');
         $days=array_slice($days,$a,$b-$a+1);
         foreach ($rows as $r) if ($r['type']!=='block' && array_intersect($days,$r['days']) && $from<'17:00' && $to>'09:00') fail(409,'Overlaps a reservation.');
         $rows[bin2hex(random_bytes(8))]=compact('days','from','to')+['type'=>'block','expires'=>0];
-    } elseif ($action==='release') unset($rows[$id]);
-    elseif ($action==='confirm' && isset($rows[$id])) $rows[$id]['expires']=0;
+    } elseif ($action==='release' && isset($rows[$id])) unset($rows[$id]);
+    elseif ($action==='confirm' && isset($rows[$id]) && $rows[$id]['expires']>0) $rows[$id]['expires']=0;
     elseif ($action!=='list') fail(409,'Refresh the calendar.');
-    calendarSave($rows);
-    reply(200,['rows'=>$rows,'calendar'=>schedule27($rows,true)]);
+    if ($action!=='list') calendarSave($rows);
+    reply(200,['until'=>$_SESSION['calendar_until'],'rows'=>$rows,'calendar'=>schedule27($rows,true)]);
 }
 if (($payload['website'] ?? '') !== '' || ($payload['consent'] ?? null) !== true) fail(422, 'Please complete the inquiry and consent field.');
 
@@ -193,28 +255,13 @@ $location = field($payload, 'location', 180);
 $dates = field($payload, 'dates', 180);
 $budget = one_of(field($payload, 'budget', 50), ['','$10,000–$24,999','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
 $topics = $payload['topics'] ?? [];
-$allowedTopics = ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Linux systems administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure'];
+$allowedTopics = ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Secure software development','Other / not sure'];
 if (!is_array($topics) || count($topics) > count($allowedTopics)) fail(422, 'Please choose valid topics.');
 foreach ($topics as $topic) if (!is_string($topic) || !in_array($topic, $allowedTopics, true)) fail(422, 'Please choose valid topics.');
 $environment = field($payload, 'environment', 1600);
 $requirements = field($payload, 'requirements', 1200);
 }
-$token = $payload['token'] ?? '';
-if (!is_string($token) || strlen($token) < 10 || strlen($token) > 2048) fail(422, 'Please complete bot verification.');
-
-$curl = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
-curl_setopt_array($curl, [CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => http_build_query(['secret' => $config['secret_key'], 'response' => $token]),
-    CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8,
-    CURLOPT_FOLLOWLOCATION => false, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2]);
-$verified = curl_exec($curl);
-$http = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
-curl_close($curl);
-$verification = is_string($verified) ? json_decode($verified, true) : null;
-if ($http !== 200 || !is_array($verification) || ($verification['success'] ?? false) !== true ||
-    ($verification['hostname'] ?? '') !== WORKSHOP_HOST || ($verification['action'] ?? '') !== WORKSHOP_ACTION) {
-    fail(422, 'Bot verification could not be confirmed. Please try again.');
-}
+verifyChallenge($payload,$config,WORKSHOP_ACTION);
 
 $reference = bin2hex(random_bytes(8));
 $held=false;
@@ -236,7 +283,7 @@ $body = $contact ? implode("\n", ['Portfolio contact', 'Reference: ' . $referenc
     'Topics: ' . implode(', ', array_unique($topics)), '',
     'Objectives:', $objectives, '', 'Current skills and technical environment:', $environment,
     '', 'Other requirements:', $requirements, '', 'Contact consent: Yes',
-    'Non-binding inquiry; no booking or payment was made.'
+    $held ? 'Approve or release this hold at https://tony.aiello.io/consulting/workshops/?manage=1#manage' : 'Non-binding inquiry; no booking or payment was made.'
 ]);
 $headers = ['From' => $config['sender'], 'Reply-To' => $email, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8'];
 /* Fixed recipient and From; user email is validated and appears only as Reply-To. */
