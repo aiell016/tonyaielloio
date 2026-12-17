@@ -185,13 +185,13 @@ if (!mailbox($email)) fail(422, 'Please enter a valid email address.');
 $phone = field($payload, 'phone', 40);
 $objectives = field($payload, 'objectives', 2400, true);
 if (!$contact) {
-$package = one_of(field($payload, 'package', 40, true), ['Weekend retreat','One-week program','Two-week intensive','Not sure yet']);
+$package = one_of(field($payload, 'package', 40, true), ['Weekend retreat','One-week program','Two-week intensive','Custom program','Not sure yet']);
 $participants = field($payload, 'participants', 3, true);
 if (!ctype_digit($participants) || (int)$participants < 1 || (int)$participants > 250) fail(422, 'Enter a participant count between 1 and 250.');
 $delivery = one_of(field($payload, 'delivery', 40, true), ['On-site','Remote','Hybrid / discuss']);
 $location = field($payload, 'location', 180);
 $dates = field($payload, 'dates', 180);
-$budget = one_of(field($payload, 'budget', 50), ['','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
+$budget = one_of(field($payload, 'budget', 50), ['','$10,000–$24,999','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
 $topics = $payload['topics'] ?? [];
 $allowedTopics = ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Linux systems administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure'];
 if (!is_array($topics) || count($topics) > count($allowedTopics)) fail(422, 'Please choose valid topics.');
