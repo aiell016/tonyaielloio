@@ -9,11 +9,17 @@
   const say = message => { status.textContent = message }
   const toggle = () => { submit.disabled = !verified || sending }
   document.querySelectorAll('.workshop-cta').forEach(link => link.addEventListener('click', () => {
+    if (document.getElementById('inquiry')?.hidden) { link.href='/consulting/workshops/#inquiry';return }
     form.elements.package.value = link.dataset.package
     form.elements.package.onchange?.()
   }))
-  async function getConfig() {
-    const res = await fetch(endpoint, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+  async function getConfig(view=false) {
+    const headers={Accept:'application/json'}
+    if (view) {
+      headers['X-Workshop-View']='1'
+      if(document.referrer) try { headers['X-Workshop-Source']=new URL(document.referrer).hostname } catch {}
+    }
+    const res = await fetch(endpoint, { credentials: 'same-origin', cache: 'no-store', headers })
     if (!res.ok) throw new Error('Configuration unavailable')
     const config = await res.json()
     if (!config.ready || typeof config.siteKey !== 'string' || typeof config.csrf !== 'string') throw new Error('Not configured')
@@ -21,7 +27,7 @@
   }
   async function start() {
     try {
-      const config = await getConfig()
+      const config = await getConfig(!contact && !!box)
       csrf = config.csrf
       if(box) draw(config.calendar)
       const script = document.createElement('script')
@@ -57,6 +63,7 @@
     if (!payload.token) { say('Please complete the verification again.'); return }
     sending = true; toggle(); say('Sending your inquiry…')
     try {
+      payload.csrf=(await getConfig()).csrf
       const response = await fetch(endpoint, { method: 'POST', credentials: 'same-origin', headers: {'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload) })
       const outcome = await response.json()
       if (!response.ok || !outcome.ok) {
@@ -112,39 +119,167 @@
     document.querySelector('#clearDates').onclick=form.elements.package.onchange
     setInterval(async()=>{if(!document.hidden && !sending && !form.hidden && !selected) try {const c=await getConfig();csrf=c.csrf;draw(c.calendar)} catch {}},60000)
   }
-  if(box && location.hash==='#manage') {
-    const panel=document.createElement('section')
-    form.before(panel)
-    panel.innerHTML='<h3>Manage availability · Central time</h3><label>Access key <input type="password" autocomplete="off"></label><button type="button">Load schedule</button><p>Block dates and daily hours</p><label>First <input type="date" min="2027-05-01" max="2027-08-31"></label><label>Last <input type="date" min="2027-05-01" max="2027-08-31"></label><label>From <input type="time" value="09:00"></label><label>To <input type="time" value="17:00"></label><button type="button">Block</button><p>Lavender · Booked or held / Peach · Partial block / Slate · Unavailable</p><div></div>'
-    const [key,first,last,from,to]=panel.querySelectorAll('input')
-    const list=panel.querySelector('div')
-    async function manage(action,id='') {
-      try {
-        csrf=(await getConfig()).csrf
-        const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf,key:key.value,manage:action,id,first:first.value,last:last.value||first.value,from:from.value,to:to.value})})
-        const result=await res.json()
-        if(!res.ok) return say(result.message)
-        say('Schedule loaded.')
-        panel.insertBefore(box,list)
-        draw(result.calendar)
-        box.querySelectorAll('button').forEach(b=>{b.disabled=false;b.onclick=()=>{first.value=last.value=b.dataset.date}})
-        list.replaceChildren()
-        for(const [ref,r] of Object.entries(result.rows)){
-          const line=document.createElement('p')
-          line.textContent=r.days.join(', ')+' • '+(r.type==='block'?r.from+'–'+r.to:r.type+' '+ref+(r.expires?' held until '+new Date(r.expires*1000).toLocaleString():' booked'))
-          for(const op of r.expires?['confirm','release']:['release']){
-            const b=document.createElement('button')
-            b.textContent=op
-            b.onclick=()=>{if(window.confirm(op+' these dates?')) manage(op,ref)}
-            line.append(' ',b)
-          }
-          list.append(line)
-        }
-      } catch {say('Could not verify the schedule. Reload before retrying.')}
+  async function adminPage() {
+    const el=id=>document.getElementById(id)
+    const panel=el('manage'), login=el('admin-login'), tools=el('admin-tools')
+    const block=el('admin-block'), verify=el('admin-verify'), request=el('email-code')
+    const note=text=>{el('admin-status').textContent=text}
+    const stamp=seconds=>new Date(seconds*1000).toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'})
+    const button=(parent,label,handler)=>{
+      const node=document.createElement('button')
+      node.type='button'
+      node.className='button secondary'
+      node.textContent=label
+      node.onclick=handler
+      parent.append(node)
     }
-    const [reload,block]=panel.querySelectorAll('button')
-    reload.onclick=()=>manage('list')
-    block.onclick=()=>manage('block')
+    let busy=false, expiry, page=0, captcha=null
+    panel.hidden=false
+    el('inquiry').hidden=true
+    panel.scrollIntoView({block:'start'})
+    const clearPrivate=()=>{
+      clearTimeout(expiry)
+      tools.hidden=true
+      el('admin-rows').replaceChildren()
+      el('visit-list').replaceChildren()
+      el('visit-tools').hidden=true
+      box.replaceChildren()
+      block.reset()
+      verify.reset()
+    }
+    window.addEventListener('pagehide',clearPrivate)
+    window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})
+    function showCalendar(result) {
+      login.hidden=true
+      tools.hidden=false
+      clearTimeout(expiry)
+      expiry=setTimeout(()=>{clearPrivate();location.reload()},Math.max(1,result.until*1000-Date.now()))
+      el('admin-grid').append(box)
+      draw(result.calendar)
+      box.querySelectorAll('button').forEach(b=>{
+        b.disabled=b.dataset.date<'2027-05-21'||b.dataset.date>'2027-08-22'||b.classList.contains('Booked')
+        b.onclick=()=>{
+          block.elements.first.value=b.dataset.date
+          block.elements.last.value=b.dataset.date
+          block.elements.from.focus()
+        }
+      })
+      const list=el('admin-rows')
+      list.replaceChildren()
+      for(const [ref,r] of Object.entries(result.rows)){
+        const line=document.createElement('p')
+        const range=r.days.join(', ')
+        line.textContent=range+' • '+(r.type==='block'?r.from+'–'+r.to:r.type+' '+ref+(r.expires?' held until '+stamp(r.expires):' booked'))
+        line.append(document.createElement('br'))
+        for(const op of r.expires?['confirm','release']:['release']){
+          const label=op==='confirm'?'Confirm booking':r.type==='block'?'Remove block':'Release dates'
+          button(line,label,()=>{if(window.confirm(label+' for '+range+'?')) run(op,{id:ref})})
+        }
+        list.append(line)
+      }
+      if(!list.children.length) list.textContent='No blocks or reservations.'
+      note('Signed in until '+stamp(result.until)+' Central.')
+    }
+    function showLog(result){
+      el('visit-tools').hidden=false
+      const visits=Object.entries(result.visits)
+      page=result.page
+      el('retention').value=String(result.days)
+      el('older').disabled=!result.more
+      el('newer').disabled=!page
+      el('visit-count').textContent=visits.length?'Visits '+(page*30+1)+'–'+(page*30+visits.length)+' · newest first':'No visits on this page.'
+      const list=el('visit-list')
+      list.replaceChildren()
+      for(const [id,v] of visits){
+        const card=document.createElement('article')
+        const browser=/Edg/i.test(v.ua)?'Edge':/Firefox|FxiOS/i.test(v.ua)?'Firefox':/Chrome|CriOS/i.test(v.ua)?'Chrome':/Safari/i.test(v.ua)?'Safari':'Other'
+        const type=/bot|spider|crawl/i.test(v.ua)?'Possible bot':/iPad|Tablet/i.test(v.ua)?'Tablet':/Mobile|Android|iPhone/i.test(v.ua)?'Mobile':'Desktop or other'
+        const title=document.createElement('strong')
+        title.textContent=stamp(v.at)+' · '+v.ip
+        const details=document.createElement('p')
+        details.textContent=browser+' · '+type+' · '+(v.source||'Direct or unknown source')+(v.keep?' · Kept':'')
+        const ua=document.createElement('small')
+        ua.textContent=v.ua
+        card.append(title,details,ua,document.createElement('br'))
+        button(card,v.keep?'Use retention setting':'Keep',()=>run(v.keep?'unprotect':'protect',{id,page}))
+        button(card,'Delete',()=>{if(confirm('Permanently delete this visit?')) run('deleteVisit',{id,page})})
+        list.append(card)
+      }
+    }
+    async function run(manage,extra={}) {
+      if(busy) return
+      busy=true
+      try {
+        const c=await getConfig()
+        const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',
+          headers:{'Content-Type':'application/json'},body:JSON.stringify({...extra,csrf:c.csrf,manage})})
+        const result=await res.json()
+        if(res.status===401){
+          clearPrivate()
+          login.hidden=false
+          note('Sign in to manage the workshop calendar.')
+          if(!el('admin-script')){
+            const script=document.createElement('script')
+            script.id='admin-script'
+            script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+            script.onload=()=>{
+              captcha=window.turnstile.render('#admin-captcha',{sitekey:c.siteKey,action:'calendar_login',
+                callback:()=>{request.disabled=false},
+                'expired-callback':()=>{request.disabled=true},
+                'error-callback':()=>{request.disabled=true;note('Please reload to retry verification.')}
+              })
+            }
+            script.onerror=()=>note('Unable to load verification. Please refresh.')
+            document.head.appendChild(script)
+          }
+          return
+        }
+        if(!res.ok){
+          note(result.message||'Unable to complete that action.')
+          el('admin-status').scrollIntoView({block:'center'})
+          return
+        }
+        if(manage==='send'){
+          verify.hidden=false
+          note('Check the workshop inbox for your sign-in code.')
+          el('admin-code').focus()
+        } else if(manage==='logout'){
+          clearPrivate()
+          location.replace('/consulting/workshops/')
+        } else if(result.visits) showLog(result)
+        else {
+          verify.reset()
+          showCalendar(result)
+          if(manage==='block'){block.reset();note('Time blocked. The public calendar now reflects your change.')}
+        }
+      } catch {
+        note('Unable to verify the result. Refresh before retrying.')
+      } finally {
+        busy=false
+        if(manage==='send' && captcha!==null){request.disabled=true;window.turnstile.reset(captcha)}
+      }
+    }
+    request.onclick=()=>run('send',{token:window.turnstile.getResponse(captcha)})
+    verify.onsubmit=e=>{e.preventDefault();run('verify',{code:el('admin-code').value})}
+    block.onsubmit=e=>{
+      e.preventDefault()
+      const values=Object.fromEntries(new FormData(block))
+      values.last=values.last||values.first
+      run('block',values)
+    }
+    el('admin-reload').onclick=()=>run('list')
+    el('admin-logout').onclick=()=>run('logout')
+    el('show-visits').onclick=()=>run('visits')
+    el('older').onclick=()=>run('visits',{page:page+1})
+    el('newer').onclick=()=>run('visits',{page:page-1})
+    el('save-policy').onclick=()=>{
+      const days=el('retention').value
+      if(days==='0'||confirm('Delete unmarked visits older than '+days+' days now and on future cleanup? This cannot be undone.')) run('retention',{days})
+    }
+    await run('list')
+  }
+  if(box && (new URLSearchParams(location.search).get('manage')==='1'||location.hash==='#manage')) {
+    adminPage()
     return
   }
   start()
