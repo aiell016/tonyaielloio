@@ -104,7 +104,7 @@
       }
       box.append(grid)
     }
-    document.querySelector('#selection').textContent=format==='Custom program' ? 'Suggest your preferred dates under Other requirements. Custom schedules are arranged by consultation.' : selected ? 'Selected • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ') : 'Choose a format and an outlined start date, or send an inquiry without dates.'
+    document.querySelector('#selection').textContent=!Object.values(data.days).includes('Open') ? 'No dates are open for reservation yet. You can still send an inquiry with your preferred dates under Other requirements.' : format==='Custom program' ? 'Suggest your preferred dates under Other requirements. Custom schedules are arranged by consultation.' : selected ? 'Selected • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ') : 'Choose a format and an outlined start date, or send an inquiry without dates.'
     submit.textContent=selected?'Submit and hold dates':'Send workshop inquiry'
   }
   if(box) {
