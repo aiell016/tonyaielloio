@@ -48,11 +48,12 @@ body::after, .ambient-grid {
 body::after {
   content: "";
   z-index: -2;
+  /* Paint continuous lines across the plane without resampling one-pixel tile edges. */
+  will-change: transform;
   background-image:
-    linear-gradient(rgba(86, 205, 237, .20) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(86, 205, 237, .20) 1px, transparent 1px);
-  background-size: var(--grid-step) var(--grid-step);
-  background-position: 0 0, calc(50% + var(--grid-step) / 2) 0;
+    repeating-linear-gradient(to bottom, rgba(86, 205, 237, .20) 0 1px, transparent 1px var(--grid-step)),
+    repeating-linear-gradient(to right, rgba(86, 205, 237, .20) 50% calc(50% + 1px),
+      transparent calc(50% + 1px) calc(50% + var(--grid-step)));
 }
 .ambient-grid { z-index: -1; }
 .grid-particle {
