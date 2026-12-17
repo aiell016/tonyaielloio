@@ -162,7 +162,7 @@ for (const page of [...pages, notFound]) {
   }
   for (const node of nodes) {
     const local = node.tagName === 'link' ? attr(node, 'href') : attr(node, 'src')
-    if (local?.startsWith('/')) assert(fs.existsSync(fileFor(local)), 'Missing file ' + local)
+    if (local?.startsWith('/')) assert(fs.existsSync(fileFor(local.split(/[?#]/)[0])), 'Missing file ' + local)
     if (node.tagName === 'a') assert(!enclosingLink(node), 'Nested anchors on ' + page.path)
   }
   documents.set(page.path, { nodes, ids: new Set(ids), links, hrefs, main })
