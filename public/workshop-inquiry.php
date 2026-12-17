@@ -144,6 +144,27 @@ function visitStore(string $root, string $action, array $payload=[]): array {
             else $records[$id]['keep']=$action==='protect';
             visitWrite($file,$records);
         }
+        // Bind confirmation to the precise set of workshop visits across all pages.
+        $files=glob($dir.'/????????.json');
+        if ($files===false) throw new RuntimeException();
+        $total=0;
+        $hash=hash_init('sha256');
+        foreach ($files as $file) {
+            if (!preg_match('/^[0-9]{8}\.json$/D',basename($file)) || is_link($file)) continue;
+            $records=visitRead($file);
+            $total+=count($records);
+            hash_update($hash,json_encode(array_keys($records),JSON_THROW_ON_ERROR));
+        }
+        $snapshot=hash_final($hash);
+        if ($action==='clearVisits') {
+            if (!$total || ($payload['snapshot']??null)!==$snapshot || ($payload['confirm']??null)!==true)
+                fail(409,'Visitor log changed. Reload the log and confirm the new count.');
+            foreach ($files as $file) {
+                if (preg_match('/^[0-9]{8}\.json$/D',basename($file)) && !is_link($file) && !unlink($file))
+                    throw new RuntimeException();
+            }
+            return ['visits'=>[],'total'=>0,'page'=>0,'days'=>$days,'more'=>false,'removed'=>$total];
+        }
         $page=max(0,min(1000000,(int)($payload['page'] ?? 0)));
         $offset=$page*30;
         $result=[];
@@ -154,7 +175,7 @@ function visitStore(string $root, string $action, array $payload=[]): array {
             $offset=0;
             if (count($result)>30) break;
         }
-        return ['days'=>$days,'page'=>$page,'more'=>count($result)>30,'visits'=>array_slice($result,0,30,true)];
+        return ['total'=>$total,'snapshot'=>$snapshot,'days'=>$days,'page'=>$page,'more'=>count($result)>30,'visits'=>array_slice($result,0,30,true)];
     } finally {
         fclose($lock);
     }
@@ -296,13 +317,38 @@ if (isset($payload['manage'])) {
         $action='list';
     }
     if (($_SESSION['calendar_until'] ?? 0)<=time()) fail(401,'Sign in to manage the calendar.');
-    if (in_array($action,['visits','retention','protect','unprotect','deleteVisit'],true)) {
+    if (in_array($action,['visits','retention','protect','unprotect','deleteVisit','clearVisits'],true)) {
         try { reply(200,visitStore($stateDir,$action,$payload)); }
         catch (Throwable $e) { fail(503,'Unable to access visitor log.'); }
     }
     $rows=calendarRead();
     $id=field($payload,'id',32);
-    if ($action==='block') {
+    if ($action==='saveDays') {
+        // Validate the entire batch under calendarRead's lock before writing.
+        $changes=$payload['changes']??null;
+        if (!is_array($changes) || !$changes || count($changes)>94) fail(422,'Select workshop dates.');
+        $eligible=schedule27([])['days'];
+        $current=schedule27($rows,true)['days'];
+        foreach ($changes as $day=>$target) {
+            if (($eligible[$day]??null)!=='Open' || !is_string($target)) fail(422,'Invalid workshop date.');
+            if ($target==='block') {
+                if ($current[$day]!=='Open') fail(409,'Availability changed. Refresh the calendar and select dates again.');
+                $rows[bin2hex(random_bytes(8))]=['days'=>[$day],'from'=>'09:00','to'=>'17:00','type'=>'block','expires'=>0];
+                continue;
+            }
+            // Reopen only the exact full-day block the administrator saw.
+            $row=$rows[$target]??null;
+            if (!$row || $row['type']!=='block' || $row['from']!=='09:00' || $row['to']!=='17:00'
+                || !in_array($day,$row['days'],true)) fail(409,'Block changed. Refresh the calendar.');
+            $remaining=array_values(array_diff($row['days'],[$day]));
+            if ($remaining) $rows[$target]['days']=$remaining;
+            else unset($rows[$target]);
+        }
+        $after=schedule27($rows,true)['days'];
+        foreach ($changes as $day=>$target) {
+            if ($target!=='block' && $after[$day]!=='Open') fail(409,'Another reservation or block covers this date. Refresh the calendar.');
+        }
+    } elseif ($action==='block') {
         $days=array_keys(schedule27($rows)['days']);
         $a=array_search($payload['first']??null,$days,true);
         $b=array_search($payload['last']??null,$days,true);
