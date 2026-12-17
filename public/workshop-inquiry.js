@@ -108,6 +108,18 @@
   })
   let calendar, selected = ''
   const box = document.querySelector('#summer')
+  if (box) {
+    const interest=form.querySelector('.workshop-interest')
+    if(interest) {
+      const first=interest.querySelector('label')
+      for(const slug of ['introduction-to-ai-tools','cybersecurity-fundamentals']) {
+        const label=interest.querySelector('[data-topic="'+slug+'"]')?.closest('label')
+        if(label && first) interest.insertBefore(label,first)
+      }
+    }
+    const help=Array.from(form.querySelectorAll('p')).find(p=>p.textContent.includes('Choose a format, then select'))
+    if(help) help.textContent='Click an outlined Friday for a weekend retreat or Monday for a weekday program. Click the following Monday to extend to two weeks when available. Dates are held only after successful submission.'
+  }
   function draw(data) {
     if (!box) return
     calendar = data
@@ -132,14 +144,17 @@
         b.dataset.date=date; b.textContent=i
         const highlighted=chosen.includes(date)
         b.className=highlighted?'Chosen':data.days[date]
-        b.disabled=!highlighted && !ranges[date]
-        b.title=name+' '+i+', '+b.className+(highlighted?', clear selection':ranges[date]?', select start':'')
+        const extend=format==='One-week program' && selected && data.starts['Two-week intensive']?.[selected]?.[5]===date
+        const nextFormat=extend?'Two-week intensive':ranges[date]?format:['One-week program','Weekend retreat','Two-week intensive'].find(key=>data.starts[key]?.[date])
+        b.disabled=!highlighted && !nextFormat
+        b.title=name+' '+i+', '+b.className+(highlighted?', clear selection':extend?', extend to two weeks':nextFormat?', '+nextFormat:'')
         b.setAttribute('aria-label',b.title)
         if(!b.disabled) b.setAttribute('aria-pressed',String(highlighted))
         b.onclick=()=>{
           if(sending) return
           const focusDate=highlighted?selected:date
-          selected=highlighted?'':date
+          if(!highlighted) form.elements.package.value=nextFormat
+          selected=highlighted?'':extend?selected:date
           draw(data)
           box.querySelector('[data-date="'+focusDate+'"]')?.focus({preventScroll:true})
         }
@@ -147,12 +162,12 @@
       }
       box.append(grid)
     }
-    document.querySelector('#selection').textContent=!Object.values(data.days).includes('Open') ? 'No dates are open for reservation yet. You can still send an inquiry with your preferred dates under Other requirements.' : format==='Custom program' ? 'Suggest your preferred dates under Other requirements. Custom schedules are arranged by consultation.' : selected ? 'Selected • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ')+'. Click any highlighted day to clear these dates.' : 'Choose a format and an outlined start date, or send an inquiry without dates.'
+    document.querySelector('#selection').textContent=!Object.values(data.days).includes('Open') ? 'No dates are open for reservation yet. You can still send an inquiry with your preferred dates under Other requirements.' : format==='Custom program' ? 'Suggest your preferred dates under Other requirements. Custom schedules are arranged by consultation.' : selected ? format+' • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ')+'. Click any highlighted day to clear these dates.' : 'Click an outlined start date to select a format automatically, or send an inquiry without dates.'
     submit.textContent=selected?'Submit and hold dates':'Send workshop inquiry'
   }
   if(box) {
-    form.elements.package.onchange=()=>{selected=''; if(calendar) draw(calendar)}
-    document.querySelector('#clearDates').onclick=form.elements.package.onchange
+    form.elements.package.onchange=()=>{if(!calendar?.starts[form.elements.package.value]?.[selected]) selected=''; if(calendar) draw(calendar)}
+    document.querySelector('#clearDates').onclick=()=>{selected=''; if(calendar) draw(calendar)}
     setInterval(async()=>{if(!document.hidden && !sending && !form.hidden && !selected) try {const c=await getConfig();csrf=c.csrf;draw(c.calendar)} catch {}},60000)
   }
   async function adminPage() {
