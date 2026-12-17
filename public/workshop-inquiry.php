@@ -63,6 +63,44 @@ if (!is_array($config) || ($config['enabled'] ?? false) !== true || !mailbox($co
     fail(503, 'Workshop email inquiries are not available yet.');
 }
 
+function calendarRead() {
+    global $stateDir, $calendarLock, $calendarPath;
+    $calendarPath = $stateDir . '/summer27.json';
+    $calendarLock = fopen($calendarPath.'.lock','c');
+    if (!$calendarLock || !flock($calendarLock, LOCK_EX)) fail(503,'Calendar unavailable.');
+    $rows = file_exists($calendarPath) ? json_decode((string)file_get_contents($calendarPath),true) : [];
+    if (!is_array($rows)) fail(503,'Calendar unavailable.');
+    return array_filter($rows, static function($r){ return !$r['expires'] || $r['expires'] > time(); });
+}
+function calendarSave($rows) {
+    global $calendarPath;
+    $data = json_encode($rows, JSON_THROW_ON_ERROR);
+    if (file_put_contents($calendarPath.'.tmp',$data) !== strlen($data) || !rename($calendarPath.'.tmp',$calendarPath)) fail(503,'Calendar unavailable.');
+}
+function schedule27($rows, $private=false) {
+    global $config;
+    $today = (new DateTimeImmutable('now',new DateTimeZone('America/Chicago')))->format('Y-m-d');
+    $days = []; $starts = [];
+    for ($i=0;$i<123;$i++) {
+        $d = gmdate('Y-m-d',gmmktime(12,0,0,5,1+$i,2027));
+        $days[$d] = $d > $today && $d >= ($config['summer_start'] ?? '9999') && $d <= ($config['summer_end'] ?? '0000') ? 'Open' : 'Unavailable';
+    }
+    foreach ($rows as $r) foreach ($r['days'] as $d) {
+        if ($r['type'] !== 'block') $days[$d]='Booked';
+        elseif ($days[$d] !== 'Unavailable' && $r['from'] < '17:00' && $r['to'] > '09:00')
+            $days[$d] = $r['from'] <= '09:00' && $r['to'] >= '17:00' ? 'Unavailable' : 'Partial';
+    }
+    $keys = array_keys($days);
+    foreach ($keys as $i=>$d) foreach (['Weekend retreat'=>3,'One-week program'=>5,'Two-week intensive'=>10] as $format=>$n) {
+        if (gmdate('N',strtotime($d.' UTC')) != ($n===3 ? 5 : 1)) continue;
+        $range = array_slice($keys,$i,min(5,$n));
+        if ($n===10) $range=array_merge($range,array_slice($keys,$i+7,5));
+        if (count($range)===$n && !array_diff($range,array_keys($days,'Open',true))) $starts[$format][$d]=$range;
+    }
+    if (!$private) foreach ($days as $day=>$state) if ($state!=='Open') $days[$day]='Reserved';
+    return compact('days','starts');
+}
+
 session_name('__Host-workshop-inquiry');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
 ini_set('session.use_strict_mode', '1');
@@ -75,7 +113,7 @@ if ($method === 'GET') {
     }
     $csrf = $_SESSION['csrf'];
     session_write_close();
-    reply(200, ['ready' => true, 'siteKey' => $config['site_key'], 'csrf' => $csrf]);
+    reply(200, ['calendar'=>schedule27(calendarRead()), 'ready' => true, 'siteKey' => $config['site_key'], 'csrf' => $csrf]);
 }
 if ($method !== 'POST') {
     header('Allow: GET, POST');
@@ -90,6 +128,28 @@ $payload = json_decode($raw, true, 12);
 if (!is_array($payload) || !is_string($payload['csrf'] ?? null) ||
     !is_string($_SESSION['csrf'] ?? null) || ($_SESSION['csrf_until'] ?? 0) < time() ||
     !hash_equals($_SESSION['csrf'], $payload['csrf'])) fail(403, 'Your verification session expired. Please refresh the page.');
+if (isset($payload['manage'])) {
+    $key=$config['calendar_key'] ?? '';
+    if (strlen($key)<32 || !is_string($payload['key'] ?? null) || !hash_equals($key,$payload['key'])) fail(403,'Calendar access denied.');
+    $rows=calendarRead();
+    $action=$payload['manage'];
+    $id=field($payload,'id',32);
+    if ($action==='block') {
+        $days=array_keys(schedule27($rows)['days']);
+        $a=array_search($payload['first']??null,$days,true);
+        $b=array_search($payload['last']??null,$days,true);
+        $from=field($payload,'from',5,true); $to=field($payload,'to',5,true);
+        foreach ([$from,$to] as $t) if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D',$t)) fail(422,'Invalid time.');
+        if ($a===false || $b===false || $a>$b || $from >= $to) fail(422,'Check date and time order.');
+        $days=array_slice($days,$a,$b-$a+1);
+        foreach ($rows as $r) if ($r['type']!=='block' && array_intersect($days,$r['days']) && $from<'17:00' && $to>'09:00') fail(409,'Overlaps a reservation.');
+        $rows[bin2hex(random_bytes(8))]=compact('days','from','to')+['type'=>'block','expires'=>0];
+    } elseif ($action==='release') unset($rows[$id]);
+    elseif ($action==='confirm' && isset($rows[$id])) $rows[$id]['expires']=0;
+    elseif ($action!=='list') fail(409,'Refresh the calendar.');
+    calendarSave($rows);
+    reply(200,['rows'=>$rows,'calendar'=>schedule27($rows,true)]);
+}
 if (($payload['website'] ?? '') !== '' || ($payload['consent'] ?? null) !== true) fail(422, 'Please complete the inquiry and consent field.');
 
 /* Bound local state by a global attempt limit and a per-address limit. Do not trust client-supplied proxy headers.
@@ -157,6 +217,16 @@ if ($http !== 200 || !is_array($verification) || ($verification['success'] ?? fa
 }
 
 $reference = bin2hex(random_bytes(8));
+$held=false;
+if (!$contact && $dates!=='') {
+    $rows=calendarRead();
+    $range=schedule27($rows)['starts'][$package][$dates] ?? null;
+    if (!$range) fail(409,'These dates are unavailable. Choose another start date.');
+    $rows[$reference]=['days'=>$range,'type'=>$package,'expires'=>time()+86400];
+    calendarSave($rows);
+    $held=true;
+    $dates=implode(', ',$range).' (24-hour hold, Central time)';
+}
 $body = $contact ? implode("\n", ['Portfolio contact', 'Reference: ' . $reference, 'Name: ' . $name, 'Email: ' . $email, 'Contact consent: Yes', '', $objectives]) : implode("\n", [
     'New Aiello IO corporate workshop inquiry', 'Reference: ' . $reference,
     'Name: ' . $name, 'Organization: ' . $company, 'Business email: ' . $email,
@@ -171,7 +241,8 @@ $body = $contact ? implode("\n", ['Portfolio contact', 'Reference: ' . $referenc
 $headers = ['From' => $config['sender'], 'Reply-To' => $email, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8'];
 /* Fixed recipient and From; user email is validated and appears only as Reply-To. */
 $sent = mail($config['recipient'], ($contact ? 'Portfolio message ' : 'Aiello IO workshop inquiry ') . $reference, $body, $headers);
+if (!$sent && $held) { unset($rows[$reference]); calendarSave($rows); }
 if (!$sent) fail(503, 'Your email could not be accepted for delivery. Please try again later or contact me on LinkedIn.');
 unset($_SESSION['csrf'], $_SESSION['csrf_until']);
 session_write_close();
-reply(200, ['ok' => true]);
+reply(200, ['ok' => true,'held'=>$held]);
