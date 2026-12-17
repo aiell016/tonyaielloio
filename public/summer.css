@@ -30,3 +30,10 @@
 #manage #summer button:enabled{outline:none;text-decoration:none}
 #manage #summer button:enabled:is(:hover,:focus-visible){outline:3px solid #f06446}
 #admin-code{letter-spacing:.15em}
+
+#visit-list article {padding:1rem 0;border-top:1px solid #8992a680;overflow-wrap:anywhere}
+#visit-list p{margin:.35rem 0}
+#visit-list small{display:inline-block;max-width:100%;margin-bottom:.5rem}
+#retention{font:inherit;padding:.6rem;border-radius:.5rem;max-width:100%;color:#172238;background:#f5f9ff}
+.summer-label.Reserved::before{background:repeating-linear-gradient(135deg,#31394b 0 5px,#394358 5px 8px)}
+.workshop-note summary{cursor:pointer}
