@@ -27,72 +27,253 @@ const workshopTopics = [
   {
     "slug": "generative-ai",
     "name": "Generative AI",
-    "tip": "Turn a short project brief into two drafts, then check every claim against the source.",
-    "audience": "Managers, analysts and communications teams who want consistent results from AI-generated content.",
-    "intro": "How do you know whether a polished draft is accurate? Start with the same source material and see how changes in instructions affect what the model produces.",
-    "lab": "Write a project update for two audiences",
-    "steps": [
-      "Read a fictional project brief. Mark the confirmed dates, the open questions and the decisions still waiting for approval.",
-      "Ask a model for a short executive summary and a separate update for the project team. Give each one a different audience, length and purpose.",
-      "Compare both drafts with the brief. Flag invented details and missing decisions, revise the instructions and repeat the check with a second brief."
+    "tip": "Test a document assistant against a revised policy and find out when it should decline to answer.",
+    "audience": "Analysts, team leads and product owners who already use a chat assistant and want to evaluate its answers. No coding required.",
+    "intro": "A customer asks whether a late return qualifies for a refund. Two versions of the policy disagree. Can your assistant find the current rule, explain the exception and tell you when a supervisor needs to decide?",
+    "units": [
+      [
+        "How language models generate answers",
+        "Explore tokens, context limits and why two plausible answers can disagree. Compare generating a reply with looking up a fact."
+      ],
+      [
+        "Prompt design and structure",
+        "Set a task, give examples and specify a response format. Test how wording affects the answer when a customer leaves out key details."
+      ],
+      [
+        "Working from approved documents",
+        "Explore retrieval-augmented generation (RAG). Break a policy into searchable sections, retrieve relevant passages and trace each claim to a source."
+      ],
+      [
+        "Evaluation and human review",
+        "Rate accuracy, evidence and completeness. Decide which requests an assistant can draft, which require a person and where an agent would need explicit permission to act."
+      ]
     ],
-    "takeaway": "A reusable prompt and a review checklist for checking facts, tone and omissions before sharing a draft."
+    "lab": "Can the assistant defend its answer?",
+    "takeaway": "A tested set of prompts, an evaluation scorecard and a decision guide for escalating uncertain answers.",
+    "formats": [
+      [
+        "Weekend retreat",
+        "Compare an unaided response with one based on a dated policy. Mark unsupported claims and rewrite the instructions."
+      ],
+      [
+        "One-week program",
+        "Build a collection of test questions, including missing facts and conflicting documents. Score alternative prompts against the same expected answers."
+      ],
+      [
+        "Two-week intensive",
+        "Prototype a document assistant for a team process. Test a policy change, examine failures and present a recommendation on where human review belongs."
+      ]
+    ],
+    "sources": [
+      [
+        "Microsoft Learn · Introduction to generative AI and agents",
+        "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/"
+      ],
+      [
+        "Microsoft Learn · Retrieval-augmented generation concepts",
+        "https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/"
+      ]
+    ]
   },
   {
     "slug": "introduction-to-ai-tools",
     "name": "Introduction to AI tools",
-    "tip": "Try an AI assistant on a familiar office task and learn how to check its answers. No coding needed.",
-    "audience": "Employees new to AI, including administrative staff, supervisors and customer support teams. No programming experience is needed.",
-    "intro": "Practice choosing a suitable tool, deciding what information is safe to enter and asking follow-up questions when an answer is unclear.",
-    "lab": "Turn meeting notes into an action list",
-    "steps": [
-      "Use sample meeting notes to identify a practical task. Remove sensitive details before opening an approved AI tool.",
-      "Write a first request in plain language. Ask for a table of owners, actions and deadlines, with missing information marked as unknown.",
-      "Check the table against the notes with a partner. Correct mistakes and turn the verified list into a follow-up email for human review."
+    "tip": "Use an AI assistant to summarize a meeting, organize a spreadsheet and draft a follow-up that you can verify.",
+    "audience": "People who use email, documents or spreadsheets and want a first hands-on experience with AI. Bring basic computer skills. No programming experience is needed.",
+    "intro": "You have a page of meeting notes, a spreadsheet of requests and ten minutes before the next meeting. Learn which tasks an AI assistant can help with, how to ask for a useful first draft and what to check before you send it.",
+    "units": [
+      [
+        "Choose the right tool",
+        "Compare search, chat and built-in document assistants. Decide when a spreadsheet formula or a direct lookup will give a better result."
+      ],
+      [
+        "Write an instruction that works",
+        "Identify the audience, supply relevant context and show the desired output. Refine an answer without starting over."
+      ],
+      [
+        "Work across common office tasks",
+        "Turn notes into action items, group customer comments, outline a presentation and adapt a message for a different audience."
+      ],
+      [
+        "Protect information and verify results",
+        "Practice removing sensitive details. Check figures against the original spreadsheet and review wording for bias, unsupported claims and missing context."
+      ]
     ],
-    "takeaway": "A starter set of everyday requests and a short guide to choosing a tool and reviewing its output."
+    "lab": "From a staff meeting to a follow-up plan",
+    "takeaway": "A set of reusable instructions for everyday tasks and a checklist for checking data and reviewing drafts.",
+    "formats": [
+      [
+        "Weekend retreat",
+        "Use fictional meeting notes to draft an email and an action list. Catch an invented deadline before the message goes out."
+      ],
+      [
+        "One-week program",
+        "Rotate through email, spreadsheet and presentation exercises. Compare the AI-assisted results with a manual check and record the corrections."
+      ],
+      [
+        "Two-week intensive",
+        "Choose a recurring team task, try several approved tools and measure time and accuracy. Teach the process to a colleague using your own examples."
+      ]
+    ],
+    "sources": [
+      [
+        "Google · AI Essentials",
+        "https://grow.google/ai-essentials/"
+      ]
+    ]
   },
   {
     "slug": "cloud-systems-engineering",
     "name": "Cloud Systems Engineering and Cloud Computing",
-    "tip": "Plan a cloud application, deploy a small service and practice recovering it after a failure.",
-    "audience": "Developers, systems administrators and technical leads who understand basic networking and want experience building cloud services.",
-    "intro": "Work through the decisions behind a cloud deployment. Compare the cost, reliability and maintenance needs of different designs for a small application.",
-    "lab": "Build and recover a team dashboard",
-    "steps": [
-      "Sketch how users reach the dashboard and where data is stored. Identify which components need public access and which can remain private.",
-      "Deploy a sample service in a training environment. Set access permissions, add a health check and review the cost of the chosen resources.",
-      "Simulate an outage, inspect the monitoring data and restore service. Record the recovery steps and remove unused resources."
+    "tip": "Design and deploy a cloud service, set access permissions, monitor its health and practice restoring it.",
+    "audience": "Developers, administrators and technical leads familiar with IP networks, operating systems and basic command-line work. The lab platform is chosen with your organization.",
+    "intro": "A registration site works well until several hundred employees enroll at once. Build a cloud environment that can handle the surge, restrict access to personal data and recover when a service fails.",
+    "units": [
+      [
+        "Architecture and cost",
+        "Compare virtual machines, containers and managed services. Estimate usage and choose a design that meets an availability target within a budget."
+      ],
+      [
+        "Identity and networking",
+        "Create roles with limited permissions, plan subnets and routing, and separate the public web service from the private data tier."
+      ],
+      [
+        "Deployment and scaling",
+        "Use a repeatable infrastructure template to deploy a service. Configure storage, health checks and traffic distribution, then observe how capacity changes under load."
+      ],
+      [
+        "Operations and recovery",
+        "Read metrics and logs, configure alerts, and restore a backup. Compare the recovery time and possible data loss with the business requirements."
+      ]
     ],
-    "takeaway": "An architecture diagram, a deployment checklist and a recovery procedure your team can adapt."
+    "lab": "Keep registration running during enrollment",
+    "takeaway": "An architecture diagram and a record of design choices. Longer programs add a deployment template, cost estimate and tested recovery procedure.",
+    "formats": [
+      [
+        "Weekend retreat",
+        "Draw the network and deploy a small web service in an isolated lab. Verify which users can reach each component."
+      ],
+      [
+        "One-week program",
+        "Add a data tier, monitoring and a load balancer. Simulate a failed instance and check whether users can still register."
+      ],
+      [
+        "Two-week intensive",
+        "Rebuild the environment from a template, rehearse a restore and compare cost and performance across two configurations. Present a design and decommission the lab resources."
+      ]
+    ],
+    "sources": [
+      [
+        "AWS Training and Certification · Architecting on AWS (PDF)",
+        "https://d1.awsstatic.com/training-and-certification/classroom-training/architecting-on-aws.pdf"
+      ],
+      [
+        "Microsoft Learning · Azure Administrator labs",
+        "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/"
+      ]
+    ]
   },
   {
     "slug": "cybersecurity-fundamentals",
     "name": "Cybersecurity fundamentals",
-    "tip": "Investigate a simulated suspicious message and practice the steps for reporting it safely.",
-    "audience": "Employees and managers across departments who use shared files, handle customer information or approve account and payment changes.",
-    "intro": "Practice recognizing warning signs and deciding when to pause, verify a request and involve the right person.",
-    "lab": "Respond to an unexpected vendor request",
-    "steps": [
-      "Review a fictional email asking for a change in payment details. Identify the signals that call for a second check.",
-      "Use a known contact channel to verify the request in a role-play. Decide what evidence to preserve and who should receive the report.",
-      "Walk through what to do if someone already responded. Review account protections and write a short escalation guide for your department."
+    "tip": "Practice verifying a suspicious request, protecting staff accounts and coordinating an incident response.",
+    "audience": "Staff, supervisors and small-business teams responsible for accounts, payments or sensitive records. No security background is required.",
+    "intro": "A familiar supplier asks you to change its bank details. A colleague says they already signed in through the email. Your team has to decide who verifies the request, what to report and how to keep legitimate payments moving.",
+    "units": [
+      [
+        "Know what is at risk",
+        "Map accounts, devices, important files and business processes. Assign an owner to each and identify what a loss of access would interrupt."
+      ],
+      [
+        "Recognize common threats",
+        "Compare simulated phishing, impersonation and malware warnings. Verify a request through a trusted channel and distinguish an unusual event from a confirmed incident."
+      ],
+      [
+        "Protect accounts and data",
+        "Practice choosing appropriate access levels, using a password manager and multifactor authentication, applying updates and sharing files safely."
+      ],
+      [
+        "Respond and recover",
+        "Recognize warning signs, preserve useful information, notify the right team and plan how to restore work from a verified backup."
+      ]
     ],
-    "takeaway": "A reporting checklist and a draft response plan that can be aligned with your organization’s security procedures."
+    "lab": "Run a suspicious-payment tabletop exercise",
+    "takeaway": "A reporting checklist, a map of response responsibilities and practical safeguards ranked by business impact.",
+    "formats": [
+      [
+        "Weekend retreat",
+        "Examine fictional messages, verify the supplier through a known contact and write a clear report for the security team."
+      ],
+      [
+        "One-week program",
+        "Review a sample access list, identify unnecessary permissions and rehearse the first response to a compromised account. Assign responsibilities and handoffs."
+      ],
+      [
+        "Two-week intensive",
+        "Run a cross-department exercise with a service interruption. Check recovery priorities, record lessons learned and present a prioritized plan for reducing risk."
+      ]
+    ],
+    "sources": [
+      [
+        "Microsoft Learn · Cybersecurity threats and mitigations",
+        "https://learn.microsoft.com/en-us/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations/"
+      ],
+      [
+        "NIST · Cybersecurity Framework 2.0 Small Business Quick-Start Guide (PDF)",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.pdf"
+      ]
+    ]
   },
   {
     "slug": "software-development-with-ai-tools",
     "name": "Software development with AI tools",
-    "tip": "Use an AI coding assistant to build a small feature, write tests and review the proposed changes.",
-    "audience": "Software developers, test engineers and technical leads who already work with code, version control and automated tests.",
-    "intro": "Explore where an AI coding assistant can save time and where developers need to inspect the details. Work in a sample repository with fictional data.",
-    "lab": "Add a scheduling rule to a small application",
-    "steps": [
-      "Define what should happen when two appointments overlap or meet at the same time boundary. Write acceptance criteria before asking for code.",
-      "Use an AI assistant to propose a change. Read the diff, question assumptions and simplify anything the team cannot explain.",
-      "Test adjacent bookings, conflicting times and invalid input. Review the final change with a teammate and document the evidence that it works."
+    "tip": "Use an AI coding assistant to understand an existing project, implement a feature and test the changes before review.",
+    "audience": "Developers and test engineers comfortable reading code, using version control and running a test suite. Examples can use the team’s preferred language and approved development tools.",
+    "intro": "Two customers request overlapping appointments. An AI assistant suggests a fix that passes the obvious test but rejects appointments that start exactly when another ends. Learn how to spot that mistake and build evidence that a change works.",
+    "units": [
+      [
+        "Understand the codebase",
+        "Use an assistant to trace a request through an unfamiliar application. Verify its explanation against the code and document the relevant dependencies."
+      ],
+      [
+        "Design and implement a feature",
+        "Write acceptance criteria, provide only the necessary project context and compare two implementation strategies. Review the proposed changes in version control."
+      ],
+      [
+        "Test and debug",
+        "Generate unit tests, add boundary cases the assistant missed and reproduce a failure. Check that a test fails for the right reason before accepting a correction."
+      ],
+      [
+        "Refactor and review",
+        "Improve readability without changing behavior. Review dependencies, data handling and maintainability, then update documentation and prepare a pull request for a colleague."
+      ]
     ],
-    "takeaway": "A reviewed feature, a set of regression tests and a code review checklist for AI-assisted work."
+    "lab": "Prevent double bookings without blocking valid requests",
+    "takeaway": "A reviewed code change and regression tests, plus a checklist for evaluating future AI-generated suggestions.",
+    "formats": [
+      [
+        "Weekend retreat",
+        "Trace the booking logic and write tests for overlapping and adjacent appointments. Review the assistant’s proposed fix line by line."
+      ],
+      [
+        "One-week program",
+        "Implement the rule across a sample application, add regression tests and document the behavior. Exchange pull requests for peer review."
+      ],
+      [
+        "Two-week intensive",
+        "Develop a team feature from an issue through review. Integrate automated tests, evaluate a refactor and demonstrate the feature with a reproducible test run."
+      ]
+    ],
+    "sources": [
+      [
+        "Microsoft Learn · AI-assisted development",
+        "https://learn.microsoft.com/en-us/training/paths/accelerate-app-development-using-github-copilot/"
+      ],
+      [
+        "Microsoft Learn · Unit testing with GitHub Copilot",
+        "https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/"
+      ]
+    ]
   }
 ]
 const pages = [
@@ -126,7 +307,7 @@ for (const topic of workshopTopics) {
     path: '/consulting/workshops/' + topic.slug + '/',
     template: 'workshop-topic', topic,
     title: topic.name + ' Workshop | Aiello IO',
-    description: topic.tip + ' Explore a sample exercise and what your team can take away.'
+    description: topic.tip + ' Compare three hands-on formats.'
   })
 }
 for (const category of categories.slice(1)) {
