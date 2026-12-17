@@ -212,11 +212,31 @@
       parent.append(node)
     }
     let busy=false, expiry, page=0, captcha=null
+    const changes=new Map()
+    const save=el('save-days'), undo=el('undo-days')
+    let current
+    function updateActions(message='') {
+      if(!save) return
+      save.disabled=undo.disabled=busy || !changes.size
+      const labels=Array.from(changes).sort().map(([d,op])=>(op==='block'?'Block ':'Reopen ')+d.slice(5).replace('-','/'))
+      el('day-summary').textContent=message || (labels.length?'Unsaved changes: '+labels.join(', '):'No unsaved changes.')
+    }
+    window.addEventListener('beforeunload',e=>{
+      if(changes.size){e.preventDefault();e.returnValue=''}
+    })
+    if(save) {
+      el('day-actions').hidden=false
+      save.onclick=()=>{if(changes.size)run('saveDays',{changes:Object.fromEntries(changes)})}
+      undo.onclick=()=>{if(!busy){changes.clear();showCalendar(current)}}
+    }
     panel.hidden=false
     el('inquiry').hidden=true
     panel.scrollIntoView({block:'start'})
     const clearPrivate=()=>{
       clearTimeout(expiry)
+      changes.clear()
+      current=null
+      updateActions()
       tools.hidden=true
       el('admin-rows').replaceChildren()
       el('visit-list').replaceChildren()
@@ -228,6 +248,9 @@
     window.addEventListener('pagehide',clearPrivate)
     window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})
     function showCalendar(result) {
+      current=result
+      changes.clear()
+      updateActions()
       login.hidden=true
       tools.hidden=false
       clearTimeout(expiry)
@@ -235,11 +258,26 @@
       el('admin-grid').append(box)
       draw(result.calendar)
       box.querySelectorAll('button').forEach(b=>{
-        b.disabled=b.dataset.date<'2027-05-21'||b.dataset.date>'2027-08-22'||b.classList.contains('Booked')
+        const day=b.dataset.date, state=result.calendar.days[day]
+        const matches=Object.entries(result.rows).filter(([,r])=>r.days.includes(day) && (r.type!=='block'||(r.from<'17:00' && r.to>'09:00')))
+        const [ref,row]=matches[0]||[]
+        const reopen=state==='Unavailable' && matches.length===1 && row.type==='block' && row.from==='09:00' && row.to==='17:00'
+        b.disabled=!save || !(state==='Open' || reopen)
+        const paint=()=>{
+          const pending=changes.has(day)
+          b.className=pending?(reopen?'Open':'Unavailable'):state
+          b.style.boxShadow=pending?'inset 0 0 0 3px #f06446':''
+          b.title=day+' · '+(pending?'Unsaved: '+b.className+' · Click to undo':b.disabled?state:reopen?'Unavailable · Click to reopen':'Open · Click to block')
+          b.setAttribute('aria-label',b.title)
+          b.setAttribute('aria-pressed',String(pending))
+        }
+        paint()
         b.onclick=()=>{
-          block.elements.first.value=b.dataset.date
-          block.elements.last.value=b.dataset.date
-          block.elements.from.focus()
+          if(busy || b.disabled)return
+          if(changes.has(day)) changes.delete(day)
+          else changes.set(day,reopen?ref:'block')
+          paint()
+          updateActions()
         }
       })
       const list=el('admin-rows')
@@ -266,6 +304,15 @@
       el('older').disabled=!result.more
       el('newer').disabled=!page
       el('visit-count').textContent=visits.length?'Visits '+(page*30+1)+'–'+(page*30+visits.length)+' · newest first':'No visits on this page.'
+      const clearLog=el('clear-visits')
+      if(clearLog){
+        clearLog.disabled=!result.total || !result.snapshot
+        clearLog.onclick=()=>{
+          if(!busy && confirm('Permanently delete all '+result.total+' workshop visitor log entries across all pages, including any marked Keep? This cannot be undone. Reservations and inquiries are unaffected.'))
+            run('clearVisits',{confirm:true,snapshot:result.snapshot})
+        }
+        if(result.removed)el('visit-count').textContent='Deleted '+result.removed+' visitor log entries.'
+      }
       const list=el('visit-list')
       list.replaceChildren()
       for(const [id,v] of visits){
@@ -279,14 +326,16 @@
         const ua=document.createElement('small')
         ua.textContent=v.ua
         card.append(title,details,ua,document.createElement('br'))
-        button(card,v.keep?'Use retention setting':'Keep',()=>run(v.keep?'unprotect':'protect',{id,page}))
-        button(card,'Delete',()=>{if(confirm('Permanently delete this visit?')) run('deleteVisit',{id,page})})
         list.append(card)
       }
     }
     async function run(manage,extra={}) {
       if(busy) return
+      const calendarAction=!['visits','retention','clearVisits'].includes(manage)
+      if(calendarAction && changes.size && manage!=='saveDays' && !window.confirm('Discard unsaved date changes and continue?')) return
+      if(calendarAction && manage!=='saveDays' && changes.size){changes.clear();showCalendar(current)}
       busy=true
+      if(manage==='saveDays') updateActions('Saving dates…')
       try {
         const c=await getConfig()
         const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',
@@ -328,12 +377,14 @@
         else {
           verify.reset()
           showCalendar(result)
+          if(manage==='saveDays')updateActions('Changes saved. The public calendar is up to date.')
           if(manage==='block'){block.reset();note('Time blocked. The public calendar now reflects your change.')}
         }
       } catch {
         note('Unable to verify the result. Refresh before retrying.')
       } finally {
         busy=false
+        if(changes.size)updateActions()
         if(manage==='send' && captcha!==null){request.disabled=true;window.turnstile.reset(captcha)}
       }
     }
