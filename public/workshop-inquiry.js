@@ -10,6 +10,7 @@
   const toggle = () => { submit.disabled = !verified || sending }
   document.querySelectorAll('.workshop-cta').forEach(link => link.addEventListener('click', () => {
     form.elements.package.value = link.dataset.package
+    form.elements.package.onchange?.()
   }))
   async function getConfig() {
     const res = await fetch(endpoint, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
@@ -22,6 +23,7 @@
     try {
       const config = await getConfig()
       csrf = config.csrf
+      if(box) draw(config.calendar)
       const script = document.createElement('script')
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
       script.async = true
@@ -58,11 +60,12 @@
       const response = await fetch(endpoint, { method: 'POST', credentials: 'same-origin', headers: {'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload) })
       const outcome = await response.json()
       if (!response.ok || !outcome.ok) {
+        if(response.status===409 && box){selected='';draw((await getConfig()).calendar)}
         say(outcome.message || 'Your inquiry was not sent. Please try again.')
         return
       }
       form.reset(); form.hidden = true
-      say(contact ? 'Thank you. Your message has been accepted for email delivery.' : 'Thank you. Your workshop inquiry has been accepted for email delivery. It is not a confirmed booking.')
+      say(outcome.held ? 'Your selected dates are held for 24 hours pending approval.' : contact ? 'Thank you. Your message has been accepted for email delivery.' : 'Thank you. Your workshop inquiry has been accepted for email delivery. It is not a confirmed booking.')
     } catch {
       say('We could not confirm that your inquiry was sent. Please try again later or contact me on LinkedIn.')
     } finally {
@@ -70,5 +73,79 @@
       if (!form.hidden && widget !== null) window.turnstile.reset(widget)
     }
   })
+  let calendar, selected = ''
+  const box = document.querySelector('#summer')
+  function draw(data) {
+    if (!box) return
+    calendar = data
+    const format = form.elements.package.value
+    const ranges = data.starts[format] || {}
+    if (!ranges[selected]) selected = ''
+    form.elements.dates.value = selected
+    const chosen = ranges[selected] || []
+    box.replaceChildren()
+    for (let m=4;m<=7;m++) {
+      const grid = document.createElement('div')
+      const month = new Date(2027,m,1)
+      const name = month.toLocaleString('en-US',{month:'long'})
+      grid.innerHTML = '<strong>'+name+' 2027</strong>' + 'Su Mo Tu We Th Fr Sa'.split(' ').map(x=>'<small>'+x+'</small>').join('')
+      for (let i=1;i<=new Date(2027,m+1,0).getDate();i++) {
+        const date = '2027-0'+(m+1)+'-'+String(i).padStart(2,'0')
+        const b=document.createElement('button')
+        b.type='button'
+        if(i===1) b.style.gridColumnStart=month.getDay()+1
+        b.dataset.date=date; b.textContent=i
+        b.className=chosen.includes(date)?'Chosen':data.days[date]
+        b.disabled=!ranges[date]
+        b.title=name+' '+i+', '+b.className+(ranges[date]?', select start':'')
+        b.setAttribute('aria-label',b.title)
+        b.onclick=()=>{ selected=date; draw(data); box.querySelectorAll('button')[Math.round((Date.parse(date)-Date.parse('2027-05-01'))/86400000)].focus() }
+        grid.append(b)
+      }
+      box.append(grid)
+    }
+    document.querySelector('#selection').textContent=selected ? 'Selected • '+chosen.map(d=>d.slice(5).replace('-','/')).join(', ') : 'Choose a format and an outlined start date, or send an inquiry without dates.'
+    submit.textContent=selected?'Submit and hold dates':'Send workshop inquiry'
+  }
+  if(box) {
+    form.elements.package.onchange=()=>{selected=''; if(calendar) draw(calendar)}
+    document.querySelector('#clearDates').onclick=form.elements.package.onchange
+    setInterval(async()=>{if(!document.hidden && !sending && !form.hidden && !selected) try {const c=await getConfig();csrf=c.csrf;draw(c.calendar)} catch {}},60000)
+  }
+  if(box && location.hash==='#manage') {
+    const panel=document.createElement('section')
+    form.before(panel)
+    panel.innerHTML='<h3>Manage availability · Central time</h3><label>Access key <input type="password" autocomplete="off"></label><button type="button">Load schedule</button><p>Block dates and daily hours</p><label>First <input type="date" min="2027-05-01" max="2027-08-31"></label><label>Last <input type="date" min="2027-05-01" max="2027-08-31"></label><label>From <input type="time" value="09:00"></label><label>To <input type="time" value="17:00"></label><button type="button">Block</button><p>Lavender · Booked or held / Peach · Partial block / Slate · Unavailable</p><div></div>'
+    const [key,first,last,from,to]=panel.querySelectorAll('input')
+    const list=panel.querySelector('div')
+    async function manage(action,id='') {
+      try {
+        csrf=(await getConfig()).csrf
+        const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf,key:key.value,manage:action,id,first:first.value,last:last.value||first.value,from:from.value,to:to.value})})
+        const result=await res.json()
+        if(!res.ok) return say(result.message)
+        say('Schedule loaded.')
+        panel.insertBefore(box,list)
+        draw(result.calendar)
+        box.querySelectorAll('button').forEach(b=>{b.disabled=false;b.onclick=()=>{first.value=last.value=b.dataset.date}})
+        list.replaceChildren()
+        for(const [ref,r] of Object.entries(result.rows)){
+          const line=document.createElement('p')
+          line.textContent=r.days.join(', ')+' • '+(r.type==='block'?r.from+'–'+r.to:r.type+' '+ref+(r.expires?' held until '+new Date(r.expires*1000).toLocaleString():' booked'))
+          for(const op of r.expires?['confirm','release']:['release']){
+            const b=document.createElement('button')
+            b.textContent=op
+            b.onclick=()=>{if(window.confirm(op+' these dates?')) manage(op,ref)}
+            line.append(' ',b)
+          }
+          list.append(line)
+        }
+      } catch {say('Could not verify the schedule. Reload before retrying.')}
+    }
+    const [reload,block]=panel.querySelectorAll('button')
+    reload.onclick=()=>manage('list')
+    block.onclick=()=>manage('block')
+    return
+  }
   start()
 })()
