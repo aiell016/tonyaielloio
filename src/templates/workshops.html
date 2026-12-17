@@ -37,7 +37,7 @@
   </section>
   <section class="workshop-section workshop-inquiry" id="inquiry" aria-labelledby="inquiry-title">
     <h2 id="inquiry-title">Tell me what your team needs</h2>
-    <p>Submit an inquiry for a tailored proposal. This is not a reservation, agreement or payment request. Please do not include credentials, confidential datasets, protected personal information or proprietary source code.</p>
+    <p>Submit an inquiry for a tailored proposal. Selected dates are held for 24 hours pending approval. No payment is taken. Please do not include credentials, confidential datasets, protected personal information or proprietary source code.</p>
     <p id="workshop-status" role="status" aria-live="polite">Online inquiries are being configured. You can still <a href="/contact/">contact me</a> about future availability.</p>
     <form id="workshop-form" method="post" action="/workshop-inquiry.php" hidden>
       <div class="workshop-fields">
@@ -49,9 +49,14 @@
         <label>Estimated participant count <span>(required)</span><input name="participants" type="number" inputmode="numeric" min="1" max="250" required></label>
         <label>Preferred delivery <span>(required)</span><select name="delivery" required><option value="">Choose delivery</option><option>On-site</option><option>Remote</option><option>Hybrid / discuss</option></select></label>
         <label>Location / time zone <span>(optional)</span><input name="location" maxlength="180" placeholder="City, state or time zone"></label>
-        <label>Preferred dates <span>(optional)</span><input name="dates" maxlength="180" placeholder="Summer 2027 dates or flexibility"></label>
+        <input type="hidden" name="dates">
         <label>Budget range <span>(optional)</span><select name="budget"><option value="">Select or leave blank</option><option>$25,000–$34,999</option><option>$35,000–$64,999</option><option>$65,000–$99,999</option><option>$100,000+</option><option>Discuss during consultation</option></select></label>
       </div>
+      <h3>Summer 2027 availability</h3>
+      <p>Mint · Open &nbsp; Slate · Reserved &nbsp; Gold · Your selection</p>
+      <p>9 AM–5 PM Central. Retreats run Friday–Sunday. Weeklong programs start Monday and meet on weekdays.</p>
+      <div id="summer"></div><p aria-live="polite" id="selection"></p>
+      <button class="button secondary" id="clearDates" type="button">Clear dates</button>
       <fieldset class="workshop-interest"><legend>Areas of interest (select all that apply)</legend>
         <% for (const topic of ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Linux systems administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
       </fieldset>
