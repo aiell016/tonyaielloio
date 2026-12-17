@@ -118,10 +118,13 @@ if (!$written) fail(503, 'Workshop verification is temporarily unavailable.');
 $_SESSION['last_attempt'] = $now;
 
 $name = field($payload, 'name', 120, true);
-$company = field($payload, 'company', 160, true);
+$contact = ($payload['kind'] ?? '') === 'contact';
+$company = $contact ? '' : field($payload, 'company', 160, true);
 $email = field($payload, 'email', 254, true);
-if (!mailbox($email)) fail(422, 'Please enter a valid business email.');
+if (!mailbox($email)) fail(422, 'Please enter a valid email address.');
 $phone = field($payload, 'phone', 40);
+$objectives = field($payload, 'objectives', 2400, true);
+if (!$contact) {
 $package = one_of(field($payload, 'package', 40, true), ['Weekend retreat','One-week program','Two-week intensive','Not sure yet']);
 $participants = field($payload, 'participants', 3, true);
 if (!ctype_digit($participants) || (int)$participants < 1 || (int)$participants > 250) fail(422, 'Enter a participant count between 1 and 250.');
@@ -133,9 +136,9 @@ $topics = $payload['topics'] ?? [];
 $allowedTopics = ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Linux systems administration','Cloud computing','Cybersecurity fundamentals','Secure software development','Other / not sure'];
 if (!is_array($topics) || count($topics) > count($allowedTopics)) fail(422, 'Please choose valid topics.');
 foreach ($topics as $topic) if (!is_string($topic) || !in_array($topic, $allowedTopics, true)) fail(422, 'Please choose valid topics.');
-$objectives = field($payload, 'objectives', 2400, true);
 $environment = field($payload, 'environment', 1600);
 $requirements = field($payload, 'requirements', 1200);
+}
 $token = $payload['token'] ?? '';
 if (!is_string($token) || strlen($token) < 10 || strlen($token) > 2048) fail(422, 'Please complete bot verification.');
 
@@ -154,7 +157,7 @@ if ($http !== 200 || !is_array($verification) || ($verification['success'] ?? fa
 }
 
 $reference = bin2hex(random_bytes(8));
-$body = implode("\n", [
+$body = $contact ? implode("\n", ['Portfolio contact', 'Reference: ' . $reference, 'Name: ' . $name, 'Email: ' . $email, 'Contact consent: Yes', '', $objectives]) : implode("\n", [
     'New Aiello IO corporate workshop inquiry', 'Reference: ' . $reference,
     'Name: ' . $name, 'Organization: ' . $company, 'Business email: ' . $email,
     'Phone: ' . $phone, 'Format: ' . $package, 'Participants: ' . $participants,
@@ -167,8 +170,8 @@ $body = implode("\n", [
 ]);
 $headers = ['From' => $config['sender'], 'Reply-To' => $email, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8'];
 /* Fixed recipient and From; user email is validated and appears only as Reply-To. */
-$sent = mail($config['recipient'], 'Aiello IO workshop inquiry ' . $reference, $body, $headers);
-if (!$sent) fail(503, 'Your email could not be accepted for delivery. Please try again later or use the general contact page.');
+$sent = mail($config['recipient'], ($contact ? 'Portfolio message ' : 'Aiello IO workshop inquiry ') . $reference, $body, $headers);
+if (!$sent) fail(503, 'Your email could not be accepted for delivery. Please try again later or contact me on LinkedIn.');
 unset($_SESSION['csrf'], $_SESSION['csrf_until']);
 session_write_close();
 reply(200, ['ok' => true]);

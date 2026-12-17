@@ -105,13 +105,12 @@ for (const page of [...pages, notFound]) {
   assert(footerNodes.some(node => node.tagName === 'a' && attr(node, 'href') === 'https://aiello.io/' && content(node) === 'Aiello.io'))
   assert(footerNodes.some(node => node.tagName === 'a' && attr(node, 'href') === profile.contactUrl), 'Missing footer contact link on ' + page.path)
   assert(!hrefs.some(href => /^mailto:/i.test(href)), 'Email link on ' + page.path)
-  const contactLinks = links.filter(link => attr(link, 'href') === profile.contactUrl)
-  const expectedContactLinks = ['about', 'contact'].includes(page.template) ? 3 : 2
+  const contactLinks = links.filter(link => content(link) === "Let\x27s Talk" && attr(link, 'href') === profile.contactUrl)
+  const expectedContactLinks = page.template === 'about' ? 3 : 2
   assert.equal(contactLinks.length, expectedContactLinks, 'Missing contact link on ' + page.path)
   for (const link of contactLinks) {
     assert.equal(content(link), "Let's Talk", 'Incorrect contact label on ' + page.path)
-    assert.equal(attr(link, 'target'), '_blank', 'Contact link must open in a new tab on ' + page.path)
-    assert.match(attr(link, 'rel') || '', /\bnoopener\b/, 'Contact link must isolate its opener on ' + page.path)
+    assert.equal(attr(link, 'target'), undefined, 'Contact links should stay in the same tab')
   }
   const canonical = all('link').find(tag => attr(tag, 'rel') === 'canonical')
   const shareImage = all('meta').find(tag => attr(tag, 'property') === 'og:image')
@@ -251,6 +250,8 @@ for (const [route, doc] of documents) {
   assert(!doc.hrefs.includes('/biography/'), 'Professional page links to personal biography on ' + route)
 }
 assert(fs.existsSync(fileFor('/.htaccess')))
+assert.equal(profile.contactUrl, '/contact/')
+assert(documents.get('/contact/').nodes.some(node => node.tagName === 'form' && attr(node, 'data-kind') === 'contact' && attr(node, 'action') === '/workshop-inquiry.php'))
 const workshops = documents.get('/consulting/workshops/')
 assert(workshops, 'Missing workshop rates page')
 for (const price of ['$25,000', '$35,000', '$65,000']) assert(content(workshops.main).includes(price), 'Missing workshop rate ' + price)

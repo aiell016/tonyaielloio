@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="/biography-film.css">
   <script src="/biography-film.js" defer></script>
   <% } %>
-  <% if (page.template === 'workshops') { %><script src="/workshop-inquiry.js" defer></script><% } %>
+  <% if (['workshops', 'contact'].includes(page.template)) { %><script src="/workshop-inquiry.js?v=2" defer></script><% } %>
   <% if (structuredData) { %><script type="application/ld+json"><%- structuredData %></script><% } %>
   <script src="<%= portfolioScript %>" defer></script>
 </head>
@@ -58,7 +58,7 @@
       <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>Menu</button>
       <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
         <% for (const [path, label] of navigation) { %>
-        <a href="<%= path %>"<% if (path === profile.contactUrl) { %> target="_blank" rel="noopener"<% } else if (page.path === path) { %> aria-current="page"<% } else if (path !== '/' && page.path.startsWith(path)) { %> aria-current="location"<% } %>><%= label %></a>
+        <a href="<%= path %>"<% if (page.path === path) { %> aria-current="page"<% } else if (path !== '/' && page.path.startsWith(path)) { %> aria-current="location"<% } %>><%= label %></a>
         <% } %>
         <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
       </nav>
@@ -67,7 +67,7 @@
   <main id="main" tabindex="-1"><%- include(page.template + '.html') %></main>
   <footer class="site-footer"><div class="wrap footer-inner">
     <span class="footer-name"><%= profile.name %></span>
-    <a href="<%= profile.contactUrl %>" target="_blank" rel="noopener"><%= profile.contactLabel %></a>
+    <a href="<%= profile.contactUrl %>"><%= profile.contactLabel %></a>
     <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
     <span>© <time id="copyright-year"><%= new Date().getUTCFullYear() %></time> <a href="https://aiello.io/">Aiello.io</a></span>
   </div></footer>

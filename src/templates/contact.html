@@ -3,9 +3,19 @@
     <h1>Let's Talk</h1>
     <p>I welcome questions from individuals, businesses, and organizations of all sizes. Tell me what you’d like to accomplish, even if you’re unsure where to start. Together, we’ll explore how technology can help.</p>
     <p><strong>Your first consultation is free.</strong> All consultations are confidential. I share details about you or your project on this site only with your explicit permission.</p>
-    <div class="actions">
-      <a class="button primary" href="<%= profile.contactUrl %>" target="_blank" rel="noopener"><%= profile.contactLabel %></a>
-      <a class="button secondary" href="<%= profile.linkedInUrl %>">Contact me on LinkedIn</a>
-    </div>
   </header>
+  <section class="workshop-section workshop-inquiry" aria-labelledby="message-title">
+    <h2 id="message-title">Send Me a Message</h2>
+    <p id="workshop-status" role="status" aria-live="polite">If the form doesn’t load, you can reach me on LinkedIn below.</p>
+    <form id="workshop-form" data-kind="contact" method="post" action="/workshop-inquiry.php" hidden>
+      <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label>Message<textarea name="objectives" rows="6" maxlength="2400" required placeholder="What would you like to discuss?"></textarea></label>
+      <div class="workshop-trap" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="workshop-consent"><input type="checkbox" name="consent" required> I agree that Aiello IO may email me about my message.</label>
+      <div id="workshop-captcha"></div>
+      <button class="button primary" id="workshop-submit" type="submit" disabled>Send Message</button>
+    </form>
+    <p><a href="<%= profile.linkedInUrl %>">Contact me on LinkedIn</a></p>
+  </section>
 </section>

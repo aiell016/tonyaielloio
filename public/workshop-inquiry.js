@@ -1,6 +1,7 @@
 (() => {
   const form = document.getElementById('workshop-form')
   if (!form) return
+  const contact = form.dataset.kind === 'contact'
   const status = document.getElementById('workshop-status')
   const submit = document.getElementById('workshop-submit')
   const endpoint = '/workshop-inquiry.php'
@@ -32,9 +33,9 @@
           'error-callback': () => { verified = false; toggle(); say('Verification unavailable. Please refresh and try again.') }
         })
         form.hidden = false
-        say('Please complete the details below and the free anti-spam verification.')
+        say(contact ? 'All fields are required.' : 'Please complete the details below and the free anti-spam verification.')
       }
-      script.onerror = () => say('Verification is unavailable. Please use the general contact page or try again later.')
+      script.onerror = () => say('Verification is unavailable. Please contact me on LinkedIn or try again later.')
       document.head.appendChild(script)
     } catch {
       // Keep inquiry inputs hidden until the private mail and verification configuration is valid.
@@ -46,6 +47,7 @@
     if (!form.reportValidity() || !verified || sending || widget === null) return
     const fields = new FormData(form)
     const payload = Object.fromEntries(['name','company','email','phone','package','participants','delivery','location','dates','budget','objectives','environment','requirements','website'].map(key => [key, fields.get(key) || '']))
+    if (contact) payload.kind = 'contact'
     payload.topics = fields.getAll('topics')
     payload.consent = fields.get('consent') === 'on'
     payload.csrf = csrf
@@ -60,9 +62,9 @@
         return
       }
       form.reset(); form.hidden = true
-      say('Thank you. Your workshop inquiry has been accepted for email delivery. It is not a confirmed booking.')
+      say(contact ? 'Thank you. Your message has been accepted for email delivery.' : 'Thank you. Your workshop inquiry has been accepted for email delivery. It is not a confirmed booking.')
     } catch {
-      say('We could not confirm that your inquiry was sent. Please try again later or use the general contact page.')
+      say('We could not confirm that your inquiry was sent. Please try again later or contact me on LinkedIn.')
     } finally {
       sending = false; verified = false; toggle()
       if (!form.hidden && widget !== null) window.turnstile.reset(widget)
