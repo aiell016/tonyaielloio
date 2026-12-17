@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Workshop inquiries &amp; availability | Aiello IO</title>
+  <link rel="stylesheet" href="<%= portfolioStylesheet %>">
+  <link rel="stylesheet" href="/summer.css?v=2">
+  <style>
+    html { scroll-padding-top: 0; }
+    body, main { min-height: 0; }
+    body::before, body::after { display: none; }
+    main { display: flow-root; max-width: 74rem; margin-inline: auto; overflow-wrap: anywhere; }
+    main .workshop-section { margin: 0; }
+    main h1 { font-size: clamp(1.45rem, 3.5vw, 2rem); letter-spacing: -.035em; }
+    main .workshop-section > p { margin-top: .8rem; }
+    main #workshop-form, main .workshop-fields > label, main #workshop-form > * { min-width: 0; }
+    main #workshop-form { grid-template-columns: minmax(0, 1fr); }
+    main .button { white-space: normal; }
+    main .standalone { padding: .75rem 1rem; }
+    @media(max-width: 350px) { main .workshop-inquiry { padding: .65rem; } }
+  </style>
+  <script src="/workshop-inquiry.js?v=8" defer></script>
+  <script src="/workshop-request/embed.js?v=1" defer></script>
+</head>
+<body>
+<main>
+  <div class="standalone"><a href="https://aiello.io/consulting/workshops/" target="_top">← Corporate Workshops &amp; Rates</a></div>
+  <%- include('workshop-form.html', { standalone: true }) %>
+  <details class="standalone workshop-note">
+    <summary>Visitor privacy</summary>
+    <p>Aiello IO logs workshop page visits to understand interest in training. Records include the time, IP address, browser and device information, and referring domain when available. The private log retains visits until manually deleted unless a shorter retention period is selected. For questions or deletion requests, <a href="https://aiello.io/contact/" target="_top">contact me</a>.</p>
+  </details>
+</main>
+</body>
+</html>

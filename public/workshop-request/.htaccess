@@ -1,0 +1,7 @@
+# This is the only cross-origin embed. The mail and admin endpoint stays same-origin.
+<IfModule mod_headers.c>
+    <Files "index.html">
+        Header always set Content-Security-Policy "frame-ancestors https://aiello.io"
+        Header always set X-Robots-Tag "noindex, nofollow"
+    </Files>
+</IfModule>

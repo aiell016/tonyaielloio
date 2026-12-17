@@ -2,7 +2,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { createHash } = require('node:crypto')
 const ejs = require('ejs')
-const { pages, portfolioCard, notFound, categories, navigation, siteUrl } = require('../src/data/pages')
+const { pages, portfolioCard, notFound, categories, navigation, siteUrl, workshopTopics } = require('../src/data/pages')
 const projects = require('../src/data/projects.json')
 const profile = require('../src/data/profile')
 
@@ -123,6 +123,13 @@ for (const page of [...pages, notFound]) {
     fs.writeFileSync(path.join(folder, 'index.html'), renderPage(share))
   }
 }
+// The inquiry iframe and top-level calendar share a host and one private reservation store.
+// Keep this utility document out of portfolio navigation, analytics and the sitemap.
+const requestTemplate = path.join(root, 'src/templates/workshop-request.html')
+const requestHtml = ejs.render(fs.readFileSync(requestTemplate, 'utf8'),
+  { page: { topics: workshopTopics }, portfolioStylesheet }, { filename: requestTemplate })
+fs.writeFileSync(path.join(dist, 'workshop-request/index.html'), requestHtml)
+
 const modified = { '/contact/': '2026-12-16', '/consulting/workshops/': '2026-12-16' }
 const urls = pages.filter(page => !page.noindex).map(page => {
   const images = (page.project?.images || []).map(image =>

@@ -61,6 +61,7 @@
       script.onload = () => {
         widget = window.turnstile.render('#workshop-captcha', {
           sitekey: config.siteKey, action: 'workshop_inquiry', theme: 'auto',
+          size: !contact && window.innerWidth < 365 ? 'compact' : 'normal',
           callback: () => { verified = true; toggle() },
           'expired-callback': () => { verified = false; toggle() },
           'error-callback': () => { verified = false; toggle(); say('Verification unavailable. Please refresh and try again.') }
@@ -313,7 +314,7 @@
     }
     await run('list')
   }
-  if(box && (new URLSearchParams(location.search).get('manage')==='1'||location.hash==='#manage')) {
+  if(box && window.top === window && (new URLSearchParams(location.search).get('manage')==='1'||location.hash==='#manage')) {
     adminPage()
     return
   }

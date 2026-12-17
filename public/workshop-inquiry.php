@@ -389,7 +389,7 @@ $body = $contact ? implode("\n", ['Portfolio contact', 'Reference: ' . $referenc
     'Topics: ' . implode(', ', array_unique($topics)), '',
     'Objectives:', $objectives, '', 'Current skills and technical environment:', $environment,
     '', 'Other requirements:', $requirements, '', 'Contact consent: Yes',
-    $held ? 'Approve or release this hold at https://tony.aiello.io/consulting/workshops/?manage=1#manage' : 'Non-binding inquiry; no booking or payment was made.'
+    $held ? 'Approve or release this hold at https://tony.aiello.io/workshop-request/?manage=1#manage' : 'Non-binding inquiry; no booking or payment was made.'
 ]);
 $headers = ['From' => $config['sender'], 'Reply-To' => $email, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8'];
 /* Fixed recipient and From; user email is validated and appears only as Reply-To. */

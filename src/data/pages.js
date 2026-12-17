@@ -336,4 +336,4 @@ const notFound = {
   path: '/404.html', template: 'not-found', title: 'Page Not Found | Tony Aiello',
   description: 'Find a project or return to Anthony Aiello’s portfolio.'
 }
-module.exports = { siteUrl, portfolioCard, pages, notFound, categories, navigation }
+module.exports = { siteUrl, portfolioCard, pages, notFound, categories, navigation, workshopTopics }
