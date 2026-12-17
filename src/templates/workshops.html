@@ -4,6 +4,9 @@
     <h1>Corporate Workshops &amp; Rates</h1>
     <p>Hands-on instruction tailored to the technology, people and outcomes that matter to your organization. Develop practical skills, work through real business challenges and leave with a plan your team can use.</p>
     <p><strong>Proposed summer availability:</strong> May 21–August 22, 2027, subject to final availability and applicable approvals. All workshops run from 9 a.m. to 5 p.m. Central time, including lunch and breaks.</p>
+    <details class="workshop-note"><summary>Visitor privacy</summary>
+      <p>Aiello IO logs workshop page visits to understand interest in training. Records include the time, IP address, browser and device information, and referring domain when available. The private log retains visits until manually deleted unless a shorter retention period is selected. For questions or deletion requests, <a href="/contact/">contact me</a>.</p>
+    </details>
   </header>
   <section aria-labelledby="packages" class="workshop-section">
     <h2 id="packages">Choose a program</h2>
@@ -38,7 +41,7 @@
   </section>
   <section class="workshop-section" aria-labelledby="topics">
     <h2 id="topics">Training built around your team</h2>
-    <div class="workshop-topics"><span>Applied AI &amp; generative AI</span><span>AI workflow automation</span><span>Responsible AI use</span><span>Cloud Systems Engineering and Cloud Computing</span><span>Cybersecurity fundamentals</span><span>Secure software development</span></div>
+    <div class="workshop-topics"><span>Applied AI &amp; generative AI</span><span>AI workflow automation</span><span>Introduction to AI tools</span><span>Cloud Systems Engineering and Cloud Computing</span><span>Cybersecurity fundamentals</span><span>Secure software development</span></div>
     <p>Start with a complimentary 20-minute discovery consultation. Follow-on implementation work is separately scoped; no university involvement or endorsement is implied.</p>
   </section>
   <section id="manage" class="workshop-section workshop-inquiry" hidden aria-labelledby="admin-title">
@@ -70,6 +73,23 @@
       </form>
       <h3>Blocks and reservations</h3>
       <div id="admin-rows"></div>
+      <h3>Workshop page visits</h3>
+      <p>Page views can include repeat visits, bots and shared IP addresses. Times are Central. This log excludes the calendar’s automatic refreshes.</p>
+      <button type="button" id="show-visits" class="button secondary">View visits</button>
+      <div id="visit-tools" hidden>
+        <label>Retention for unmarked visits
+          <select id="retention">
+            <option value="0">Keep until I delete</option>
+            <% for (const n of [30,90,180,365]) { %><option value="<%= n %>">Remove after <%= n %> days</option><% } %>
+          </select>
+        </label>
+        <button type="button" id="save-policy" class="button secondary">Save retention</button>
+        <p>Visits marked Keep are exempt from automatic deletion. Cleanup runs on the next visit or log access.</p>
+        <p id="visit-count" role="status"></p>
+        <div id="visit-list"></div>
+        <button type="button" id="newer" class="button secondary">Newer</button>
+        <button type="button" id="older" class="button secondary">Older</button>
+      </div>
     </div>
     <a href="/consulting/workshops/">Back to workshops</a>
   </section>
@@ -96,7 +116,7 @@
       <div id="summer"></div><p aria-live="polite" id="selection"></p>
       <button class="button secondary" id="clearDates" type="button">Clear dates</button>
       <fieldset class="workshop-interest"><legend>Areas of interest (select all that apply)</legend>
-        <% for (const topic of ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Secure software development','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
+        <% for (const topic of ['Applied AI & generative AI','AI workflow automation','Introduction to AI tools','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Secure software development','Other / not sure']) { %><label><input type="checkbox" name="topics" value="<%= topic %>"> <%= topic %></label><% } %>
       </fieldset>
       <label>Objectives and expected outcomes <span>(required)</span><textarea name="objectives" required maxlength="2400" rows="5" placeholder="What should participants be able to accomplish when the workshop ends?"></textarea></label>
       <label>Current skill level and technical environment <span>(optional)</span><textarea name="environment" maxlength="1600" rows="4" placeholder="Experience level, software, platforms, existing workflows or training constraints. Please keep this non-confidential."></textarea></label>
