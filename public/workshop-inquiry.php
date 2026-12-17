@@ -63,6 +63,103 @@ if (!is_array($config) || ($config['enabled'] ?? false) !== true || !mailbox($co
     fail(503, 'Workshop email inquiries are not available yet.');
 }
 
+
+// Honor CF-Connecting-IP only on connections from published Cloudflare networks.
+// https://www.cloudflare.com/ips-v4 and https://www.cloudflare.com/ips-v6
+function workshopAddress(): string {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    if (!filter_var($ip,FILTER_VALIDATE_IP)) return 'Unknown';
+    $client = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
+    if (!filter_var($client,FILTER_VALIDATE_IP)) return $ip;
+    $peer = inet_pton($ip);
+    foreach (explode(' ', '173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32') as $range) {
+        [$network,$prefix] = explode('/',$range);
+        $net = inet_pton($network);
+        $bytes = intdiv((int)$prefix,8);
+        $bits = (int)$prefix % 8;
+        if (strlen($peer)!==strlen($net) || substr($peer,0,$bytes)!==substr($net,0,$bytes)) continue;
+        if (!$bits || (ord($peer[$bytes]) >> (8-$bits)) === (ord($net[$bytes]) >> (8-$bits))) return $client;
+    }
+    return $ip;
+}
+
+function visitWrite(string $path, array $items): void {
+    $json = json_encode($items, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
+    if (file_put_contents($path.'.tmp',$json)!==strlen($json) || !rename($path.'.tmp',$path)) throw new RuntimeException();
+}
+function visitRead(string $path): array {
+    if (!is_file($path)) return [];
+    $data=json_decode((string)file_get_contents($path),true,10,JSON_THROW_ON_ERROR);
+    if (!is_array($data)) throw new RuntimeException();
+    return $data;
+}
+// Daily buckets stay outside public_html. No form data, session IDs or referrer paths.
+function visitStore(string $root, string $action, array $payload=[]): array {
+    $dir=$root.'/workshop-views';
+    if (!is_dir($dir) && !mkdir($dir,0700) && !is_dir($dir)) throw new RuntimeException();
+    $lock=fopen($dir.'/lock','c');
+    if (!$lock || !flock($lock,LOCK_EX)) throw new RuntimeException();
+    try {
+        $now=time();
+        $policy=$dir.'/policy.json';
+        $settings=visitRead($policy);
+        $days=(int)($settings['days'] ?? 0);
+        if ($action==='retention') {
+            $days=(int)one_of(field($payload,'days',3,true),['0','30','90','180','365']);
+            visitWrite($policy,['days'=>$days]);
+            $settings=[];
+        }
+        if ($days && ($settings['checked'] ?? 0)<=$now-3600) {
+            $limit=$now-$days*86400;
+            foreach (glob($dir.'/????????.json') as $file) {
+                if (basename($file,'.json')>gmdate('Ymd',$limit)) continue;
+                $records=visitRead($file);
+                $kept=array_filter($records,static function($row) use ($limit) {
+                    return $row['keep'] || $row['at']>$limit;
+                });
+                if (count($records)!==count($kept)) visitWrite($file,$kept);
+            }
+            visitWrite($policy,['days'=>$days,'checked'=>$now]);
+        }
+        if ($action==='record') {
+            $day=gmdate('Ymd',$now);
+            $file=$dir.'/'.$day.'.json';
+            $records=visitRead($file);
+            $host=substr($_SERVER['HTTP_X_WORKSHOP_SOURCE'] ?? '',0,253);
+            $records[$day.'-'.bin2hex(random_bytes(10))]=[
+                'at'=>$now,'ip'=>workshopAddress(),'keep'=>false,
+                'ua'=>substr($_SERVER['HTTP_USER_AGENT'] ?? '',0,350),
+                'source'=>filter_var($host,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME) ? $host : ''
+            ];
+            visitWrite($file,$records);
+            return [];
+        }
+        if (in_array($action,['protect','unprotect','deleteVisit'],true)) {
+            $id=field($payload,'id',29,true);
+            if (!preg_match('/^[0-9]{8}-[a-f0-9]{20}$/D',$id)) fail(422,'Invalid visit.');
+            $file=$dir.'/'.substr($id,0,8).'.json';
+            $records=visitRead($file);
+            if (!isset($records[$id])) fail(409,'Visit already removed. Refresh the log.');
+            if ($action==='deleteVisit') unset($records[$id]);
+            else $records[$id]['keep']=$action==='protect';
+            visitWrite($file,$records);
+        }
+        $page=max(0,min(1000000,(int)($payload['page'] ?? 0)));
+        $offset=$page*30;
+        $result=[];
+        foreach (array_reverse(glob($dir.'/????????.json')) as $file) {
+            $records=visitRead($file);
+            if ($offset>=count($records)) { $offset-=count($records); continue; }
+            $result+=array_slice(array_reverse($records,true),$offset,31-count($result),true);
+            $offset=0;
+            if (count($result)>30) break;
+        }
+        return ['days'=>$days,'page'=>$page,'more'=>count($result)>30,'visits'=>array_slice($result,0,30,true)];
+    } finally {
+        fclose($lock);
+    }
+}
+
 function calendarRead() {
     global $stateDir, $calendarLock, $calendarPath;
     $calendarPath = $stateDir . '/summer27.json';
@@ -155,7 +252,12 @@ if ($method === 'GET') {
     }
     $csrf = $_SESSION['csrf'];
     session_write_close();
-    reply(200, ['calendar'=>schedule27(calendarRead()), 'ready' => true, 'siteKey' => $config['site_key'], 'csrf' => $csrf]);
+    $recorded=null;
+    if (($_SERVER['HTTP_X_WORKSHOP_VIEW'] ?? '')==='1' && ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin')==='same-origin') {
+        try { visitStore($stateDir,'record'); $recorded=true; }
+        catch (Throwable $e) { $recorded=false; error_log('Workshop page view storage unavailable.'); }
+    }
+    reply(200, ['recorded'=>$recorded,'calendar'=>schedule27(calendarRead()), 'ready' => true, 'siteKey' => $config['site_key'], 'csrf' => $csrf]);
 }
 if ($method !== 'POST') {
     header('Allow: GET, POST');
@@ -194,6 +296,10 @@ if (isset($payload['manage'])) {
         $action='list';
     }
     if (($_SESSION['calendar_until'] ?? 0)<=time()) fail(401,'Sign in to manage the calendar.');
+    if (in_array($action,['visits','retention','protect','unprotect','deleteVisit'],true)) {
+        try { reply(200,visitStore($stateDir,$action,$payload)); }
+        catch (Throwable $e) { fail(503,'Unable to access visitor log.'); }
+    }
     $rows=calendarRead();
     $id=field($payload,'id',32);
     if ($action==='block') {
@@ -255,7 +361,7 @@ $location = field($payload, 'location', 180);
 $dates = field($payload, 'dates', 180);
 $budget = one_of(field($payload, 'budget', 50), ['','$10,000–$24,999','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
 $topics = $payload['topics'] ?? [];
-$allowedTopics = ['Applied AI & generative AI','AI workflow automation','Responsible AI use','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Secure software development','Other / not sure'];
+$allowedTopics = ['Applied AI & generative AI','Introduction to AI tools','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Software development with AI tools','Other / not sure'];
 if (!is_array($topics) || count($topics) > count($allowedTopics)) fail(422, 'Please choose valid topics.');
 foreach ($topics as $topic) if (!is_string($topic) || !in_array($topic, $allowedTopics, true)) fail(422, 'Please choose valid topics.');
 $environment = field($payload, 'environment', 1600);
