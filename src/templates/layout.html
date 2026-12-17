@@ -45,12 +45,11 @@
   <link rel="stylesheet" href="/biography-film.css">
   <script src="/biography-film.js" defer></script>
   <% } %>
-  <% if (['workshops', 'contact'].includes(page.template)) { %><script src="/workshop-inquiry.js?v=7" defer></script><% } %>
+  <% if (page.template === 'contact') { %><script src="/workshop-inquiry.js?v=8" defer></script><% } %>
   <% if (structuredData) { %><script type="application/ld+json"><%- structuredData %></script><% } %>
   <script src="<%= portfolioScript %>" defer></script>
-<% if (page.template === "workshops") { %><link rel="stylesheet" href="/summer.css?v=2"><% } %>
 </head>
-<body<% if (page.template === 'home' || page.template === 'consulting') { %> class="<%= page.template === 'home' ? 'personal-home' : 'consulting-page' %>"<% } %>>
+<body<% if (page.template === 'home') { %> class="personal-home"<% } %>>
   <div class="ambient-grid" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -59,15 +58,7 @@
       <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>Menu</button>
       <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
         <% for (const [path, label] of navigation) { %>
-        <% if (path === "/consulting/") { %><div class="consulting-nav"><% } %>
         <a href="<%= path %>"<% if (page.path === path) { %> aria-current="page"<% } else if (path !== '/' && page.path.startsWith(path)) { %> aria-current="location"<% } %>><%= label %></a>
-        <% if (path === "/consulting/") { %>
-          <button class="consulting-toggle" aria-label="Consulting submenu" aria-expanded="false" aria-controls="consulting-submenu" type="button"><span aria-hidden="true">⌄</span></button>
-          <div id="consulting-submenu" hidden>
-            <a href="/consulting/workshops/"<% if (page.path === '/consulting/workshops/') { %> aria-current="page"<% } %>>Corporate Workshops &amp; Rates</a>
-          </div>
-        </div>
-        <% } %>
         <% } %>
         <a href="<%= profile.linkedInUrl %>">LinkedIn</a>
       </nav>

@@ -5,6 +5,14 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteBase /
 
+# Keep old calendar management links on the host that owns the session.
+RewriteCond %{QUERY_STRING} (?:^|&)manage=1(?:&|$)
+RewriteRule ^consulting/workshops(?:/index\.html|/)?$ https://tony.aiello.io/workshop-request/ [R=301,L,NC]
+
+# Redirect even when an old index.html still exists. Keep the original query
+# and let browsers carry the fragment to the canonical directory URL.
+RewriteRule ^consulting((?:/[a-z0-9_-]+)*)(?:/index\.html|/)?$ https://aiello.io/consulting$1/ [R=301,L,NC]
+
 # Preserve bookmarks to selected work now that it is on the homepage.
 RewriteRule ^projects/selected-work(?:/index\.html|/)?$ https://tony.aiello.io/#featured [R=301,L,NC,NE]
 

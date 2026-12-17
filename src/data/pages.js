@@ -14,7 +14,7 @@ const projectIndex = projects
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
   ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
-  ['/about/', 'About'], ['/consulting/', 'Consulting'], [profile.contactUrl, profile.contactLabel]
+  ['/about/', 'About'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
   { path: '/projects/', label: 'All projects' },
@@ -282,10 +282,6 @@ const pages = [
   { path: '/', template: 'home', title: 'Anthony Aiello | Linux, Cloud, AI & Technical Training',
     description: 'Computer science lecturer and technology professional with hands-on experience in Linux systems administration, cloud computing, AI, cybersecurity, and training.',
     image: homePreview ? { ...portfolioCard, file: homePreview } : portfolioCard },
-  { path: '/consulting/', template: 'consulting', title: 'Technology Consulting & Technical Training | Anthony Aiello',
-    description: 'Explore technical training and technology consulting in Linux, cloud computing, cybersecurity, applied AI, software development, and automation.' },
-  { path: '/consulting/workshops/', template: 'workshops', topics: workshopTopics, title: 'Summer 2027 Corporate Workshops & Rates | Aiello IO',
-    description: 'Explore summer 2027 workshops on AI tools, software development, cloud computing and cybersecurity. Compare formats and request dates for your team.' },
   { path: '/biography/', template: 'biography', noindex: true, title: 'Anthony M. Aiello (DJ Tonya) | Computer Science & Milwaukee Music',
     description: 'Meet Anthony “Tony” Aiello, UW–Parkside computer science lecturer and Milwaukee’s DJ Tonya. Explore his AI research, software projects, and years at La Cage.',
     image: { file: 'la-cage-pride.webp', alt: 'A still from the La Cage Pride film that accompanies Anthony Aiello’s biography.' } },
@@ -302,14 +298,6 @@ const pages = [
         title: 'Enhancing CS Education with LAs Using AI-Empowered AIELA Program' }
     ] }
 ]
-for (const topic of workshopTopics) {
-  pages.push({
-    path: '/consulting/workshops/' + topic.slug + '/',
-    template: 'workshop-topic', topic,
-    title: topic.name + ' Workshop | Aiello IO',
-    description: topic.tip + ' Compare three hands-on formats.'
-  })
-}
 for (const category of categories.slice(1)) {
   const collection = projectIndex.filter(project => project.group === category.label)
   pages.push({ ...category, template: 'projects', title: category.heading + ' | Tony Aiello',

@@ -34,11 +34,26 @@ Edit project descriptions, links, and screenshot descriptions in `src/data/proje
 
 Native apps can list one or more `mobileDownloads` in their project entry. Give each a platform-specific button label and the actual public TestFlight, store, or signed APK URL. While an invitation is pending, use a null URL and a short `pending` message. Cards and project pages share this setting.
 
-The public contact address is in `src/data/profile.js`.
+Edit the Let’s Talk link in `src/data/profile.js` and its portfolio page in `src/templates/contact.html`.
+
+## Consulting on Aiello.io
+
+Update the public [Consulting page](https://aiello.io/consulting/), [workshop rates](https://aiello.io/consulting/workshops/) and five workshop guides in the aiello.io site. Keep topic names and slugs aligned with `workshopTopics` in `src/data/pages.js` and the allowed form values in `public/workshop-inquiry.php`. The portfolio links to selected work at `https://aiello.io/consulting/#featured`.
+
+The portfolio build omits Consulting from its navigation and sitemap. Publish the new pages and verify the inquiry form before activating the permanent redirects in `public/.htaccess`. Keep those rules ahead of the general HTTPS and directory rules because older files can remain on the server after an upload. The public paths retain their query strings and browsers carry over fragments. Old `?manage=1` calendar links stay on the portfolio host at [workshop administration](https://tony.aiello.io/workshop-request/?manage=1#manage).
+
+Run `npm test` to check every published workshop slug and the contact form markup. The local static preview skips Apache rewrites. On the host, verify that the first two requests return permanent redirects to aiello.io, the third redirects to the portfolio’s workshop administration page and the fourth returns the contact page.
+
+```sh
+curl -sSI https://tony.aiello.io/consulting/
+curl -sSI 'https://tony.aiello.io/consulting/workshops/?topic=generative-ai'
+curl -sSI 'https://tony.aiello.io/consulting/workshops/?manage=1'
+curl -sSI https://tony.aiello.io/contact/
+```
 
 ## Corporate workshop inquiry (summer 2027)
 
-The rates page is `/consulting/workshops/`. It presents non-binding starting rates; no dates are reserved and no payments are collected. Delivery remains subject to confirmed availability and applicable approvals.
+The public rates page embeds the inquiry form from `https://tony.aiello.io/workshop-request/`. The workshop form and Let’s Talk share the same `/workshop-inquiry.php` endpoint on the portfolio host. Keep the private calendar state there so existing reservations and blocks remain available. Inquiries with selected dates can hold them for 24 hours pending approval. No payment is collected.
 
 The new form requires PHP 7.4+ with session support, cURL and a configured local mail transport. Cloudflare Turnstile is verified server-side against the widget hostname `tony.aiello.io` and action `workshop_inquiry`. Create a widget for that hostname. Install a private `workshop-inquiry-config.php` **one directory above the portfolio document root**, never in Git or the public web directory, with owner-only permissions. Create an owner-only writable state directory alongside it. Example structure (placeholders only):
 

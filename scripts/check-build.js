@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { parse } = require('parse5')
-const { pages, portfolioCard, notFound, siteUrl, categories } = require('../src/data/pages')
+const { pages, portfolioCard, notFound, siteUrl, categories, workshopTopics } = require('../src/data/pages')
 const profile = require('../src/data/profile')
 const projects = require('../src/data/projects.json')
 const dist = path.resolve(__dirname, '../dist')
@@ -90,7 +90,8 @@ for (const page of [...pages, notFound]) {
     assert(all('meta').some(tag => attr(tag, 'name') === name && attr(tag, 'content') === expected), 'Missing social metadata on ' + page.path)
   }
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
-  for (const [label, route] of [['Home', '/'], ['Projects', '/projects/'], ['Skills', '/skills/'], ['About', '/about/'], ['Consulting', '/consulting/']]) {
+  assert(!ids.includes('consulting-submenu') && !content(mainNav).includes('Consulting'), 'Consulting must stay off the portfolio menu on ' + page.path)
+  for (const [label, route] of [['Home', '/'], ['Projects', '/projects/'], ['Skills', '/skills/'], ['About', '/about/'], [profile.contactLabel, profile.contactUrl]]) {
     const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
     assert(link, 'Missing ' + label + ' menu link on ' + page.path)
     assert.equal(attr(link, 'href'), route)
@@ -231,17 +232,11 @@ const personalHome = documents.get('/')
 assert(personalHome.ids.has('welcome-title'), 'Home must include the personal welcome')
 assert.deepEqual(personalHome.links.filter(link => attr(link.parentNode, 'class') === 'card-title').map(link => attr(link, 'href')), ['aiela', 'open-arms', 'carefinder'].map(slug => '/projects/' + slug + '/'))
 assert(!personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'src') === '/media/tony-welcome.webp'), 'Home must not include the portrait')
-const selectedWork = documents.get('/consulting/')
-assert(selectedWork.ids.has('technical-skills'), 'Consulting must showcase technical skills')
-assert(projectIndex.hrefs.includes('/consulting/#featured'), 'Projects must link to selected work')
-const featuredSlugs = ['open-arms','ccsc-midwest','mission-got-your-six']
-const featuredLinks = selectedWork.links.filter(link => attr(link.parentNode, 'class') === 'card-title')
-assert.deepEqual(featuredLinks.map(link => attr(link, 'href')), featuredSlugs.map(slug => '/projects/' + slug + '/'))
-for (const slug of featuredSlugs) {
-  const project = projects.find(item => item.slug === slug)
-  const image = slug === 'ccsc-midwest' ? project.images.find(item => item.site === '2020') : project.images[0]
-  if (project.images.length) checkScreenshot(selectedWork, project, image)
+for (const route of ['/projects/', '/biography/']) {
+  assert(documents.get(route).hrefs.includes('https://aiello.io/consulting/#featured'), 'Selected work link missing on ' + route)
 }
+assert(!fs.existsSync(path.join(dist, 'consulting')), 'Consulting pages must only build on aiello.io')
+assert(!sitemap.includes(siteUrl + '/consulting/'), 'Remove Consulting from the portfolio sitemap')
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
 }
@@ -249,17 +244,37 @@ for (const [route, doc] of documents) {
   if (route === '/biography/') continue
   assert(!doc.hrefs.includes('/biography/'), 'Professional page links to personal biography on ' + route)
 }
-assert(fs.existsSync(fileFor('/.htaccess')))
+// Check the two Apache redirects in order, including old explicit index.html URLs.
+// A redirect with no query or fragment in its target retains the visitor's original ones.
+const rules = fs.readFileSync(fileFor('/.htaccess'), 'utf8').split('\n').filter(line => /^Rewrite(Cond|Rule) /.test(line))
+const queryCondition = rules[0].match(/^RewriteCond %\{QUERY_STRING\} (\S+)$/)
+assert(queryCondition, 'Calendar management condition must precede the public redirect')
+const manage = new RegExp(queryCondition[1])
+assert(manage.test('manage=1') && manage.test('ref=mail&manage=1&src=link'))
+for (const query of ['', 'topic=generative-ai', 'manage=10', 'xmanage=1']) assert(!manage.test(query))
+const redirects = rules.slice(1, 3).map(line => {
+  const parts = line.match(/^RewriteRule (\S+) (https:\/\/[^?#\s]+) \[R=301,L,NC\]$/)
+  assert(parts, 'Expected a permanent redirect preserving the query string and fragment')
+  return [new RegExp(parts[1], 'i'), parts[2]]
+})
+const [[adminPath, adminTarget], [publicPath, publicTarget]] = redirects
+for (const suffix of ['', '/', '/index.html']) {
+  const workshopsPath = 'consulting/workshops' + suffix
+  assert.equal(workshopsPath.replace(adminPath, adminTarget), siteUrl + '/workshop-request/')
+  for (const route of ['consulting', 'consulting/workshops', ...workshopTopics.map(topic => 'consulting/workshops/' + topic.slug)]) {
+    assert.equal((route + suffix).replace(publicPath, publicTarget), 'https://aiello.io/' + route + '/')
+  }
+}
+for (const path of ['contact/', 'workshop-request/', 'workshop-inquiry.php', 'consulting-other/']) {
+  assert(!adminPath.test(path) && !publicPath.test(path), 'Unexpected redirect for ' + path)
+}
 assert.equal(profile.contactUrl, '/contact/')
-assert(documents.get('/contact/').nodes.some(node => node.tagName === 'form' && attr(node, 'data-kind') === 'contact' && attr(node, 'action') === '/workshop-inquiry.php'))
-const workshops = documents.get('/consulting/workshops/')
-assert(workshops, 'Missing workshop rates page')
-for (const price of ['$25,000', '$35,000', '$65,000']) assert(content(workshops.main).includes(price), 'Missing workshop rate ' + price)
-assert(selectedWork.hrefs.includes('/consulting/workshops/'), 'Consulting must link to workshop rates')
-const inquiry = workshops.nodes.find(node => node.tagName === 'form' && attr(node, 'id') === 'workshop-form')
-assert(inquiry && attr(inquiry, 'method') === 'post' && attr(inquiry, 'action') === '/workshop-inquiry.php' && attr(inquiry, 'hidden') !== undefined, 'Workshop form must fail closed until configured')
+const contact = documents.get('/contact/')
+const inquiry = contact.nodes.find(node => node.tagName === 'form' && attr(node, 'data-kind') === 'contact')
+assert(inquiry && attr(inquiry, 'method') === 'post' && attr(inquiry, 'action') === '/workshop-inquiry.php' && attr(inquiry, 'hidden') !== undefined, 'Contact form must fail closed until configured')
+assert(contact.nodes.some(node => node.tagName === 'script' && attr(node, 'src')?.split('?')[0] === '/workshop-inquiry.js'), 'Contact form script missing')
 assert(fs.existsSync(fileFor('/workshop-inquiry.php')), 'Missing workshop inquiry endpoint')
-process.stdout.write('Verified static pages, links, screenshots, metadata, sitemap and retired routes.\n')
+process.stdout.write('Verified static pages, links, screenshots, metadata, sitemap, contact form and Consulting redirects.\n')
 
 // Check the PHP endpoint and run its date and storage helpers in isolation, without mail or credentials.
 {
@@ -267,8 +282,8 @@ process.stdout.write('Verified static pages, links, screenshots, metadata, sitem
   const os = require('node:os')
   const endpoint = fileFor('/workshop-inquiry.php')
   const code = fs.readFileSync(endpoint, 'utf8')
-  for (const topic of workshops.nodes.filter(n => n.tagName==='input' && attr(n,'name')==='topics')) {
-    assert(code.includes("'" + attr(topic,'value') + "'"), 'Unsupported workshop topic ' + attr(topic,'value'))
+  for (const name of [...workshopTopics.map(topic => topic.name), 'Other / not sure']) {
+    assert(code.includes("'" + name + "'"), 'Unsupported workshop topic ' + name)
   }
   if (spawnSync('php',['-v']).status===0) {
     execFileSync('php',['-l',endpoint],{stdio:'inherit'})
