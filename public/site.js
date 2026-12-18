@@ -84,12 +84,12 @@ document.querySelectorAll('img[src="/media/dj-tonya-homepage.jpg"]').forEach(pho
 // Independent walkers follow adjacent intersections across the full visible perspective grid.
 const ambientGrid = document.querySelector('.ambient-grid')
 if (ambientGrid) {
-  const particleCount = 7 // Alternate four red lights with three gold ones.
+  const particleCount = 7
+  const palette = ['var(--brand-red)', 'var(--highlight)', 'var(--accent)', 'var(--action)']
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]
   const random = values => values[Math.floor(Math.random() * values.length)]
   let walkers = [], step = 64, bottomRow = 1
-  let crossingDelay, flybyDelay, flyby
+  let flybyDelay, flyby
   const lines = document.createElement('canvas')
   lines.className = 'grid-lines'
   lines.setAttribute('aria-hidden', 'true')
@@ -163,42 +163,72 @@ if (ambientGrid) {
     return bottomRow
   }
 
-  function nextIntersection(walker, preferredAxis) {
-    const forward = directions.filter(([dx, dy]) => dx !== -walker.dx || dy !== -walker.dy)
-    const preferred = preferredAxis === 'horizontal' ? forward.filter(([dx]) => dx !== 0)
-      : preferredAxis === 'vertical' ? forward.filter(([, dy]) => dy !== 0) : []
-    const [dx, dy] = random(preferred.length ? preferred : forward)
-    walker.dx = dx
-    walker.dy = dy
+  // Regular lights enter from the left on the first visible grid rows.
+  // The fast light alone can arrive from any edge.
+  function startWalker(walker, delay = 0) {
+    walker.y = Math.min(bottomRow - 1, 1 + Math.floor(Math.random() * Math.max(1, bottomRow / 5)))
+    walker.x = -edgeColumn(walker.y)
+    walker.dx = 1
+    walker.dy = 0
+    walker.progress = 0
+    walker.delay = delay
+    walker.speed = .75 + Math.random() * .65
+    // Aim for a column near the lower right, allowing for the perspective.
+    walker.target = Math.max(0, Math.floor((width / 2 - 6) / (step * (1 + height * slope))))
   }
 
-  function wrapAtEdge(walker) {
-    // Wrap on intersections just outside the viewport; never cut diagonally across a cell.
-    let wrapped = false
-    if (walker.y >= bottomRow && walker.dy > 0) {
-      walker.y = 0
-      wrapped = true
-    } else if (walker.y <= 0 && walker.dy < 0) {
-      walker.y = bottomRow
-      wrapped = true
+  function nextIntersection(walker) {
+    if (walker.y >= bottomRow || walker.x >= edgeColumn(walker.y)) {
+      startWalker(walker)
+      return
     }
-    const edge = edgeColumn(walker.y)
-    if (walker.x >= edge && (walker.dx > 0 || walker.x > edge)) {
-      walker.x = -edge
-      wrapped = true
-    } else if (walker.x <= -edge && (walker.dx < 0 || walker.x < -edge)) {
-      walker.x = edge
-      wrapped = true
-    }
-    return wrapped
+    const right = walker.target - walker.x
+    const down = bottomRow - 1 - walker.y
+    // Avoid following a widening column off the left side. Mix right and
+    // downward steps until reaching the last visible row, then exit right.
+    const canDescend = down > 0 && walker.x > -edgeColumn(walker.y + 1) + 1
+    const descend = canDescend && (right <= 0 || Math.random() < down / (down + right))
+    walker.dx = descend ? 0 : 1
+    walker.dy = descend ? 1 : 0
   }
 
   function positionWalker(walker) {
     const x = (walker.x + walker.dx * walker.progress) * step
     const y = (walker.y + walker.dy * walker.progress) * step
     const top = screenY(y)
-    walker.element.style.transform = 'translate(' + x * (1 + top * slope) + 'px,' + top + 'px)'
+    const left = x * (1 + top * slope)
+    walker.element.style.transform = 'translate(' + left + 'px,' + top + 'px)'
     walker.element.style.opacity = Math.min(1, Math.max(0, top / (height * .16)))
+    if (walker === flyby) leaveSparkles(left + width / 2, top)
+  }
+
+  // Space sparkles along the projected path, independent of frame rate.
+  function leaveSparkles(x, y) {
+    const dx = x - (flyby.lastX ?? x)
+    const dy = y - (flyby.lastY ?? y)
+    const distance = Math.hypot(dx, dy)
+    const gap = Math.max(10, width / 110)
+    while (flyby.nextSpark <= distance) {
+      const fraction = flyby.nextSpark / distance
+      const left = flyby.lastX + dx * fraction
+      const top = flyby.lastY + dy * fraction
+      flyby.nextSpark += gap * (.7 + Math.random() * .9)
+      if (left < 0 || left > width || top < 0 || top > height) continue
+      const spark = document.createElement('span')
+      spark.className = 'grid-sparkle'
+      spark.style.color = flyby.element.style.color
+      spark.style.left = left + Math.random() * 8 - 4 + 'px'
+      spark.style.top = top + Math.random() * 8 - 4 + 'px'
+      spark.style.width = 4 + Math.random() * 6 + 'px'
+      spark.style.opacity = Math.min(.95, top / (height * .16))
+      spark.style.setProperty('--pulse', (.8 + Math.random() * .9) + 's')
+      spark.style.setProperty('--phase', (-Math.random() * 3) + 's')
+      spark.addEventListener('animationend', () => spark.remove(), { once: true })
+      ambientGrid.append(spark)
+    }
+    flyby.nextSpark -= distance
+    flyby.lastX = x
+    flyby.lastY = y
   }
 
   function moveFlyby(dt) {
@@ -207,15 +237,16 @@ if (ambientGrid) {
       if (flybyDelay > 0) return
       const element = document.createElement('span')
       element.className = 'grid-particle grid-flyby'
+      element.style.color = random(palette)
       ambientGrid.append(element)
-      flyby = { element, progress: 0 }
+      flyby = { element, progress: 0, nextSpark: 1 }
       flyby.distance = startCrossing(flyby)
       flyby.speed = flyby.distance / (1.1 + Math.random() * .6)
-    }
-    flyby.progress += dt * flyby.speed
-    if (flyby.progress < flyby.distance) {
       positionWalker(flyby)
-    } else {
+    }
+    flyby.progress = Math.min(flyby.distance, flyby.progress + dt * flyby.speed)
+    positionWalker(flyby)
+    if (flyby.progress >= flyby.distance) {
       flyby.element.remove()
       flyby = null
       flybyDelay = 12 + Math.random() * 12
@@ -225,24 +256,17 @@ if (ambientGrid) {
   function tick(time) {
     const dt = previousTime ? Math.min((time - previousTime) / 1000, 0.08) : 0
     previousTime = time
-    crossingDelay -= dt
     for (const walker of walkers) {
+      if (walker.delay > 0) {
+        walker.delay -= dt
+        continue
+      }
       walker.progress += dt * walker.speed
       while (walker.progress >= 1) {
         walker.progress -= 1
         walker.x += walker.dx
         walker.y += walker.dy
-        // Occasionally send one of the regular lights straight across, between wraps.
-        if (wrapAtEdge(walker)) {
-          if (walker.crossing) {
-            walker.crossing = false
-            crossingDelay = 6 + Math.random() * 10
-          } else if (crossingDelay <= 0) {
-            startCrossing(walker)
-            walker.crossing = true
-            crossingDelay = Infinity
-          }
-        } else if (!walker.crossing) nextIntersection(walker)
+        nextIntersection(walker)
       }
       positionWalker(walker)
     }
@@ -258,22 +282,18 @@ if (ambientGrid) {
     walkers = []
     flyby = null
     flybyDelay = 5 + Math.random() * 5
-    crossingDelay = 3 + Math.random() * 4
     const gridStyle = getComputedStyle(ambientGrid)
     step = parseFloat(gridStyle.getPropertyValue('--grid-step')) || 64
     if (!drawLines() || motion.matches) return
+    // Draw without replacement so every accent is represented.
+    const colors = [...palette, ...palette]
     for (let i = 0; i < particleCount; i++) {
       const element = document.createElement('span')
       element.className = 'grid-particle'
+      element.style.color = colors.splice(Math.floor(Math.random() * colors.length), 1)[0]
       ambientGrid.append(element)
-      const y = Math.min(bottomRow - 1, 1 + Math.floor((i + Math.random()) * (bottomRow - 1) / particleCount))
-      const edge = edgeColumn(y)
-      const walker = {
-        element, x: Math.round(-edge + 1 + (2 * (edge - 1) * i / (particleCount - 1))),
-        y, dx: 0, dy: 0, progress: Math.random(),
-        speed: .75 + Math.random() * .65
-      }
-      nextIntersection(walker, i % 4 < 2 ? 'horizontal' : 'vertical')
+      const walker = { element }
+      startWalker(walker, i * .95)
       positionWalker(walker)
       walkers.push(walker)
     }
