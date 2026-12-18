@@ -302,7 +302,6 @@ body:has(.archive-screen[open]) { overflow: hidden; }
   margin-top: 1rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.5;
   color: var(--ink); text-wrap: balance;
 }
-.welcome-intro span { white-space: nowrap; }
 .personal-home .home-work { padding-block: .5rem 2rem; }
 .personal-home .work-card { display: flex; flex-direction: column; }
 .personal-home .image-credit { order: 1; margin: auto 1.15rem .9rem; font-size: .8rem; text-wrap: balance; }
