@@ -249,7 +249,7 @@ assert.deepEqual(filmSources.map(node => attr(node, 'src')), ['/media/la-cage-pr
 
 const personalHome = documents.get('/')
 assert(personalHome.ids.has('welcome-title'), 'Home must include the personal welcome')
-assert.deepEqual(personalHome.links.filter(link => attr(link.parentNode, 'class') === 'card-title').map(link => attr(link, 'href')), ['aiela', 'open-arms', 'mission-got-your-six'].map(slug => '/projects/' + slug + '/'))
+assert.deepEqual(personalHome.links.filter(link => attr(link.parentNode, 'class') === 'card-title').map(link => attr(link, 'href')), ['still-matter-games', 'open-arms', 'mission-got-your-six'].map(slug => '/projects/' + slug + '/'))
 assert(!personalHome.nodes.some(node => node.tagName === 'img' && attr(node, 'src') === '/media/tony-welcome.webp'), 'Home must not include the portrait')
 for (const route of ['/projects/', '/biography/']) {
   assert(documents.get(route).hrefs.includes('https://aiello.io/consulting/#featured'), 'Selected work link missing on ' + route)
