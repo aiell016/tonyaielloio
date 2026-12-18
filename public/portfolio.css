@@ -59,25 +59,12 @@ body::before {
   filter: drop-shadow(0 0 3px currentColor);
   will-change: transform;
 }
-.grid-sparkle {
-  position: absolute;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  animation: sparkle-fade 10s linear forwards;
-}
-.grid-sparkle::before {
-  content: "";
+.grid-sparkles {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, #fff 0 7%, currentColor 25%);
-  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
-  animation: sparkle-pulse var(--pulse) ease-in-out var(--phase) infinite alternate;
+  width: 100%;
+  height: 100%;
 }
-@keyframes sparkle-pulse {
-  from { opacity: .22; transform: scale(.6); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes sparkle-fade { to { opacity: 0; } }
 @media (max-width: 760px) {
   .grid-lines, .ambient-grid {
     top: 45%;
@@ -87,7 +74,7 @@ body::before {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .grid-particle, .grid-sparkle { display: none; }
+  .grid-particle, .grid-sparkles { display: none; }
 }
 @media print {
   body::before, .grid-lines, .ambient-grid { display: none; }

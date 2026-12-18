@@ -89,7 +89,14 @@ if (ambientGrid) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const random = values => values[Math.floor(Math.random() * values.length)]
   let walkers = [], step = 64, bottomRow = 1
-  let flybyDelay, flyby
+  const flybyInterval = 2000
+  const sparkleLifetime = 10000
+  const flybys = [], sparkles = []
+  let nextFlyby
+  const trails = document.createElement('canvas')
+  trails.className = 'grid-sparkles'
+  const glow = trails.getContext('2d')
+  const sprites = new Map()
   const lines = document.createElement('canvas')
   lines.className = 'grid-lines'
   lines.setAttribute('aria-hidden', 'true')
@@ -143,20 +150,22 @@ if (ambientGrid) {
     return Math.max(1, Math.ceil((width / 2 + 6) / (step * spread)))
   }
 
+  function takeRandom(items) {
+    return items.splice(Math.floor(Math.random() * items.length), 1)[0]
+  }
+
   // Start just outside the grid and return the length of the pass in cells.
-  function startCrossing(walker) {
+  function startCrossing(walker, rows, columns) {
     const direction = random([-1, 1])
-    if (bottomRow > 1 && Math.random() < .5) {
-      walker.y = 1 + Math.floor(Math.random() * (bottomRow - 1))
+    if (rows.length && (!columns.length || Math.random() < .5)) {
+      walker.y = takeRandom(rows)
       const edge = edgeColumn(walker.y)
       walker.x = -direction * edge
       walker.dx = direction
       walker.dy = 0
       return edge * 2
     }
-    // Only choose columns that stay on screen as the grid widens.
-    const limit = Math.max(0, Math.floor((width / 2 - 6) / (step * (1 + height * slope))))
-    walker.x = Math.floor(Math.random() * (2 * limit + 1)) - limit
+    walker.x = takeRandom(columns)
     walker.y = direction > 0 ? 0 : bottomRow
     walker.dx = 0
     walker.dy = direction
@@ -164,7 +173,7 @@ if (ambientGrid) {
   }
 
   // Regular lights enter from the left on the first visible grid rows.
-  // The fast light alone can arrive from any edge.
+  // Only the fast lights can arrive from any edge.
   function startWalker(walker, delay = 0) {
     walker.y = Math.min(bottomRow - 1, 1 + Math.floor(Math.random() * Math.max(1, bottomRow / 5)))
     walker.x = -edgeColumn(walker.y)
@@ -192,65 +201,116 @@ if (ambientGrid) {
     walker.dy = descend ? 1 : 0
   }
 
-  function positionWalker(walker) {
+  function positionWalker(walker, time) {
     const x = (walker.x + walker.dx * walker.progress) * step
     const y = (walker.y + walker.dy * walker.progress) * step
     const top = screenY(y)
     const left = x * (1 + top * slope)
     walker.element.style.transform = 'translate(' + left + 'px,' + top + 'px)'
     walker.element.style.opacity = Math.min(1, Math.max(0, top / (height * .16)))
-    if (walker === flyby) leaveSparkles(left + width / 2, top)
+    if (walker.sprite) leaveSparkles(walker, left + width / 2, top, time)
+  }
+
+  // Cache the four-pointed star once per color. Overlapping trails share one
+  // canvas so ten seconds of sparkles don't require thousands of DOM nodes.
+  function starSprite(color) {
+    if (sprites.has(color)) return sprites.get(color)
+    const sprite = document.createElement('canvas')
+    sprite.width = sprite.height = 32
+    const context = sprite.getContext('2d')
+    const fill = context.createRadialGradient(16, 16, 1.5, 16, 16, 6)
+    fill.addColorStop(0, 'white')
+    fill.addColorStop(1, color)
+    context.fillStyle = fill
+    context.fill(new Path2D('M16 0 L19.5 12 L32 16 L19.5 20 L16 32 L12.5 20 L0 16 L12.5 12 Z'))
+    sprites.set(color, sprite)
+    return sprite
   }
 
   // Space sparkles along the projected path, independent of frame rate.
-  function leaveSparkles(x, y) {
+  function leaveSparkles(flyby, x, y, time) {
     const dx = x - (flyby.lastX ?? x)
     const dy = y - (flyby.lastY ?? y)
     const distance = Math.hypot(dx, dy)
-    const gap = Math.max(10, width / 110)
+    const gap = Math.max(8, width / 138)
     while (flyby.nextSpark <= distance) {
       const fraction = flyby.nextSpark / distance
       const left = flyby.lastX + dx * fraction
       const top = flyby.lastY + dy * fraction
       flyby.nextSpark += gap * (.7 + Math.random() * .9)
       if (left < 0 || left > width || top < 0 || top > height) continue
-      const spark = document.createElement('span')
-      spark.className = 'grid-sparkle'
-      spark.style.color = flyby.element.style.color
-      spark.style.left = left + Math.random() * 8 - 4 + 'px'
-      spark.style.top = top + Math.random() * 8 - 4 + 'px'
-      spark.style.width = 4 + Math.random() * 6 + 'px'
-      spark.style.opacity = Math.min(.95, top / (height * .16))
-      spark.style.setProperty('--pulse', (.8 + Math.random() * .9) + 's')
-      spark.style.setProperty('--phase', (-Math.random() * 3) + 's')
-      spark.addEventListener('animationend', () => spark.remove(), { once: true })
-      ambientGrid.append(spark)
+      sparkles.push({
+        sprite: flyby.sprite, born: time,
+        x: left + Math.random() * 8 - 4, y: top + Math.random() * 8 - 4,
+        size: 6 + Math.random() * 8, opacity: Math.min(.95, top / (height * .16)),
+        rate: Math.PI / (800 + Math.random() * 900), phase: Math.random() * 2 * Math.PI
+      })
     }
     flyby.nextSpark -= distance
     flyby.lastX = x
     flyby.lastY = y
   }
 
-  function moveFlyby(dt) {
-    if (!flyby) {
-      flybyDelay -= dt
-      if (flybyDelay > 0) return
+  function drawSparkles(time) {
+    if (!sparkles.length) return
+    glow.clearRect(0, 0, width, height)
+    let expired = 0
+    for (const spark of sparkles) {
+      const age = time - spark.born
+      if (age >= sparkleLifetime) {
+        expired++
+        continue
+      }
+      const pulse = .5 + .5 * Math.sin(age * spark.rate + spark.phase)
+      const size = spark.size * (.6 + .4 * pulse)
+      glow.globalAlpha = spark.opacity * (1 - age / sparkleLifetime) * (.22 + .78 * pulse)
+      glow.drawImage(spark.sprite, spark.x - size / 2, spark.y - size / 2, size, size)
+    }
+    // Sparkles are appended in birth order.
+    if (expired) sparkles.splice(0, expired)
+  }
+
+  function launchFlybys(time) {
+    // Sample tracks and colors without replacement within each group.
+    const limit = Math.max(0, Math.floor((width / 2 - 6) / (step * (1 + height * slope))))
+    const columns = Array.from({ length: 2 * limit + 1 }, (_, i) => i - limit)
+    const rows = Array.from({ length: bottomRow - 1 }, (_, i) => i + 1)
+    const colors = [...palette]
+    for (let i = 0; i < 3 && (rows.length || columns.length); i++) {
       const element = document.createElement('span')
       element.className = 'grid-particle grid-flyby'
-      element.style.color = random(palette)
+      element.style.color = takeRandom(colors)
       ambientGrid.append(element)
-      flyby = { element, progress: 0, nextSpark: 1 }
-      flyby.distance = startCrossing(flyby)
-      flyby.speed = flyby.distance / (1.1 + Math.random() * .6)
-      positionWalker(flyby)
+      const flyby = {
+        element, sprite: starSprite(getComputedStyle(element).color),
+        start: time, duration: 1100 + Math.random() * 600, nextSpark: 1, progress: 0
+      }
+      flyby.distance = startCrossing(flyby, rows, columns)
+      positionWalker(flyby, time)
+      flybys.push(flyby)
     }
-    flyby.progress = Math.min(flyby.distance, flyby.progress + dt * flyby.speed)
-    positionWalker(flyby)
-    if (flyby.progress >= flyby.distance) {
-      flyby.element.remove()
-      flyby = null
-      flybyDelay = 12 + Math.random() * 12
+  }
+
+  function moveFlybys(time) {
+    for (let i = flybys.length - 1; i >= 0; i--) {
+      const flyby = flybys[i]
+      const elapsed = time - flyby.start
+      if (elapsed < flybyInterval) {
+        flyby.progress = flyby.distance * Math.min(1, elapsed / flyby.duration)
+        positionWalker(flyby, time)
+      }
+      if (elapsed >= flyby.duration) {
+        flyby.element.remove()
+        flybys.splice(i, 1)
+      }
     }
+    // Keep a steady cadence, but restart the clock after a long pause.
+    if (time >= nextFlyby) {
+      launchFlybys(time)
+      if (time - nextFlyby > 100) nextFlyby = time
+      nextFlyby += flybyInterval
+    }
+    drawSparkles(time)
   }
 
   function tick(time) {
@@ -270,7 +330,7 @@ if (ambientGrid) {
       }
       positionWalker(walker)
     }
-    moveFlyby(dt)
+    if (glow) moveFlybys(time)
     frame = window.requestAnimationFrame(tick)
   }
 
@@ -280,17 +340,23 @@ if (ambientGrid) {
     previousTime = 0
     ambientGrid.replaceChildren()
     walkers = []
-    flyby = null
-    flybyDelay = 5 + Math.random() * 5
+    flybys.length = sparkles.length = 0
+    nextFlyby = performance.now() + flybyInterval
     const gridStyle = getComputedStyle(ambientGrid)
     step = parseFloat(gridStyle.getPropertyValue('--grid-step')) || 64
     if (!drawLines() || motion.matches) return
+    if (glow) {
+      trails.width = lines.width
+      trails.height = lines.height
+      glow.setTransform(trails.width / width, 0, 0, trails.height / height, 0, 0)
+      ambientGrid.append(trails)
+    }
     // Draw without replacement so every accent is represented.
     const colors = [...palette, ...palette]
     for (let i = 0; i < particleCount; i++) {
       const element = document.createElement('span')
       element.className = 'grid-particle'
-      element.style.color = colors.splice(Math.floor(Math.random() * colors.length), 1)[0]
+      element.style.color = takeRandom(colors)
       ambientGrid.append(element)
       const walker = { element }
       startWalker(walker, i * .95)
