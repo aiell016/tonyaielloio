@@ -212,13 +212,52 @@
       parent.append(node)
     }
     let busy=false, expiry, page=0, captcha=null
+    // Capture the color at click time so a single save can include several colors.
     const changes=new Map()
     const save=el('save-days'), undo=el('undo-days')
+    const palette=el('block-colors'), custom=el('custom-block-color'), apply=el('apply-block-color')
+    const swatches=palette ? [...palette.querySelectorAll('[data-color]')] : []
+    let activeColor=''
+    function selectColor(color) {
+      activeColor=color
+      for(const swatch of swatches) swatch.setAttribute('aria-pressed',String(swatch.dataset.color===color))
+      custom?.classList.toggle('active',!swatches.some(s=>s.dataset.color===color))
+    }
+    for(const swatch of swatches) swatch.onclick=()=>selectColor(swatch.dataset.color)
+    if(custom) {
+      custom.oninput=custom.onchange=()=>selectColor(custom.value)
+      custom.onclick=()=>selectColor(custom.value)
+    }
+    if(apply) apply.onclick=()=>{
+      if(busy)return
+      for(const change of changes.values()) if(change.op==='block') {
+        change.color=activeColor
+        change.paint()
+      }
+      updateActions()
+    }
+    function colorName(color) {
+      return swatches.find(s=>s.dataset.color===color)?.title || color
+    }
+    function paintColor(b,color) {
+      b.classList.toggle('colored-block',!!color)
+      b.style.background=color || ''
+      b.style.color=''
+      if(!color)return
+      // Use relative luminance to keep the date readable on custom colors.
+      const [r,g,blue]=color.slice(1).match(/../g).map(pair=>{
+        const c=parseInt(pair,16)/255
+        return c<=.04045 ? c/12.92 : ((c+.055)/1.055)**2.4
+      })
+      b.style.color=(.2126*r+.7152*g+.0722*blue)>.179 ? '#000' : '#fff'
+    }
     let current
     function updateActions(message='') {
       if(!save) return
       save.disabled=undo.disabled=busy || !changes.size
-      const labels=Array.from(changes).sort().map(([d,op])=>(op==='block'?'Block ':'Reopen ')+d.slice(5).replace('-','/'))
+      if(apply) apply.disabled=busy || ![...changes.values()].some(c=>c.op==='block')
+      const labels=Array.from(changes).sort().map(([d,{op,color}])=>
+        (op==='block'?'Block ':'Reopen ')+d.slice(5).replace('-','/')+(color?' ('+colorName(color)+')':''))
       el('day-summary').textContent=message || (labels.length?'Unsaved changes: '+labels.join(', '):'No unsaved changes.')
     }
     window.addEventListener('beforeunload',e=>{
@@ -226,7 +265,15 @@
     })
     if(save) {
       el('day-actions').hidden=false
-      save.onclick=()=>{if(changes.size)run('saveDays',{changes:Object.fromEntries(changes)})}
+      save.onclick=()=>{
+        if(!changes.size || busy)return
+        const ops={}, colors={}
+        for(const [day,{op,color}] of changes) {
+          ops[day]=op
+          if(color)colors[day]=color
+        }
+        run('saveDays',{changes:ops,colors})
+      }
       undo.onclick=()=>{if(!busy){changes.clear();showCalendar(current)}}
     }
     panel.hidden=false
@@ -236,6 +283,8 @@
       clearTimeout(expiry)
       changes.clear()
       current=null
+      selectColor('')
+      if(custom)custom.value=custom.defaultValue
       updateActions()
       tools.hidden=true
       el('admin-rows').replaceChildren()
@@ -264,10 +313,12 @@
         const reopen=state==='Unavailable' && matches.length===1 && row.type==='block' && row.from==='09:00' && row.to==='17:00'
         b.disabled=!save || !(state==='Open' || reopen)
         const paint=()=>{
-          const pending=changes.has(day)
+          const change=changes.get(day), pending=!!change
           b.className=pending?(reopen?'Open':'Unavailable'):state
-          b.style.boxShadow=pending?'inset 0 0 0 3px #f06446':''
+          const color=pending?change.color:row?.type==='block' && matches.length===1 ? row.color : ''
+          paintColor(b,color)
           b.title=day+' · '+(pending?'Unsaved: '+b.className+' · Click to undo':b.disabled?state:reopen?'Unavailable · Click to reopen':'Open · Click to block')
+          if(color)b.title+=' · '+colorName(color)
           b.setAttribute('aria-label',b.title)
           b.setAttribute('aria-pressed',String(pending))
         }
@@ -275,7 +326,7 @@
         b.onclick=()=>{
           if(busy || b.disabled)return
           if(changes.has(day)) changes.delete(day)
-          else changes.set(day,reopen?ref:'block')
+          else changes.set(day,{op:reopen?ref:'block',color:reopen?'':activeColor,paint})
           paint()
           updateActions()
         }
@@ -286,6 +337,13 @@
         const line=document.createElement('p')
         const range=r.days.join(', ')
         line.textContent=range+' • '+(r.type==='block'?r.from+'–'+r.to:r.type+' '+ref+(r.expires?' held until '+stamp(r.expires):' booked'))
+        if(r.type==='block' && r.color) {
+          const swatch=document.createElement('span')
+          swatch.className='block-swatch'
+          swatch.style.backgroundColor=r.color
+          line.prepend(swatch)
+          line.append(' · '+colorName(r.color))
+        }
         line.append(document.createElement('br'))
         for(const op of r.expires?['confirm','release']:['release']){
           const label=op==='confirm'?'Confirm booking':r.type==='block'?'Remove block':'Release dates'
@@ -394,6 +452,7 @@
       e.preventDefault()
       const values=Object.fromEntries(new FormData(block))
       values.last=values.last||values.first
+      values.color=activeColor
       run('block',values)
     }
     el('admin-reload').onclick=()=>run('list')

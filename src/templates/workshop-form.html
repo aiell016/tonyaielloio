@@ -14,7 +14,18 @@
       <button class="button secondary" id="admin-reload" type="button">Refresh</button>
       <button class="button secondary" id="admin-logout" type="button">Sign out</button>
       <p><span class="summer-label Open">Open</span> <span class="summer-label Booked">Held or booked</span> <span class="summer-label Partial">Partial block</span> <span class="summer-label Reserved">Unavailable</span></p>
-      <p>Click dates to block or reopen them. Click again to undo. Changes apply from 9 AM to 5 PM Central only after you save. Held and booked dates are protected.</p>
+      <fieldset id="block-colors">
+        <legend>Block color</legend>
+        <div class="block-palette">
+          <% for (const [label, color] of [['Default',''],['Red','#ef6a73'],['Orange','#f79b54'],['Yellow','#f9d654'],['Blue','#58adff'],['Purple','#a881ed'],['Pink','#f091cc']]) { %>
+            <button type="button" data-color="<%= color %>" aria-label="<%= label %>" title="<%= label %>" aria-pressed="<%= color === '' %>" style="--swatch:<%= color || '#31394b' %>"></button>
+          <% } %>
+          <label>Custom <input id="custom-block-color" type="color" value="#2470bc"></label>
+          <button type="button" id="apply-block-color" disabled>Apply to selected dates</button>
+        </div>
+        <p id="block-color-note">Only you see these colors. Visitors see Reserved.</p>
+      </fieldset>
+      <p>Pick a color and click each open date to block it. Click a blocked date to reopen it. Click again to undo. Save Changes applies your edits from 9 AM to 5 PM Central. Held and booked dates are protected.</p>
       <div id="admin-grid"></div>
       <div id="day-actions" hidden>
         <p id="day-summary" role="status"></p>

@@ -181,6 +181,12 @@ function visitStore(string $root, string $action, array $payload=[]): array {
     }
 }
 
+function blockColor($value): string {
+    if (!is_string($value) || ($value!=='' && !preg_match('/^#[0-9a-fA-F]{6}$/D',$value))) {
+        fail(422,'Choose a valid block color.');
+    }
+    return strtolower($value);
+}
 function calendarRead() {
     global $stateDir, $calendarLock, $calendarPath;
     $calendarPath = $stateDir . '/summer27.json';
@@ -327,13 +333,19 @@ if (isset($payload['manage'])) {
         // Validate the entire batch under calendarRead's lock before writing.
         $changes=$payload['changes']??null;
         if (!is_array($changes) || !$changes || count($changes)>94) fail(422,'Select workshop dates.');
+        $colors=$payload['colors']??[];
+        if (!is_array($colors)) fail(422,'Check the selected colors.');
+        foreach ($colors as $day=>$value) {
+            if (($changes[$day]??null)!=='block') fail(422,'Colors apply only to new blocks.');
+            $colors[$day]=blockColor($value);
+        }
         $eligible=schedule27([])['days'];
         $current=schedule27($rows,true)['days'];
         foreach ($changes as $day=>$target) {
             if (($eligible[$day]??null)!=='Open' || !is_string($target)) fail(422,'Invalid workshop date.');
             if ($target==='block') {
                 if ($current[$day]!=='Open') fail(409,'Availability changed. Refresh the calendar and select dates again.');
-                $rows[bin2hex(random_bytes(8))]=['days'=>[$day],'from'=>'09:00','to'=>'17:00','type'=>'block','expires'=>0];
+                $rows[bin2hex(random_bytes(8))]=['days'=>[$day],'from'=>'09:00','to'=>'17:00','type'=>'block','expires'=>0,'color'=>$colors[$day]??''];
                 continue;
             }
             // Reopen only the exact full-day block the administrator saw.
@@ -357,7 +369,8 @@ if (isset($payload['manage'])) {
         if ($a===false || $b===false || $days[$a]<'2027-05-21' || $days[$b]>'2027-08-22' || $a>$b || $from >= $to) fail(422,'Check date and time order.');
         $days=array_slice($days,$a,$b-$a+1);
         foreach ($rows as $r) if ($r['type']!=='block' && array_intersect($days,$r['days']) && $from<'17:00' && $to>'09:00') fail(409,'Overlaps a reservation.');
-        $rows[bin2hex(random_bytes(8))]=compact('days','from','to')+['type'=>'block','expires'=>0];
+        $color=blockColor($payload['color']??'');
+        $rows[bin2hex(random_bytes(8))]=compact('days','from','to','color')+['type'=>'block','expires'=>0];
     } elseif ($action==='release' && isset($rows[$id])) unset($rows[$id]);
     elseif ($action==='confirm' && isset($rows[$id]) && $rows[$id]['expires']>0) $rows[$id]['expires']=0;
     elseif ($action!=='list') fail(409,'Refresh the calendar.');

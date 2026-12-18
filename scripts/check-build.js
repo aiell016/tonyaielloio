@@ -298,6 +298,17 @@ process.stdout.write('Verified static pages, links, screenshots, metadata, sitem
         assert(count($a['starts']['Weekend retreat'])===14 && count($a['starts']['One-week program'])===13 && count($a['starts']['Two-week intensive'])===12);
         $blocked=schedule27([['type'=>'block','days'=>['2027-05-21'],'from'=>'09:15','to'=>'10:00']]);
         assert($blocked['days']['2027-05-21']==='Reserved' && !isset($blocked['starts']['Weekend retreat']['2027-05-21']));
+        $entry=['type'=>'block','days'=>['2027-05-21'],'from'=>'09:00','to'=>'17:00','expires'=>0];
+        $colored=$entry+['color'=>blockColor('#6A4BC1')];
+        assert($colored['color']==='#6a4bc1' && blockColor('')==='');
+        assert(schedule27([$entry])===schedule27([$colored]));
+        assert(schedule27([$colored],true)['days']['2027-05-21']==='Unavailable');
+        $stateDir='.';
+        calendarRead();
+        calendarSave(['example'=>$colored]);
+        fclose($calendarLock);
+        assert(calendarRead()['example']===$colored);
+        fclose($calendarLock);
         $_SERVER['REMOTE_ADDR']='192.0.2.1';
         visitStore('.','record');
         $log=visitStore('.','visits');

@@ -30,6 +30,24 @@
 #manage #summer button:enabled{outline:none;text-decoration:none}
 #manage #summer button:enabled:is(:hover,:focus-visible){outline:3px solid #f06446}
 #admin-code{letter-spacing:.15em}
+#block-colors{min-width:0;border:1px solid var(--line);border-radius:.75rem;margin:1rem 0;padding:.6rem 1rem .8rem}
+#block-colors legend{padding:0 .4rem;font-weight:700}
+.block-palette{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.block-palette button,.block-palette input{cursor:pointer}
+.block-palette [data-color]{border-radius:50%;width:2.2rem;height:2.2rem;background:var(--swatch);border:1px solid #ffffff55;color:#071321;font:bold 1.2rem system-ui}
+.block-palette [data-color=""]{background:repeating-linear-gradient(135deg,#31394b 0 5px,#46526a 5px 8px);color:white}
+.block-palette [aria-pressed="true"]::after{content:"✓"}
+#manage .block-palette label{display:flex;align-items:center;gap:.6rem;font-weight:600}
+#manage #custom-block-color{height:2.2rem;width:3rem;padding:.12rem;border:1px solid var(--line);background:transparent}
+.block-palette [aria-pressed="true"],#manage #custom-block-color.active{outline:2px solid var(--ink);outline-offset:2px}
+#apply-block-color{background:transparent;font:inherit;font-size:.92rem;font-weight:650;color:var(--accent);border:1px solid currentColor;border-radius:.6rem;padding:.45rem .8rem}
+#apply-block-color:disabled{color:var(--muted);opacity:.6;cursor:default}
+#manage .block-palette :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#block-color-note{color:var(--muted);font-size:.92rem;margin:.65rem 0 0}
+#manage #summer button.colored-block{position:relative}
+#manage #summer button.colored-block::after{content:"";position:absolute;bottom:4px;height:2px;width:28%;left:36%;background:currentColor;border-radius:2px}
+#manage #summer button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #102036}
+#admin-rows .block-swatch{display:inline-block;width:.9rem;height:.9rem;border:1px solid #fff8;border-radius:.2rem;margin-right:.5rem}
 
 #visit-list article {padding:1rem 0;border-top:1px solid #8992a680;overflow-wrap:anywhere}
 #visit-list p{margin:.35rem 0}
