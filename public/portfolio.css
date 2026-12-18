@@ -54,10 +54,12 @@ body::before {
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
-  background: radial-gradient(circle, var(--brand-red) 0 26%, transparent 71%);
-  filter: drop-shadow(0 0 3px var(--brand-red));
+  color: var(--brand-red);
+  background: radial-gradient(circle, currentColor 0 26%, transparent 71%);
+  filter: drop-shadow(0 0 3px currentColor);
   will-change: transform;
 }
+.grid-particle:nth-child(even) { color: var(--highlight); }
 @media (max-width: 760px) {
   .grid-lines, .ambient-grid {
     top: 45%;
