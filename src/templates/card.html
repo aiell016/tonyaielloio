@@ -1,4 +1,17 @@
-<% const homeCard = page.template === 'consulting'; const homeHighlights = { 'open-arms': ['OA Project', 'Digital resident checklists and a compliance dashboard for assisted living facilities.'], 'ccsc-midwest': ['CCSC Midwest 2020', 'The 2020 computing conference website featuring conference information, calls for papers and registration.'], 'mission-got-your-six': ['Mission Got Your Six', 'A community website supporting veterans and first responders.'] }; const highlight = homeCard && homeHighlights[project.slug]; const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage; const site = websiteFor(project, image); const heading = ['home', 'consulting'].includes(page.template) ? 'h3' : 'h2' %>
+<%
+  const homeCard = ['home', 'consulting'].includes(page.template)
+  const homeHighlights = {
+    'aiela': ['AIELA', 'An AI assistant that helps students work through programming questions.'],
+    'open-arms': ['OA Project', 'A dashboard that shows which resident checklists still need a signature.'],
+    'carefinder': ['CareFinder', 'Find nearby hospitals by ZIP code or your current location.'],
+    'ccsc-midwest': ['CCSC Midwest 2020', 'The 2020 computing conference website featuring conference information, calls for papers and registration.'],
+    'mission-got-your-six': ['Mission Got Your Six', 'A community website supporting veterans and first responders.']
+  }
+  const highlight = homeCard && homeHighlights[project.slug]
+  const image = typeof cardImage === 'undefined' ? project.images[0] : cardImage
+  const site = websiteFor(project, image)
+  const heading = homeCard ? 'h3' : 'h2'
+%>
 <article class="work-card<%= image ? '' : ' text-card' %>">
   <% if (project.slug === 'uw-parkside-app-factory') { %>
   <p class="closed-banner">Closed December 2025</p>
@@ -13,7 +26,7 @@
   <% } %>
   <div class="card-copy">
     <% if (!homeCard) { %><p class="eyebrow"><%= project.group %></p><% } %>
-    <<%= heading %> class="card-title"><a href="/projects/<%= project.slug %>/" aria-label="<%= project.title %> case study"><%= highlight ? highlight[0] : project.title %></a></<%= heading %>>
+    <<%= heading %> class="card-title"><a href="/projects/<%= project.slug %>/" aria-label="<%= highlight ? highlight[0] : project.title %> case study"><%= highlight ? highlight[0] : project.title %></a></<%= heading %>>
     <p class="card-description"><%= highlight ? highlight[1] : project.intro %></p>
     <% if (homeCard) { %>
     <details class="home-card-tech"><summary>Technologies</summary><p class="card-technology"><%= project.technology %></p></details>
