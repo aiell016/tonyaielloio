@@ -201,6 +201,16 @@ function calendarSave($rows) {
     $data = json_encode($rows, JSON_THROW_ON_ERROR);
     if (file_put_contents($calendarPath.'.tmp',$data) !== strlen($data) || !rename($calendarPath.'.tmp',$calendarPath)) fail(503,'Calendar unavailable.');
 }
+function calendarBlockSnapshot(array $rows): ?string {
+    $blocks=array_filter($rows,static function($row){ return $row['type']==='block'; });
+    return $blocks ? hash('sha256',json_encode($blocks,JSON_THROW_ON_ERROR)) : null;
+}
+function resetCalendarBlocks(array $rows, array $payload): ?array {
+    // Only remove the manual blocks the owner reviewed. Keep current holds and bookings by ID.
+    $snapshot=calendarBlockSnapshot($rows);
+    if ($snapshot===null || ($payload['confirm']??null)!==true || ($payload['snapshot']??null)!==$snapshot) return null;
+    return array_filter($rows,static function($row){ return $row['type']!=='block'; });
+}
 function schedule27($rows, $private=false) {
     $today = (new DateTimeImmutable('now',new DateTimeZone('America/Chicago')))->format('Y-m-d');
     $days = []; $starts = [];
@@ -329,7 +339,10 @@ if (isset($payload['manage'])) {
     }
     $rows=calendarRead();
     $id=field($payload,'id',32);
-    if ($action==='saveDays') {
+    if ($action==='resetCalendar') {
+        $rows=resetCalendarBlocks($rows,$payload);
+        if ($rows===null) fail(409,'Calendar blocks changed. Refresh the calendar and review the blocks before resetting.');
+    } elseif ($action==='saveDays') {
         // Validate the entire batch under calendarRead's lock before writing.
         $changes=$payload['changes']??null;
         if (!is_array($changes) || !$changes || count($changes)>94) fail(422,'Select workshop dates.');
@@ -375,7 +388,8 @@ if (isset($payload['manage'])) {
     elseif ($action==='confirm' && isset($rows[$id]) && $rows[$id]['expires']>0) $rows[$id]['expires']=0;
     elseif ($action!=='list') fail(409,'Refresh the calendar.');
     if ($action!=='list') calendarSave($rows);
-    reply(200,['until'=>$_SESSION['calendar_until'],'rows'=>$rows,'calendar'=>schedule27($rows,true)]);
+    reply(200,['until'=>$_SESSION['calendar_until'],'rows'=>$rows,'calendar'=>schedule27($rows,true),
+        'resetSnapshot'=>calendarBlockSnapshot($rows)]);
 }
 if (($payload['website'] ?? '') !== '' || ($payload['consent'] ?? null) !== true) fail(422, 'Please complete the inquiry and consent field.');
 

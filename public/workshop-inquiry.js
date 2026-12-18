@@ -214,7 +214,7 @@
     let busy=false, expiry, page=0, captcha=null
     // Capture the color at click time so a single save can include several colors.
     const changes=new Map()
-    const save=el('save-days'), undo=el('undo-days')
+    const save=el('save-days'), undo=el('undo-days'), reset=el('reset-calendar')
     const palette=el('block-colors'), custom=el('custom-block-color'), apply=el('apply-block-color')
     const swatches=palette ? [...palette.querySelectorAll('[data-color]')] : []
     let activeColor=''
@@ -252,7 +252,19 @@
       b.style.color=(.2126*r+.7152*g+.0722*blue)>.179 ? '#000' : '#fff'
     }
     let current
+    function updateReset() {
+      if(reset) reset.disabled=busy || !current || (!current.resetSnapshot && !changes.size)
+    }
+    if(reset) reset.onclick=()=>{
+      if(busy || !current)return
+      const count=Object.values(current.rows).filter(row=>row.type==='block').length
+      const message=count?'Remove '+count+' saved calendar block'+(count===1?'':'s')+' and restore your usual availability?':'Restore your saved availability?'
+      if(!window.confirm(message+(changes.size?' Unsaved date changes will be discarded.':'')+' Client holds and bookings will stay reserved.'))return
+      if(count) run('resetCalendar',{confirm:true,snapshot:current.resetSnapshot})
+      else showCalendar(current)
+    }
     function updateActions(message='') {
+      updateReset()
       if(!save) return
       save.disabled=undo.disabled=busy || !changes.size
       if(apply) apply.disabled=busy || ![...changes.values()].some(c=>c.op==='block')
@@ -389,10 +401,14 @@
     }
     async function run(manage,extra={}) {
       if(busy) return
-      const calendarAction=!['visits','retention','clearVisits'].includes(manage)
-      if(calendarAction && changes.size && manage!=='saveDays' && !window.confirm('Discard unsaved date changes and continue?')) return
-      if(calendarAction && manage!=='saveDays' && changes.size){changes.clear();showCalendar(current)}
+      const discard=!['visits','retention','clearVisits','saveDays','resetCalendar'].includes(manage)
+      if(discard && changes.size) {
+        if(!window.confirm('Discard unsaved date changes and continue?')) return
+        showCalendar(current)
+      }
       busy=true
+      updateReset()
+      if(manage==='resetCalendar')note('Restoring availability…')
       if(manage==='saveDays') updateActions('Saving dates…')
       try {
         const c=await getConfig()
@@ -435,6 +451,10 @@
         else {
           verify.reset()
           showCalendar(result)
+          if(manage==='resetCalendar'){
+            block.reset()
+            note('Calendar reset. Your usual availability is restored. Client holds and bookings are unchanged.')
+          }
           if(manage==='saveDays')updateActions('Changes saved. The public calendar is up to date.')
           if(manage==='block'){block.reset();note('Time blocked. The public calendar now reflects your change.')}
         }
@@ -442,6 +462,7 @@
         note('Unable to verify the result. Refresh before retrying.')
       } finally {
         busy=false
+        updateReset()
         if(changes.size)updateActions()
         if(manage==='send' && captcha!==null){request.disabled=true;window.turnstile.reset(captcha)}
       }

@@ -12,7 +12,9 @@
     </div>
     <div id="admin-tools" hidden>
       <button class="button secondary" id="admin-reload" type="button">Refresh</button>
+      <button class="button secondary" id="reset-calendar" type="button" aria-describedby="reset-help" disabled>Reset Calendar</button>
       <button class="button secondary" id="admin-logout" type="button">Sign out</button>
+      <p id="reset-help">Reset Calendar removes all your full-day and partial blocks. Only dates within your usual availability reopen. Client holds and bookings stay reserved.</p>
       <p><span class="summer-label Open">Open</span> <span class="summer-label Booked">Held or booked</span> <span class="summer-label Partial">Partial block</span> <span class="summer-label Reserved">Unavailable</span></p>
       <fieldset id="block-colors">
         <legend>Block color</legend>

@@ -303,6 +303,23 @@ process.stdout.write('Verified static pages, links, screenshots, metadata, sitem
         assert($colored['color']==='#6a4bc1' && blockColor('')==='');
         assert(schedule27([$entry])===schedule27([$colored]));
         assert(schedule27([$colored],true)['days']['2027-05-21']==='Unavailable');
+        $partial=['type'=>'block','days'=>['2027-06-07','2027-06-08'],'from'=>'10:00','to'=>'11:00','expires'=>0];
+        $blocks=['full'=>$colored,'partial'=>$partial];
+        $reset=['confirm'=>true,'snapshot'=>calendarBlockSnapshot($blocks)];
+        assert(resetCalendarBlocks($blocks,[])===null);
+        assert(resetCalendarBlocks($blocks,['snapshot'=>$reset['snapshot']])===null);
+        assert(resetCalendarBlocks($blocks+['new'=>$entry],$reset)===null);
+        assert(schedule27(resetCalendarBlocks($blocks,$reset))===$a);
+        $clients=[
+            'hold'=>['type'=>'Weekend retreat','days'=>$a['starts']['Weekend retreat']['2027-05-28'],'expires'=>time()+3600],
+            'booked'=>['type'=>'One-week program','days'=>$a['starts']['One-week program']['2027-06-14'],'expires'=>0]
+        ];
+        $restored=resetCalendarBlocks($blocks+$clients,$reset);
+        assert($restored===$clients && calendarBlockSnapshot($restored)===null);
+        assert(schedule27($restored)===schedule27($clients));
+        assert(schedule27($restored)['days']['2027-06-07']==='Open');
+        assert(schedule27($restored)['days']['2027-05-28']==='Reserved');
+        assert(schedule27($restored)['days']['2027-06-14']==='Reserved');
         $stateDir='.';
         calendarRead();
         calendarSave(['example'=>$colored]);
