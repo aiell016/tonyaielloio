@@ -54,7 +54,8 @@ body::before {
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
-  background: radial-gradient(circle, rgba(239, 255, 255, .98) 0 16%, rgba(157, 249, 255, .9) 26%, rgba(86, 205, 237, .32) 45%, transparent 71%);
+  background: radial-gradient(circle, var(--brand-red) 0 26%, transparent 71%);
+  filter: drop-shadow(0 0 3px var(--brand-red));
   will-change: transform;
 }
 @media (max-width: 760px) {
