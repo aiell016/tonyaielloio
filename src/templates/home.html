@@ -7,7 +7,7 @@
 <section class="wrap home-work" aria-labelledby="featured">
   <div class="section-head"><h2 id="featured">Selected projects</h2><a href="/projects/">All projects →</a></div>
   <div class="cards">
-    <% for (const slug of ['aiela', 'open-arms', 'carefinder']) { const project = projects.find(item => item.slug === slug) %>
+    <% for (const slug of ['aiela', 'open-arms', 'mission-got-your-six']) { const project = projects.find(item => item.slug === slug) %>
       <%- include('card.html', { project }) %>
     <% } %>
   </div>
