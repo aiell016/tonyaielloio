@@ -14,6 +14,10 @@ const nodes = walk(tree)
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value
 const id = name => nodes.find(node => attr(node, 'id') === name)
 const php = read('workshop-inquiry.php')
+const formats = walk(nodes.find(n => attr(n, 'name') === 'package')).filter(n => n.tagName === 'option')
+  .map(n => attr(n, 'value') ?? n.childNodes[0].value).filter(Boolean)
+assert.deepEqual(formats, ['One-day workshop', 'Three-day workshop', 'Weekend retreat', 'One-week program', 'Custom program', 'Not sure yet'])
+for (const name of formats) assert(php.includes("'" + name + "'"))
 assert.equal(attr(nodes.find(n => attr(n, 'name') === 'robots'), 'content'), 'noindex, nofollow')
 assert(!read('sitemap.xml').includes('/workshop-request/'))
 assert(read('workshop-request/.htaccess').includes('frame-ancestors https://aiello.io"'))
@@ -55,7 +59,7 @@ function load(search, embedded) {
   const window = { parent, addEventListener(name, handler) { if (name === 'message') receive = handler } }
   window.top = embedded ? parent : window
   const format = {
-    value: '', options: ['Weekend retreat', 'One-week program', 'Two-week intensive', 'Custom program'].map(value => ({ value })),
+    value: '', options: formats.map(value => ({ value })),
     dispatchEvent(event) { assert.equal(event.type, 'change'); changes++ }
   }
   const topics = workshopTopics.map(t => ({ dataset: { topic: t.slug }, checked: false }))
@@ -79,14 +83,19 @@ const frame = load('?topic=generative-ai&package=Weekend+retreat&manage=1', true
 assert(frame.removed)
 assert.equal(frame.format.value, 'Weekend retreat')
 assert.equal(frame.topics.find(t => t.dataset.topic === 'generative-ai').checked, true)
-frame.post('aiello-format', 'Two-week intensive', {}, origin)
-frame.post('aiello-format', 'Two-week intensive', undefined, 'https://attacker.invalid')
+frame.post('aiello-format', 'One-day workshop', {}, origin)
+frame.post('aiello-format', 'Three-day workshop', undefined, 'https://attacker.invalid')
+frame.post('aiello-format', 'Two-week intensive')
 frame.post('aiello-format', 'invalid format')
 frame.post('aiello-format', 'Weekend retreat')
 assert.equal(frame.changes(), 1)
 frame.post('aiello-format', 'Custom program')
 assert.equal(frame.format.value, 'Custom program')
 assert.equal(frame.changes(), 2)
+for (const name of ['One-day workshop', 'Three-day workshop', 'One-week program', 'Weekend retreat']) {
+  frame.post('aiello-format', name)
+  assert.equal(frame.format.value, name)
+}
 frame.post('aiello-topic', 'cybersecurity-fundamentals')
 assert(frame.topics.find(t => t.dataset.topic === 'cybersecurity-fundamentals').checked)
 frame.resize(380.1)

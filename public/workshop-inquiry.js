@@ -117,18 +117,15 @@
         if(label && first) interest.insertBefore(label,first)
       }
     }
-    const help=Array.from(form.querySelectorAll('p')).find(p=>p.textContent.includes('Choose a format, then select'))
-    if(help) help.textContent='Click an open day to select its full program. Friday through Sunday defaults to a weekend retreat. Click an available weekend to switch to a retreat, or Monday through Thursday to switch back to a week. Click the following Monday to extend one week to two. Only submitting the form places a hold.'
   }
   // Only offer complete ranges returned by the reservation service.
   function programForDay(data, format, date, selected) {
     if (data.days[date] !== 'Open' || format === 'Custom program') return null
-    const one = 'One-week program', two = 'Two-week intensive', weekend = 'Weekend retreat'
-    if (format === one && selected && data.starts[two]?.[selected]?.[5] === date)
-      return { format: two, start: selected, extend: true }
-    // Once a range is selected, let an open weekend or weekday change the format.
-    const choices = selected ? [weekend, format === two ? two : one]
-      : [one, weekend, two].includes(format) ? [format] : [weekend, one]
+    // Short workshops use an explicit start. Never shift a three-day request to an earlier date.
+    if (format==='One-day workshop' || format==='Three-day workshop')
+      return data.starts[format]?.[date] ? {format,start:date} : null
+    const week = 'One-week program', weekend = 'Weekend retreat'
+    const choices = !selected && [week, weekend].includes(format) ? [format] : [weekend, week]
     for (const key of choices) {
       const ranges = data.starts[key] || {}
       if (ranges[date]) return { format: key, start: date }
@@ -141,6 +138,11 @@
     if (!box) return
     calendar = data
     const format = form.elements.package.value
+    const price = document.getElementById('format-price')
+    if(price) {
+      const fee = {'One-day workshop':'$5,000','Three-day workshop':'$15,000','Weekend retreat':'$22,500','One-week program':'$35,000'}[format]
+      price.textContent = (fee ? 'Team rate starts at '+fee+'. ' : '')+'Smaller groups can request a prorated rate.'
+    }
     const customNote = document.getElementById('custom-program-note')
     if (customNote) customNote.hidden = format !== 'Custom program'
     const ranges = data.starts[format] || {}
@@ -162,11 +164,12 @@
         const highlighted=chosen.includes(date)
         b.className=highlighted?'Chosen':data.days[date]
         const choice=programForDay(data,format,date,selected)
-        const clear=highlighted && (!choice || choice.format===format)
+        const clear=highlighted && (!choice || choice.start===selected && choice.format===format)
         b.disabled=data.days[date]!=='Open'
         const hint=format==='Custom program' ? 'Suggest this date under Other requirements.' :
+          format==='Three-day workshop' ? 'Choose a Monday, Tuesday or Wednesday with three consecutive open weekdays.' :
           'No complete program fits this date with the current format. Try another format or include your preferred date under Other requirements.'
-        b.title=name+' '+i+', '+b.className+(clear?', clear selection':choice?.extend?', extend to two weeks':choice?', '+choice.format+' starting '+choice.start:b.disabled?'':', '+hint)
+        b.title=name+' '+i+', '+b.className+(clear?', clear selection':choice?', '+choice.format+' starting '+choice.start:b.disabled?'':', '+hint)
         b.setAttribute('aria-label',b.title)
         if(!b.disabled) b.setAttribute('aria-pressed',String(highlighted))
         b.onclick=()=>{
@@ -189,7 +192,7 @@
     submit.textContent=selected?'Submit and hold dates':'Send workshop inquiry'
   }
   if(box) {
-    form.elements.package.onchange=()=>{if(!calendar?.starts[form.elements.package.value]?.[selected]) selected=''; if(calendar) draw(calendar)}
+    form.elements.package.onchange=()=>{selected=''; if(calendar) draw(calendar)}
     document.querySelector('#clearDates').onclick=()=>{
       selected=''
       form.elements.package.value=''

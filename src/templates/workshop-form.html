@@ -78,17 +78,18 @@
         <label>Organization <span>(required)</span><input name="company" autocomplete="organization" required maxlength="160"></label>
         <label>Business email <span>(required)</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
         <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-        <label>Workshop format <span>(required)</span><select name="package" required><option value="">Choose a format</option><option>Weekend retreat</option><option>One-week program</option><option>Two-week intensive</option><option value="Custom program">Custom program</option><option>Not sure yet</option></select></label>
+        <label>Workshop format <span>(required)</span><select name="package" required><option value="">Choose a format</option><option>One-day workshop</option><option>Three-day workshop</option><option>Weekend retreat</option><option>One-week program</option><option value="Custom program">Custom program</option><option>Not sure yet</option></select></label>
         <label>Estimated participant count <span>(required)</span><input name="participants" type="number" inputmode="numeric" min="1" max="250" required></label>
         <label>Preferred delivery <span>(required)</span><select name="delivery" required><option value="">Choose delivery</option><option>On-site</option><option>Remote</option><option>Hybrid / discuss</option></select></label>
         <label>Location / time zone <span>(optional)</span><input name="location" maxlength="180" placeholder="City, state or time zone"></label>
         <input type="hidden" name="dates">
-        <label>Budget range <span>(optional)</span><select name="budget"><option value="">Select or leave blank</option><option>$10,000–$24,999</option><option>$25,000–$34,999</option><option>$35,000–$64,999</option><option>$65,000–$99,999</option><option>$100,000+</option><option>Discuss during consultation</option></select></label>
+        <label>Budget range <span>(optional)</span><select name="budget"><option value="">Select or leave blank</option><option>$5,000–$9,999</option><option>$10,000–$24,999</option><option>$25,000–$34,999</option><option>$35,000–$64,999</option><option>$65,000–$99,999</option><option>$100,000+</option><option>Discuss during consultation</option></select></label>
       </div>
+      <p id="format-price" class="workshop-note" aria-live="polite">Smaller groups can request a prorated rate.</p>
       <p id="custom-program-note" class="workshop-note" hidden>Custom programs start at $10,000. Tell us about your goals, team size and preferred dates below so we can tailor a proposal.</p>
       <h3>Summer 2027 availability</h3>
       <p><span class="summer-label Open">Open</span> <span class="summer-label Reserved">Reserved</span> <span class="summer-label Chosen">Your selection</span></p>
-      <p>Click an open day to select its full program. Friday through Sunday defaults to a weekend retreat. Choose a week first to include Friday. Click the following Monday to extend one week to two. Only submitting the form places a hold.</p>
+      <p>Choose a format first. For one day, select any open date. For three consecutive weekdays, select a Monday, Tuesday or Wednesday. Retreats run Friday through Sunday and full weeks run Monday through Friday. Only submitting the form places a hold.</p>
       <div id="summer"></div><p aria-live="polite" id="selection"></p>
       <button class="button secondary" id="clearDates" type="button">Clear dates</button>
       <fieldset class="workshop-interest"><legend>Areas of interest (select all that apply)</legend>

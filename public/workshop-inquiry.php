@@ -211,6 +211,15 @@ function resetCalendarBlocks(array $rows, array $payload): ?array {
     if ($snapshot===null || ($payload['confirm']??null)!==true || ($payload['snapshot']??null)!==$snapshot) return null;
     return array_filter($rows,static function($row){ return $row['type']!=='block'; });
 }
+function workshopFormats(): array {
+    // Duration in days and allowed start days (ISO Monday = 1).
+    return [
+        'One-day workshop'=>[1,[1,2,3,4,5,6,7]],
+        'Three-day workshop'=>[3,[1,2,3]],
+        'Weekend retreat'=>[3,[5]],
+        'One-week program'=>[5,[1]]
+    ];
+}
 function schedule27($rows, $private=false) {
     $today = (new DateTimeImmutable('now',new DateTimeZone('America/Chicago')))->format('Y-m-d');
     $days = []; $starts = [];
@@ -224,11 +233,16 @@ function schedule27($rows, $private=false) {
             $days[$d] = $r['from'] <= '09:00' && $r['to'] >= '17:00' ? 'Unavailable' : 'Partial';
     }
     $keys = array_keys($days);
-    foreach ($keys as $i=>$d) foreach (['Weekend retreat'=>3,'One-week program'=>5,'Two-week intensive'=>10] as $format=>$n) {
-        if (gmdate('N',strtotime($d.' UTC')) != ($n===3 ? 5 : 1)) continue;
-        $range = array_slice($keys,$i,min(5,$n));
-        if ($n===10) $range=array_merge($range,array_slice($keys,$i+7,5));
-        if (count($range)===$n && !array_diff($range,array_keys($days,'Open',true))) $starts[$format][$d]=$range;
+    $open=array_keys($days,'Open',true);
+    $formats=workshopFormats();
+    foreach ($keys as $i=>$d) {
+        if ($days[$d]!=='Open') continue;
+        $weekday=(int)gmdate('N',strtotime($d.' UTC'));
+        foreach ($formats as $format=>[$n,$allowed]) {
+            if (!in_array($weekday,$allowed,true)) continue;
+            $range=array_slice($keys,$i,$n);
+            if (count($range)===$n && !array_diff($range,$open)) $starts[$format][$d]=$range;
+        }
     }
     if (!$private) foreach ($days as $day=>$state) if ($state!=='Open') $days[$day]='Reserved';
     return compact('days','starts');
@@ -426,13 +440,13 @@ if (!mailbox($email)) fail(422, 'Please enter a valid email address.');
 $phone = field($payload, 'phone', 40);
 $objectives = field($payload, 'objectives', 2400, true);
 if (!$contact) {
-$package = one_of(field($payload, 'package', 40, true), ['Weekend retreat','One-week program','Two-week intensive','Custom program','Not sure yet']);
+$package = one_of(field($payload, 'package', 40, true), array_merge(array_keys(workshopFormats()),['Custom program','Not sure yet']));
 $participants = field($payload, 'participants', 3, true);
 if (!ctype_digit($participants) || (int)$participants < 1 || (int)$participants > 250) fail(422, 'Enter a participant count between 1 and 250.');
 $delivery = one_of(field($payload, 'delivery', 40, true), ['On-site','Remote','Hybrid / discuss']);
 $location = field($payload, 'location', 180);
 $dates = field($payload, 'dates', 180);
-$budget = one_of(field($payload, 'budget', 50), ['','$10,000–$24,999','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
+$budget = one_of(field($payload, 'budget', 50), ['','$5,000–$9,999','$10,000–$24,999','$25,000–$34,999','$35,000–$64,999','$65,000–$99,999','$100,000+','Discuss during consultation']);
 $topics = $payload['topics'] ?? [];
 $allowedTopics = ['Generative AI','Introduction to AI tools','Cloud Systems Engineering and Cloud Computing','Cybersecurity fundamentals','Software development with AI tools','Other / not sure'];
 if (!is_array($topics) || count($topics) > count($allowedTopics)) fail(422, 'Please choose valid topics.');

@@ -295,7 +295,16 @@ process.stdout.write('Verified static pages, links, screenshots, metadata, sitem
         $a=schedule27([]);
         assert(count(array_keys($a['days'],'Open',true))===94);
         assert($a['days']['2027-05-20']==='Reserved' && $a['days']['2027-08-23']==='Reserved');
-        assert(count($a['starts']['Weekend retreat'])===14 && count($a['starts']['One-week program'])===13 && count($a['starts']['Two-week intensive'])===12);
+        assert(count($a['starts'])===4 && !isset($a['starts']['Two-week intensive']));
+        assert(count($a['starts']['Weekend retreat'])===14 && count($a['starts']['One-week program'])===13);
+        assert(count($a['starts']['One-day workshop'])===94 && count($a['starts']['Three-day workshop'])===39);
+        assert($a['starts']['One-day workshop']['2027-08-22']===['2027-08-22']);
+        assert($a['starts']['Three-day workshop']['2027-06-02']===['2027-06-02','2027-06-03','2027-06-04']);
+        assert(!isset($a['starts']['Three-day workshop']['2027-06-03']));
+        $legacy=schedule27([['type'=>'Two-week intensive','days'=>['2027-06-02']]]);
+        assert(!isset($legacy['starts']['One-day workshop']['2027-06-02']));
+        foreach (['2027-05-31','2027-06-01','2027-06-02'] as $start) assert(!isset($legacy['starts']['Three-day workshop'][$start]));
+        assert(!isset($legacy['starts']['One-week program']['2027-05-31']));
         $blocked=schedule27([['type'=>'block','days'=>['2027-05-21'],'from'=>'09:15','to'=>'10:00']]);
         assert($blocked['days']['2027-05-21']==='Reserved' && !isset($blocked['starts']['Weekend retreat']['2027-05-21']));
         $entry=['type'=>'block','days'=>['2027-05-21'],'from'=>'09:00','to'=>'17:00','expires'=>0];
