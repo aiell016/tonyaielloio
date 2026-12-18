@@ -17,7 +17,7 @@
     <div class="project-links">
       <%- include('mobile-downloads.html', { project }) %>
       <% for (const site of project.links) { %>
-      <a href="<%= site.url %>" class="text-link" target="_blank" rel="noopener noreferrer"><%= site.label %><span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="<%= site.url %>" class="text-link"><%= site.label %></a>
       <% } %>
     </div>
   </div>
@@ -31,7 +31,7 @@
     <div class="gallery-grid">
       <% project.images.forEach((image, index) => { const site = websiteFor(project, image) %>
       <figure class="<%= index === 0 ? 'lead-shot' : '' %> <%= image.height > image.width ? 'portrait-shot' : '' %>">
-        <a href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= site.label %> (opens in a new tab)">
+        <a href="<%= site.url %>" aria-label="<%= site.label %>">
           <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="<%= index === 0 ? 'eager' : 'lazy' %>" decoding="async">
         </a>
         <figcaption><%= image.caption %><% if (image.credit) { %> <%= image.credit %><% } %> · <a href="/media/<%= image.file %>" aria-label="View full-size image of <%= image.caption %>">Full-size image</a></figcaption>

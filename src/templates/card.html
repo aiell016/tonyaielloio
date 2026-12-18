@@ -6,7 +6,7 @@
   <p class="migration-banner">Migration needed</p>
   <% } %>
   <% if (image) { %>
-  <a class="card-visual art-<%= project.slug %>" href="<%= site.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= project.title %>. <%= site.label %> (opens in a new tab)">
+  <a class="card-visual art-<%= project.slug %>" href="<%= site.url %>" aria-label="<%= project.title %>. <%= site.label %>">
     <img src="/media/<%= image.file %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt %>" loading="<%= homeCard ? 'eager' : 'lazy' %>" decoding="async">
   </a>
   <% if (image.credit) { %><small class="image-credit"><%= image.credit %></small><% } %>
@@ -22,11 +22,11 @@
     <% if (project.slug === 'ccsc-midwest' && !homeCard) { %>
     <nav aria-label="CCSC Midwest conference archives" class="conference-years">
       <% for (const image of project.images) { const archive = websiteFor(project, image); %>
-      <a class="text-link" href="<%= archive.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= image.site %> CCSC Midwest conference archive"><%= image.site %></a>
+      <a class="text-link" href="<%= archive.url %>" aria-label="<%= image.site %> CCSC Midwest conference archive"><%= image.site %></a>
       <% } %>
     </nav>
     <% } else { %>
-    <a class="text-link card-visit" href="<%= site.url %>" target="_blank" rel="noopener noreferrer"><%= site.label %><span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="text-link card-visit" href="<%= site.url %>"><%= site.label %></a>
     <% } %>
   </div>
 </article>

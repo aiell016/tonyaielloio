@@ -20,6 +20,19 @@ function content(node) {
   if (node.nodeName === '#text') return node.value
   return (node.childNodes || []).map(content).join('').trim()
 }
+function checkLinkTargets(links, route) {
+  for (const link of links) {
+    const url = new URL(attr(link, 'href'), siteUrl + route)
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') continue
+    const external = url.origin !== siteUrl
+    const where = route + ' → ' + url.href
+    assert.equal(attr(link, 'target'), external ? '_blank' : undefined, 'Wrong link target on ' + where)
+    if (external) {
+      const rel = (attr(link, 'rel') || '').split(/\s+/)
+      assert(rel.includes('noopener') && rel.includes('noreferrer'), 'Missing link protection on ' + where)
+    }
+  }
+}
 function fileFor(urlPath) {
   return path.join(dist, urlPath.endsWith('/') ? urlPath + 'index.html' : urlPath)
 }
@@ -65,6 +78,7 @@ for (const page of [...pages, notFound]) {
   const ids = nodes.map(node => attr(node, 'id')).filter(Boolean)
   assert.equal(new Set(ids).size, ids.length, 'Duplicate IDs on ' + page.path)
   const links = all('a')
+  checkLinkTargets(links, page.path)
   const hrefs = links.map(link => attr(link, 'href'))
   for (const card of all('article').filter(node => attr(node, 'class')?.split(' ').includes('work-card'))) {
     const contents = elements(card)
@@ -169,6 +183,12 @@ for (const page of [...pages, notFound]) {
   documents.set(page.path, { nodes, ids: new Set(ids), links, hrefs, main })
 }
 
+for (const route of ['/portfolio/', '/workshop-request/']) {
+  const html = fs.readFileSync(fileFor(route), 'utf8')
+  const nodes = elements(parse(html, { scriptingEnabled: false }))
+  checkLinkTargets(nodes.filter(node => node.tagName === 'a'), route)
+}
+
 // Check links against the HTML that an ordinary crawler or a browser without JavaScript receives.
 for (const [route, doc] of documents) {
   for (const href of doc.hrefs) {
@@ -196,7 +216,6 @@ function checkScreenshot(doc, project, image) {
   const anchor = enclosingLink(img)
   assert(site && anchor, 'Screenshot has no website ' + image.file)
   assert.equal(attr(anchor, 'href'), site.url, 'Wrong screenshot destination for ' + image.file)
-  assert.equal(attr(anchor, 'target'), '_blank')
 }
 
 const projectIndex = documents.get('/projects/')

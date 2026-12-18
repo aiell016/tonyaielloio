@@ -2,6 +2,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { createHash } = require('node:crypto')
 const ejs = require('ejs')
+const { parse, serialize } = require('parse5')
 const { pages, portfolioCard, notFound, categories, navigation, siteUrl, workshopTopics } = require('../src/data/pages')
 const projects = require('../src/data/projects.json')
 const profile = require('../src/data/profile')
@@ -26,6 +27,34 @@ const person = {
   ]
 }
 const website = { '@type': 'WebSite', '@id': siteUrl + '/#website', url: siteUrl + '/', name: 'Tony Aiello’s Portfolio', author: { '@id': person['@id'] } }
+
+// Set link behavior in static HTML, including the standalone form and its noscript links.
+function withLinkTargets(html) {
+  const options = { scriptingEnabled: false }
+  const document = parse(html, options)
+  function visit(node) {
+    if (node.tagName === 'a') {
+      const attrs = new Map(node.attrs.map(({ name, value }) => [name, value]))
+      if (attrs.has('href')) {
+        const url = new URL(attrs.get('href'), siteUrl)
+        if (url.origin === siteUrl) {
+          attrs.delete('target')
+        } else if (url.protocol === 'https:' || url.protocol === 'http:') {
+          const rel = new Set((attrs.get('rel') || '').split(/\s+/).filter(Boolean))
+          rel.add('noopener')
+          rel.add('noreferrer')
+          attrs.set('rel', [...rel].join(' '))
+          attrs.set('target', '_blank')
+          if (!attrs.has('title')) attrs.set('title', 'Opens in a new tab')
+        }
+        node.attrs = Array.from(attrs, ([name, value]) => ({ name, value }))
+      }
+    }
+    for (const child of node.childNodes || []) visit(child)
+  }
+  visit(document)
+  return serialize(document, options)
+}
 
 function websiteFor(project, image) {
   const site = image && image.site
@@ -105,11 +134,11 @@ for (const [packageName, files] of Object.entries(fonts)) {
 for (const page of [...pages, notFound]) {
   const canonical = page === notFound ? null : siteUrl + page.path
   const breadcrumbs = projectBreadcrumbs(page)
-  const renderPage = current => render({
+  const renderPage = current => withLinkTargets(render({
     page: current, canonical, breadcrumbs, categories, navigation, siteUrl, projects, profile,
     websiteFor, portfolioScript, portfolioStylesheet, shareImage: current.image || defaultImage,
     structuredData: metadata(current, canonical, breadcrumbs)
-  })
+  }))
   const html = renderPage(page)
   const output = path.join(dist, page === notFound ? '404.html' : page.path.slice(1) + 'index.html')
   fs.mkdirSync(path.dirname(output), { recursive: true })
@@ -128,7 +157,7 @@ for (const page of [...pages, notFound]) {
 const requestTemplate = path.join(root, 'src/templates/workshop-request.html')
 const requestHtml = ejs.render(fs.readFileSync(requestTemplate, 'utf8'),
   { page: { topics: workshopTopics }, portfolioStylesheet }, { filename: requestTemplate })
-fs.writeFileSync(path.join(dist, 'workshop-request/index.html'), requestHtml)
+fs.writeFileSync(path.join(dist, 'workshop-request/index.html'), withLinkTargets(requestHtml))
 
 const modified = { '/contact/': '2026-12-17' }
 const urls = pages.filter(page => !page.noindex).map(page => {
