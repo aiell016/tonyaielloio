@@ -13,7 +13,7 @@ const projectIndex = projects
 
 const siteUrl = 'https://tony.aiello.io'
 const navigation = [
-  ['/', 'Home'], ['/projects/', 'Projects'], ['/skills/', 'Skills'],
+  ['/', 'Home'], ['/skills/', 'Skills'], ['/projects/', 'Projects'],
   ['/about/', 'About'], ['https://aiello.io/', 'Workshops'], [profile.contactUrl, profile.contactLabel]
 ]
 const categories = [
