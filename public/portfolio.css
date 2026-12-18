@@ -138,8 +138,26 @@ main { min-height: 65vh; }
 .page-intro p { margin-top: .85rem; }
 .cards, .skills-grid, .about-grid { display: grid; gap: 1.25rem; }
 .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
-.skills-grid, .about-grid, .detail-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.about-grid { align-items: start; }
+.skills-grid, .detail-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-page .page-intro { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.about-grid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+.about-grid .bio h2:not(:first-child) { margin-top: clamp(2rem, 4vw, 3rem); }
+.about-grid .bio p { margin-top: 1rem; }
+.about-grid .actions { margin-top: 1.75rem; gap: 1.5rem; }
+.credential section + section { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.credential dl { margin: 1.5rem 0 0; }
+.credential dt, .credential strong { font-weight: 700; line-height: 1.35; color: var(--ink); }
+.credential dd { margin: .35rem 0 0; color: var(--muted); }
+.credential dd + dt { margin-top: 1.5rem; }
+.credential time { font-size: 1rem; }
+.credential a { display: inline-block; margin-top: 1rem; }
+@media (max-width: 54rem) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .tools-link { display: inline-block; margin-top: .85rem; }
 .tools-section { margin-top: clamp(2.5rem, 6vw, 4rem); }
 .tools-section > h2 { margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
@@ -185,7 +203,7 @@ figcaption { color: var(--muted); padding-top: .5rem; }
   .main-nav { width: 100%; }
   .menu-ready .menu-toggle { display: block; cursor: pointer; }
   .menu-ready .main-nav:not(.open) { display: none; }
-  .cards, .skills-grid, .about-grid, .detail-notes { grid-template-columns: minmax(0, 1fr); }
+  .cards, .skills-grid, .detail-notes { grid-template-columns: minmax(0, 1fr); }
 }
 
 .publications ol { margin: .75rem 0 0; padding: 0; list-style: none; }

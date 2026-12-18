@@ -1,4 +1,4 @@
-<div class="wrap inner-page">
+<div class="wrap inner-page about-page">
   <header class="page-intro">
     <h1 id="anthony-aiello">About Anthony Aiello</h1>
     <p>I combine hands-on technology experience with technical education, research, and leadership. My approach starts with understanding the problem, then finding the right tools and helping people put them to work.</p>
@@ -6,12 +6,14 @@
   <div class="about-grid">
     <div class="bio">
       <h2>Professional experience</h2>
-      <p>I began teaching UNIX/Linux concepts and tools at UW–Parkside in fall 2019 and supported courses as a graduate teaching assistant and grader in 2020–2021, including introductory programming, computing, seminar, and independent study. I became a full-time computer science lecturer on August 22, 2022. I develop and deliver hands-on instruction across a range of courses, including Computer Science I, Introduction to Programming, Senior Seminar, Linux systems administration, shell scripting, databases, cloud computing, and systems analysis. I also supervise independent studies and internships, advise graduate students in the MS CIS program, and support their applied projects.</p>
+      <p>I began teaching UNIX/Linux concepts and tools at UW–Parkside in fall 2019 and supported courses as a graduate teaching assistant and grader in 2020–2021, including introductory programming, computing, seminar, and independent study.</p>
+      <p>I became a full-time computer science lecturer on August 22, 2022. I develop and deliver hands-on instruction across a range of courses, including Computer Science I, Introduction to Programming, Senior Seminar, Linux systems administration, shell scripting, databases, cloud computing, and systems analysis. I also supervise independent studies and internships, advise graduate students in the MS CIS program, and support their applied projects.</p>
       <p>My professional background includes enterprise systems, audiovisual engineering, technical operations management, application development, and independent consulting. I have managed technical teams, translated customer requirements into solutions, and developed software for business and community needs.</p>
       <h2>Applied research and technical training</h2>
       <p>In 2023, I joined Dr. Vijayalakshmi Ramasamy as co-principal investigator at UW–Parkside on the National Science Foundation IUSE: CUE-T grant (CNS-2246005). The four-year, multi-institution research project, <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2246005&amp;HistoricalAwards=false"><em>Collaborative Research: CUE-T: Broadening Participation in Computing via Active Learning Strategies in Multi-Institution Online Synchronous Learning Environments</em></a>, was awarded approximately $2 million in total, including $220,000 allocated to UW–Parkside. The <a href="https://www.uwp.edu/explore/media/nsf-iuse-cue-t-grant/">UW–Parkside announcement</a> documents my co-PI role.</p>
       <p>The <a href="https://www.colorado.edu/program/learningassistant/la-model">Learning Assistant (LA) Model</a>, developed at the University of Colorado Boulder in 2001, integrates trained undergraduate peer educators into instructional teams. Learning assistants facilitate collaborative problem-solving and conceptual discussions, helping students engage more actively with course material alongside faculty. As of fall 2026, the <a href="https://resources.learningassistantalliance.org/connect/main/research-on-the-la-model.php">Learning Assistant Alliance</a> reported 4,114 members representing 643 institutions across 32 countries.</p>
-      <p>Anticipating the loss of grant funding at UW–Parkside and the learning assistants (LAs) it supported, we explored AI as a way to sustain student support in computer science courses. UW–Parkside currently does not have an integrated learning assistant program to support student learning, and AIELA was designed to help address that gap. I led a student research team that developed the <a href="/projects/aiela/">AI Enhanced Learning Assistant (AIELA)</a>, with findings published at <a href="https://doi.org/10.1109/FIE61694.2024.10893294">IEEE Frontiers in Education in 2024</a> and <a href="https://doi.org/10.1109/SoutheastCon56624.2025.10971472">IEEE SoutheastCon in 2025</a>. I also led a second applied AI student research team that developed AURRA, a privacy-policy analysis tool using knowledge graphs to identify what personal information users may agree to share when they accept lengthy terms without reading them. The research explored how these often-overlooked privacy implications could be made more transparent, with findings presented as a research poster.</p>
+      <p>Anticipating the loss of grant funding at UW–Parkside and the learning assistants (LAs) it supported, we explored AI as a way to sustain student support in computer science courses. UW–Parkside currently does not have an integrated learning assistant program to support student learning, and AIELA was designed to help address that gap. I led a student research team that developed the <a href="/projects/aiela/">AI Enhanced Learning Assistant (AIELA)</a>, with findings published at <a href="https://doi.org/10.1109/FIE61694.2024.10893294">IEEE Frontiers in Education in 2024</a> and <a href="https://doi.org/10.1109/SoutheastCon56624.2025.10971472">IEEE SoutheastCon in 2025</a>.</p>
+      <p>I also led a second applied AI student research team that developed AURRA, a privacy-policy analysis tool using knowledge graphs to identify what personal information users may agree to share when they accept lengthy terms without reading them. The research explored how these often-overlooked privacy implications could be made more transparent, with findings presented as a research poster.</p>
       <p>My graduate concentration in cybersecurity and secure software development complements my experience with Linux, infrastructure, and application development.</p>
       <p>I bring this combination of practical experience and instructional expertise to technical training, including corporate learning in Linux systems administration, cloud computing, cybersecurity fundamentals, secure software development, and applied AI.</p>
       <h2>Technology in practice</h2>
@@ -19,20 +21,27 @@
       <div class="actions"><a class="button primary" href="<%= profile.contactUrl %>"><%= profile.contactLabel %></a><a href="<%= profile.linkedInUrl %>">LinkedIn</a></div>
     </div>
     <aside class="credential">
-      <h2>Education</h2>
-      <p><strong>Master of Science in Computer and Information Systems</strong></p>
-      <p>Cybersecurity and Secure Software Development concentration</p>
-      <p>May 14, 2021</p>
-      <p><strong>Bachelor of Science in Computer Science</strong></p>
-      <p>Web Development minor · May 11, 2018</p>
-      <p><strong>Academic certificates</strong></p>
-      <p>UNIX System Administration and Cyber Security · May 11, 2018</p>
-      <p>University of Wisconsin–Parkside</p>
-      <h2>Current role</h2>
-      <p><strong>Computer Science Lecturer</strong></p>
-      <p>Full-time since August 22, 2022<br>Teaching at UW–Parkside since fall 2019</p>
-      <p>University of Wisconsin–Parkside</p>
-      <a href="<%= profile.facultyUrl %>">University profile →</a>
+      <section>
+        <h2>Education</h2>
+        <p>University of Wisconsin–Parkside</p>
+        <dl>
+          <dt>Master of Science in Computer and Information Systems</dt>
+          <dd>Cybersecurity and Secure Software Development concentration</dd>
+          <dd><time datetime="2021-05-14">May 14, 2021</time></dd>
+          <dt>Bachelor of Science in Computer Science</dt>
+          <dd>Web Development minor</dd>
+          <dd><time datetime="2018-05-11">May 11, 2018</time></dd>
+          <dt>Academic certificates</dt>
+          <dd>UNIX System Administration and Cyber Security</dd>
+          <dd><time datetime="2018-05-11">May 11, 2018</time></dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Current role</h2>
+        <p><strong>Computer Science Lecturer</strong><br>University of Wisconsin–Parkside</p>
+        <p>Full-time since August 22, 2022<br>Teaching at UW–Parkside since fall 2019</p>
+        <a href="<%= profile.facultyUrl %>">University profile →</a>
+      </section>
     </aside>
   </div>
 </div>
