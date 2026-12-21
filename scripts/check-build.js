@@ -105,13 +105,20 @@ for (const page of [...pages, notFound]) {
   }
   const mainNav = all('nav').find(node => attr(node, 'id') === 'main-navigation')
   assert(!ids.includes('consulting-submenu') && !content(mainNav).includes('Consulting'), 'Consulting must stay off the portfolio menu on ' + page.path)
-  for (const [label, route] of [['Home', '/'], ['Projects', '/projects/'], ['Skills', '/skills/'], ['About', '/about/'], [profile.contactLabel, profile.contactUrl]]) {
-    const link = elements(mainNav).find(node => node.tagName === 'a' && content(node) === label)
+  const menuLinks = elements(mainNav).filter(node => node.tagName === 'a')
+  for (const [label, route] of [
+    ['Home', '/'], ['Projects', '/projects/'], ['Skills', '/skills/'], ['About', '/about/'],
+    ['Workshops', 'https://aiello.io/'], ['Biography', '/biography/'], [profile.contactLabel, profile.contactUrl]
+  ]) {
+    const link = menuLinks.find(node => content(node) === label)
     assert(link, 'Missing ' + label + ' menu link on ' + page.path)
     assert.equal(attr(link, 'href'), route)
     assert.equal(attr(link, 'aria-current'), route === page.path ? 'page' : route !== '/' && page.path.startsWith(route) ? 'location' : undefined)
   }
-  assert(!elements(mainNav).some(node => node.tagName === 'a' && attr(node, 'href') === '/biography/'), 'Biography must be unlisted')
+  const workshops = menuLinks.findIndex(link => content(link) === 'Workshops')
+  assert.deepEqual(menuLinks.slice(workshops, workshops + 3).map(content),
+    ['Workshops', 'Biography', profile.contactLabel], 'Incorrect Biography placement on ' + page.path)
+  assert.equal(menuLinks.filter(link => attr(link, 'href') === '/biography/').length, 1, 'Expected one Biography menu link on ' + page.path)
   const footer = all('footer')[0]
   const year = new Date().getUTCFullYear()
   assert(footer && content(footer).includes('© ' + year + ' Aiello.io'), 'Missing copyright credit on ' + page.path)
@@ -258,10 +265,6 @@ assert(!fs.existsSync(path.join(dist, 'consulting')), 'Consulting pages must onl
 assert(!sitemap.includes(siteUrl + '/consulting/'), 'Remove Consulting from the portfolio sitemap')
 for (const route of ['/teaching/', '/research/']) {
   assert(!fs.existsSync(fileFor(route)), 'Retired page still builds: ' + route)
-}
-for (const [route, doc] of documents) {
-  if (route === '/biography/') continue
-  assert(!doc.hrefs.includes('/biography/'), 'Professional page links to personal biography on ' + route)
 }
 // Check the two Apache redirects in order, including old explicit index.html URLs.
 // A redirect with no query or fragment in its target retains the visitor's original ones.
