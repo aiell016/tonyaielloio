@@ -50,3 +50,19 @@ RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html[?\s]
 RewriteRule ^((?:[a-zA-Z0-9_-]+/)*)index\.html$ /$1 [R=301,L]
 
 ErrorDocument 410 /404.html
+
+# BEGIN Aiello origin counts
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+aiello-public-page\.php [NC]
+RewriteRule ^aiello-public-page\.php(?:/|$) - [F,L,NC]
+RewriteCond %{REQUEST_METHOD} ^GET$
+RewriteCond %{DOCUMENT_ROOT}/aiello-public-page.php -f
+RewriteCond %{DOCUMENT_ROOT}/$1index.html -f
+RewriteRule ^((?:[A-Za-z0-9_-]+/)*)$ aiello-public-page.php?entry=$1index.html [L]
+RewriteCond %{REQUEST_METHOD} ^GET$
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{DOCUMENT_ROOT}/aiello-public-page.php -f
+RewriteRule ^((?:[A-Za-z0-9_-]+/)*index\.html)$ aiello-public-page.php?entry=$1 [L]
+</IfModule>
+# END Aiello origin counts
