@@ -39,7 +39,6 @@ jobs:
           const source = 'src/data/projects.json'
           const projects = JSON.parse(fs.readFileSync(source, 'utf8'))
           const destinations = new Map(Object.entries({
-            "https://stillmatter.shop/": "https://stillmatter3d.com/",
             "https://clock.aiello.io/": "https://ffxiclock.stillmatter3d.com/",
             "https://oadev.aiello.io/dashboard": "https://openarms.stillmatter3d.com/dashboard",
             "https://oadev.aiello.io/login": "https://openarms.stillmatter3d.com/login",
