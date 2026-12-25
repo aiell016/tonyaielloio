@@ -315,6 +315,7 @@ for (const page of pages.filter(page => page.template === 'projects')) {
       return project.images.map(image => ({
         ...project,
         title: 'CCSC Midwest ' + image.site,
+        technology: project.technologyByYear[image.site],
         intro: 'Program, registration, and conference information for the ' + image.site + ' Midwest computing conference.',
         images: [image],
         links: [project.links.find(link => link.id === image.site)]

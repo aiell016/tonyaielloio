@@ -95,7 +95,10 @@ for (const page of [...pages, notFound]) {
     const contents = elements(card)
     const titleLink = contents.find(node => node.tagName === 'a' && attr(node.parentNode, 'class') === 'card-title')
     if (!titleLink) continue // The confidential-work notice has no named project.
-    const project = projects.find(item => attr(titleLink, 'href') === '/projects/' + item.slug + '/')
+    // The three conference cards share a case study but describe different sites.
+    const collection = page.template === 'projects' ? page.projects : projects
+    const project = collection.find(item => attr(titleLink, 'href') === '/projects/' + item.slug + '/' &&
+      (page.template !== 'projects' || item.title === content(titleLink)))
     assert(project?.technology?.trim(), 'Missing project technologies for ' + attr(titleLink, 'href'))
     checkTechnologies(contents, project)
   }

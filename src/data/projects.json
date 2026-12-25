@@ -290,7 +290,12 @@
       "related": "project-volga"
     },
     "searchTitle": "CCSC Midwest Conference Websites, 2018–2020",
-    "searchDescription": "Compare the 2018, 2019, and 2020 CCSC Midwest conference sites through original screens, calls for papers, registration details, and campus archives."
+    "searchDescription": "Compare the 2018, 2019, and 2020 CCSC Midwest conference sites through original screens, calls for papers, registration details, and campus archives.",
+    "technologyByYear": {
+      "2018": "This WordPress archive runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. The 2018 site uses the Hestia theme and MetaSlider.",
+      "2019": "This WordPress archive runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. The 2019 site uses the Hestia theme, Bootstrap, and MetaSlider.",
+      "2020": "This WordPress archive runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. The 2020 site uses the Fluida theme and Elementor."
+    }
   },
   {
     "slug": "carefinder",
