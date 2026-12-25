@@ -196,8 +196,11 @@ main { min-height: 65vh; }
 .card-title, .card-description, .card-visit { margin-top: .55rem; }
 .card-title a { color: var(--ink); }
 .card-title { font-size: 1.3rem; letter-spacing: normal; }
-.card-technology { margin-top: .8rem; }
-.card-technology strong { display: block; color: var(--ink); }
+.project-tech { margin-top: .75rem; max-width: 70ch; }
+.project-tech summary { cursor: pointer; width: fit-content; color: var(--ink); line-height: 1.5; }
+.project-tech summary::marker { color: var(--accent); }
+.project-tech summary:hover { color: var(--accent); }
+.project-tech .card-technology { margin-top: .35rem; line-height: 1.5; }
 .card-visit { display: inline-block; }
 .mobile-download { width: fit-content; }
 .card-copy .mobile-download { display: block; margin-top: .75rem; }
@@ -296,9 +299,6 @@ body:has(.archive-screen[open]) { overflow: hidden; }
   .consulting-page .footer-inner { gap: .6rem; }
 }
 
-.home-card-tech { margin-top: .35rem; font-size: .875rem; line-height: 1.4; color: var(--muted); }
-.home-card-tech summary { cursor: pointer; }
-.home-card-tech .card-technology { margin-top: .25rem; }
 
 /* Keep the welcome compact so the three featured projects are in view. */
 .personal-welcome { padding-block: clamp(2rem, 5vh, 3.5rem); text-align: center; }
@@ -317,9 +317,6 @@ body:has(.archive-screen[open]) { overflow: hidden; }
 .personal-home .card-title a:hover { color: var(--accent); }
 .personal-home .card-description { line-height: 1.45; }
 .personal-home .card-visit { margin-top: .8rem; font-size: 1rem; font-weight: 650; }
-.personal-home .home-card-tech { margin-top: .75rem; font-size: 1rem; }
-.personal-home .home-card-tech summary { width: fit-content; color: var(--ink); }
-.personal-home .home-card-tech summary::marker { color: var(--accent); }
 .personal-home .home-work .card-visual { background: transparent; }
 .personal-home .home-work .card-visual img { opacity: .84; }
 .personal-home .home-work .card-visual:is(:hover, :focus-visible) img { opacity: .94; }

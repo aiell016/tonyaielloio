@@ -29,9 +29,7 @@
     <% if (!homeCard) { %><p class="eyebrow"><%= project.group %></p><% } %>
     <<%= heading %> class="card-title"><a href="/projects/<%= project.slug %>/" aria-label="<%= highlight ? highlight[0] : project.title %> case study"><%= highlight ? highlight[0] : project.title %></a></<%= heading %>>
     <p class="card-description"><%= highlight ? highlight[1] : project.intro %></p>
-    <% if (homeCard) { %>
-    <details class="home-card-tech"><summary>Technologies</summary><p class="card-technology"><%= project.technology %></p></details>
-    <% } else { %><p class="card-technology"><strong>Technologies</strong> <%= project.technology %></p><% } %>
+    <%- include('technologies.html', { project }) %>
     <%- include('mobile-downloads.html', { project }) %>
     <% if (project.slug === 'ccsc-midwest' && !homeCard) { %>
     <nav aria-label="CCSC Midwest conference archives" class="conference-years">

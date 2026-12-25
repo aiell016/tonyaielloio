@@ -3,6 +3,7 @@
   <%- include('breadcrumbs.html') %>
   <header class="page-intro detail-intro">
     <h1><%= project.title %></h1><p><%= project.intro %></p>
+    <%- include('technologies.html', { project }) %>
   </header>
   <% if (project.slug === 'uw-parkside-app-factory') { %>
   <p class="closed-banner">Closed December 2025</p>

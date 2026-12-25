@@ -4,7 +4,7 @@
     "title": "Still Matter Games",
     "group": "Web",
     "intro": "A browser arcade featuring original games and AI-assisted modernization of legacy 16-bit arcade software with OpenAI ChatGPT.",
-    "technology": "HTML, CSS, JavaScript, Canvas, Web Audio and Java desktop implementations, with a PHP backend for arcade accounts. AI-assisted development: OpenAI ChatGPT.",
+    "technology": "The browser arcade uses HTML, CSS, JavaScript, Canvas 2D, and the Web Audio API. PHP handles player accounts with SQLite through PDO. The desktop teaching edition uses Java 21 and Java2D. OpenAI ChatGPT assisted with development.",
     "story": "Match traditional Mahjong tiles, skate the rim of a neon tunnel, or pull the lever on Cherry Voltage. The browser arcade supports guest play. For the educational edition, we used AI-assisted decompilation and analysis of legacy 16-bit executables to inform reconstructed source and modern Java desktop and JavaScript browser implementations, with development assistance from OpenAI ChatGPT.",
     "links": [
       {
@@ -37,7 +37,7 @@
     "title": "Mission Got Your Six",
     "group": "Web",
     "intro": "A community website for a veteran-led organization supporting veterans and first responders.",
-    "technology": "WordPress, WooCommerce, and the PayPal Payments plugin.",
+    "technology": "WordPress runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. The site uses the Twenty Seventeen theme, WooCommerce, PayPal Payments, and Contact Form 7.",
     "story": "In 2018, Nick needed a domain, hosting, and a website to tell people about the mission. Former classmates joined the effort, and together we launched the site in June 2019. My contribution continues through donated hosting, the domain, and site maintenance.",
     "links": [
       {
@@ -74,7 +74,7 @@
     "title": "Still Matter",
     "group": "Web",
     "intro": "An online shop for small-batch 3D prints, from tabletop dice towers and articulated dragons to birdhouses and desk accessories.",
-    "technology": "WordPress with the Astra theme and WooCommerce for the product catalog, cart, and checkout.",
+    "technology": "WordPress runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. Astra provides the storefront layout. WooCommerce manages the catalog and checkout with PayPal Payments and Square.",
     "story": "Still Matter began as a local Computer Club fundraiser and grew into an independent business. We photograph the prints, write the product descriptions, and organize the storefront so shoppers can see what each piece looks like and how it works.",
     "links": [
       {
@@ -105,7 +105,7 @@
     "title": "Sturtevant Transmission",
     "group": "Web",
     "intro": "A website for a family-owned transmission and auto repair shop in Sturtevant, Wisconsin.",
-    "technology": "WordPress with a Poseidon child theme for the shop’s layout and styling.",
+    "technology": "WordPress runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. A custom Poseidon child theme controls the shop’s layout and styling.",
     "story": "We refreshed the shop’s WordPress website so visitors can see what the shop repairs, check its hours, and call or get directions from the homepage.",
     "links": [
       {
@@ -136,7 +136,7 @@
     "title": "Final Fantasy XI Clock",
     "group": "Web",
     "intro": "A browser companion for Final Fantasy XI that tracks Vana’diel time, moon phases, and in-game schedules.",
-    "technology": "JavaScript calculates game time and schedules. HTML and CSS display the clock and calendars.",
+    "technology": "The clock runs entirely in the browser. JavaScript calculates Vana’diel time and event schedules, and HTML and CSS display the clock and calendars.",
     "story": "For the Katalyst linkshell, we adapted and hosted Pyogenes’ original FFXI clock. Players can check in-game time and upcoming events from one page.",
     "links": [
       {
@@ -167,7 +167,7 @@
     "title": "Artificial Intelligence Enhanced Learning Assistant (AIELA)",
     "group": "Web",
     "intro": "We built and tested two ways for computer science students to ask for help during programming discussions. Our first prototype sat on the table. The second ran in a web browser.",
-    "technology": "The tabletop prototype paired a Raspberry Pi with OpenAI’s GPT-4 Turbo chatbot.",
+    "technology": "The tabletop prototype runs Python on Raspberry Pi OS. OpenAI Whisper transcribes speech, GPT-4 Turbo generates responses, and OpenAI text-to-speech reads them aloud. The second prototype runs in a web browser.",
     "links": [
       {
         "label": "Read the 2025 IEEE comparison",
@@ -201,7 +201,7 @@
     "title": "UW–Parkside App Factory",
     "group": "Web",
     "intro": "At UW–Parkside’s App Factory, student teams built apps for community organizations. I built the website that showcased their work and coordinated the team photo shoot with A. Nepper Photography.",
-    "technology": "WordPress with the Colibri theme.",
+    "technology": "The current WordPress archive runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. It uses the HarmonUX Core theme and MetaSlider for slideshows.",
     "story": "The App Factory brought community organizations and student developers together. Its website showcased completed apps and invited organizations to propose projects for student teams. The original homepage dates to December 2017, and I continued working on it through graduate school. The App Factory closed in December 2025 when Tim Knautz, who co-directed the program, retired. The university did not plan to appoint a successor. At the time, the plan was to rebrand the program as an AI center.",
     "links": [
       {
@@ -239,7 +239,7 @@
     "title": "CCSC Midwest Conferences",
     "group": "Web",
     "intro": "Three editions of the Midwest computing conference website, from 2018 through 2020.",
-    "technology": "WordPress powered the conference sites. The 2019 edition used the Hestia theme and Bootstrap, and the 2020 edition used Fluida.",
+    "technology": "All three WordPress archives run on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. The 2018 and 2019 sites use Hestia and MetaSlider, with Bootstrap on the 2019 site. The 2020 site uses Fluida and Elementor.",
     "story": "Our work on the Consortium for Computing Sciences in Colleges Midwest conference websites began in spring 2018 and continued across three events. For each host campus, we brought together the program, calls for papers, registration, and directions.",
     "links": [
       {
@@ -297,7 +297,7 @@
     "title": "CareFinder",
     "group": "Applications",
     "intro": "Find nearby hospitals across the United States using your location or a ZIP code. Explore 6,213 listings with reported services, bed counts, and Medicare ratings where available.",
-    "technology": "MEVN stack (MongoDB, Express, Vue.js, and Node.js). MongoDB Atlas hosts the database, and Render runs the app.",
+    "technology": "CareFinder uses the MEVN stack (MongoDB, Express 5, Vue.js 3, and Node.js). Vite builds the frontend, MongoDB Atlas hosts the database, and Render serves the app and API.",
     "story": "CareFinder began as a Vue hospital directory. When the original backend went offline, we rebuilt the API with Express and connected it to MongoDB Atlas. We matched CMS and HRSA listings by provider ID and used Census ZIP-area reference points to support nationwide nearby search.",
     "links": [
       {
@@ -334,7 +334,7 @@
     "title": "DJ Tonya",
     "group": "Web",
     "intro": "A music archive featuring DJ Tonya’s video mixes, mixtapes, and curated playlists.",
-    "technology": "WordPress with a Poseidon child theme and MetaSlider for slideshows.",
+    "technology": "WordPress runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. The archive uses a Poseidon child theme and MetaSlider for slideshows.",
     "story": "We built DJTonya.net so listeners can revisit DJ Tonya’s mixes, from the music videos to the numbered CD volumes and mixtapes.",
     "links": [
       {
@@ -378,7 +378,7 @@
     "title": "AMediaPlayer",
     "group": "Applications",
     "intro": "AMediaPlayer streams 12 music and roller-coaster videos from the DJ Tonya archive. The native Android and iPhone editions also include four travel videos you can watch offline.",
-    "technology": "Swift, UIKit, and AVKit on iOS. Java and Android’s VideoView handle playback on Android.",
+    "technology": "The iOS app uses Swift, UIKit, AVKit, and AVPlayer. The Android app uses Java, VideoView, and MediaController. Gradle converts the shared video catalog to JSON for Android.",
     "story": "AMediaPlayer began in 2019 as an idea for a streaming radio app. Moving to video introduced a useful design problem for us. How to keep a preview playing while someone browses thumbnails and the next video buffers?",
     "links": [
       {
@@ -437,7 +437,7 @@
       }
     ],
     "intro": "Three flashcards on arithmetic, geography, and trivia. Tap to reveal each answer and work through the deck offline.",
-    "technology": "Swift and UIKit on iOS. The Android edition uses Java and Gradle to package the same question deck.",
+    "technology": "The iOS app uses Swift and UIKit. The Android app uses Java and Gradle to package the same questions as an offline JSON deck.",
     "story": "Quiz began as a Swift programming assignment in 2019. When we added the native Android edition, we reused the original questions and answers at build time so both editions use the same deck.",
     "links": [
       {
@@ -470,7 +470,7 @@
     "title": "On The Radar",
     "group": "Applications",
     "intro": "We built a course planner that shows students how their course choices fit general education requirements. My contribution was the Vue frontend.",
-    "technology": "The original planner used the MEVN stack (MongoDB, Express, Vue.js, and Node.js). The current Vue demo draws its radar charts with Chart.js.",
+    "technology": "The original planner used the MEVN stack (MongoDB, Express, Vue.js, and Node.js). The current Vue 3 demo uses Vuetify and Chart.js. It shares a PHP backend and MariaDB database with the original PHP prototype.",
     "story": "We used MongoDB, Express, Vue, and Node.js to develop On the Radar for students, advisors, and department administrators. My responsibility was the entire Vue site shown below. A later team continued the project in Angular.",
     "links": [
       {
@@ -500,7 +500,7 @@
     "title": "OA Project",
     "group": "Applications",
     "intro": "The facility requires staff to complete and sign every resident’s checklists by the end of each day for compliance. We digitized the checklists so managers can see what’s still open across the facility and focus their follow-up where it’s needed.",
-    "technology": "Vue.js and Bootstrap power the dashboard. Its REST API runs on a LAMP stack (Linux, Apache, MySQL, and PHP).",
+    "technology": "The original design used the LAMP stack (Linux, Apache, MySQL, and PHP). The current dashboard uses Vue 3, Vuex, and Bootstrap 5. Its PHP REST API connects to MariaDB through PDO’s MySQL driver.",
     "story": "Tracking sign-offs for every resident was a daily burden for managers. We grouped residents by location on one dashboard. During daily rounds, staff complete Home and Fire, Home Repairs Needed, and Body Check for each resident. They sign each review separately. A resident’s row turns green when all checklists are signed, and staff can still flag individual issues for follow-up.",
     "links": [
       {
@@ -538,7 +538,7 @@
     "title": "Anne Morse-Hambrock",
     "group": "Web",
     "intro": "A portfolio and music storefront for a harpist, writer, humorist, and performer.",
-    "technology": "The current site uses WordPress, WooCommerce, and Easy Digital Downloads for its music storefront.",
+    "technology": "The current site runs on WordPress and PHP. WooCommerce and Easy Digital Downloads support the music storefront.",
     "story": "We brought several parts of Anne’s work into one site so visitors could explore her music, buy recordings, and inquire about performances. The screenshots show the design we worked on. The link leads to her current website.",
     "links": [
       {
@@ -575,7 +575,7 @@
     "title": "Nature’s Best Shea Butter",
     "group": "Web",
     "intro": "An early MIS team project building a storefront for a local entrepreneur.",
-    "technology": "Weebly for the storefront and product catalog, with jQuery on the published pages.",
+    "technology": "We built the storefront and product catalog in Weebly. The published pages use jQuery for browser interactions.",
     "story": "We worked with a local entrepreneur to present her shea butter products online. We organized the Weebly catalog around the way she introduced and sold her products.",
     "links": [
       {
@@ -605,7 +605,7 @@
     "title": "Barnacle Bud’s",
     "group": "Web",
     "intro": "A hand-coded restaurant website with original artwork and icons for a web design course.",
-    "technology": "Hand-coded HTML and CSS, with jQuery and jqFancyTransitions for the slideshow.",
+    "technology": "The static site uses HTML, CSS, JavaScript, and jQuery. The homepage slideshow uses jqFancyTransitions, and the menu page uses jQuery Cycle.",
     "story": "Our web design assignment was to redesign an independent restaurant’s website. This individual project featured a friend’s restaurant in Bay View, with hand-drawn artwork and icons and hand-coded HTML and CSS.",
     "links": [
       {
@@ -635,7 +635,7 @@
     "title": "Save The Tigers!",
     "group": "Web",
     "intro": "A conservation website with original visual assets, written from scratch in HTML and CSS.",
-    "technology": "Hand-coded HTML and CSS, with original graphics made in Adobe Illustrator and Photoshop.",
+    "technology": "The static site uses hand-coded HTML, CSS, and web fonts. I created the illustrations and navigation graphics in Adobe Illustrator and Photoshop.",
     "story": "Our web design brief called for a short educational site about an endangered species. This individual project combined research on the Bengal tiger with original illustrations and hand-coded pages.",
     "links": [
       {
@@ -665,7 +665,7 @@
     "title": "Gear Blabs",
     "group": "Web",
     "intro": "A first WordPress blog about the sound and lighting equipment used at live shows.",
-    "technology": "WordPress with the Padhang blog theme.",
+    "technology": "The WordPress blog runs on Linux, LiteSpeed, MariaDB 10.11, and PHP 8.5. It uses the Padhang theme and Contact Form 7.",
     "story": "Our web design assignment called for a blog that met a set of publishing specifications. Gear Blabs drew on my live-production experience, with sound systems, stage lighting, and performances as its subjects.",
     "links": [
       {
@@ -695,7 +695,7 @@
     "title": "Professional DJ Store",
     "group": "Web",
     "intro": "An early online store for a Milwaukee sound and lighting business, designed to bring its Bay View showroom online.",
-    "technology": "Zen Cart powered the PHP storefront, with CSS for the catalog layout.",
+    "technology": "The original storefront used Zen Cart, PHP, and CSS. The restored archive uses static HTML, CSS, and JavaScript with product data in JSON.",
     "story": "At Custom Designed Lighting, Sound & Video, we supplied the clubs and venues where this gear went to work. The storefront predates my formal UX training. Its script logo, drop shadows, and dense product listings show how much storefront design has changed.",
     "links": [
       {
@@ -732,7 +732,7 @@
     "title": "Project Volga",
     "group": "Web",
     "intro": "I built this bookstore before I had any front-end design experience or had taken a class in digital art or web design.",
-    "technology": "HTML and CSS for the storefront, with PHP and MySQL for the catalog and cart.",
+    "technology": "I built the storefront in HTML and CSS, then added a MySQL catalog and shopping cart with PHP. The restored PHP app uses PDO’s MySQL driver and runs automated tests against MariaDB.",
     "story": "Volga was my individual project across two courses at UW–Parkside. In Web Concepts I, I built the storefront in HTML and CSS. In Web Concepts II, I connected it to a MySQL book catalog with PHP. Naming my bookstore after a river was a nod to Amazon.",
     "links": [
       {

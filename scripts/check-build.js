@@ -20,6 +20,17 @@ function content(node) {
   if (node.nodeName === '#text') return node.value
   return (node.childNodes || []).map(content).join('').trim()
 }
+function checkTechnologies(nodes, project) {
+  const disclosures = nodes.filter(node => node.tagName === 'details' && attr(node, 'class') === 'project-tech')
+  assert.equal(disclosures.length, 1, 'Expected one Technologies dropdown for ' + project.title)
+  const [details] = disclosures
+  assert.equal(attr(details, 'open'), undefined, 'Technologies must start collapsed for ' + project.title)
+  const summary = details.childNodes.find(node => node.tagName === 'summary')
+  assert.equal(content(summary), 'Technologies')
+  assert.equal(attr(summary, 'aria-label'), 'Technologies for ' + project.title)
+  const description = details.childNodes.find(node => attr(node, 'class') === 'card-technology')
+  assert.equal(content(description), project.technology, 'Wrong technologies for ' + project.title)
+}
 function checkLinkTargets(links, route) {
   for (const link of links) {
     const url = new URL(attr(link, 'href'), siteUrl + route)
@@ -86,8 +97,7 @@ for (const page of [...pages, notFound]) {
     if (!titleLink) continue // The confidential-work notice has no named project.
     const project = projects.find(item => attr(titleLink, 'href') === '/projects/' + item.slug + '/')
     assert(project?.technology?.trim(), 'Missing project technologies for ' + attr(titleLink, 'href'))
-    const technology = contents.find(node => attr(node, 'class') === 'card-technology')
-    assert(technology && content(technology).endsWith(project.technology), 'Missing technologies on the card for ' + project.title)
+    checkTechnologies(contents, project)
   }
   const main = all('main')[0]
   assert(main && content(main).length > 40, 'Missing static content on ' + page.path)
@@ -229,6 +239,7 @@ const projectIndex = documents.get('/projects/')
 for (const project of projects) {
   const url = '/projects/' + project.slug + '/'
   const detail = documents.get(url)
+  checkTechnologies(detail.nodes, project)
   assert(projectIndex.hrefs.includes(url), 'Unlinked case study ' + url)
   assert(project.links.length, 'Project has no destination ' + project.slug)
   for (const link of project.links) {
